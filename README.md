@@ -2,7 +2,7 @@
 
 Aplikasi web simulasi **Computer Assisted Test (CAT)** CASN/CPNS 2027 sesuai standar BKN (**KepmenPANRB 321/2024**) dengan **1.514 bank soal** dalam **24 paket ujian** (12 paket Gratis & 12 paket Terkunci, durasi realistis ≤ 120 menit/paket), mencakup SKD Full, FR Kedinasan, Bank Drill Fokus, Tryout Fokus PDF, Kisi-Kisi SKD 2026 & Update TIU Terbaru (91 diagram figural SVG), serta SKB Teknis & Pendidik, dilengkapi webcam AI proctoring lokal, pembobotan TKP 1–5, mode gelap/terang, dan pembahasan interaktif.
 
-- **URL Live (Cloudflare Workers):** https://simulasirkham-cat-cpns.irkham.workers.dev
+- **Cloudflare Workers Service:** `simulasirkham-cat-cpns` ([Cloudflare Dashboard](https://dash.cloudflare.com/8fc635d9de417cf88d1a2b1274f88d77/workers/services/view/simulasirkham-cat-cpns/production))
 - **URL Live (Vercel):** https://simulasi-cat-cpns-live.vercel.app
 - **GitHub Repository:** https://github.com/MuhamadIrkhamMaulanaaa/simulasi-cat-cpns
 
