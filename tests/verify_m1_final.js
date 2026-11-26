@@ -48,7 +48,7 @@ try {
   const { ALL_QUESTIONS } = require(questionsPath);
   questionsData = ALL_QUESTIONS;
   assert(Array.isArray(ALL_QUESTIONS), 'ALL_QUESTIONS is an array');
-  assert(ALL_QUESTIONS.length === 610, `ALL_QUESTIONS has exactly 610 items (got: ${ALL_QUESTIONS.length})`);
+  assert(ALL_QUESTIONS.length === 1514, `ALL_QUESTIONS has exactly 1514 items (got: ${ALL_QUESTIONS.length})`);
   
   const groups = { TWK: 0, TIU: 0, TKP: 0, SKB: 0 };
   let svgCount = 0;
@@ -57,11 +57,11 @@ try {
     if (q.svg) svgCount++;
   });
 
-  assert(groups.TWK === 120, `TWK questions: 120 (got: ${groups.TWK})`);
-  assert(groups.TIU === 150, `TIU questions: 150 (got: ${groups.TIU})`);
-  assert(groups.TKP === 180, `TKP questions: 180 (got: ${groups.TKP})`);
+  assert(groups.TWK === 375, `TWK questions: 375 (got: ${groups.TWK})`);
+  assert(groups.TIU === 674, `TIU questions: 674 (got: ${groups.TIU})`);
+  assert(groups.TKP === 305, `TKP questions: 305 (got: ${groups.TKP})`);
   assert(groups.SKB === 160, `SKB questions: 160 (got: ${groups.SKB})`);
-  assert(svgCount === 23, `SVG diagram count: 23 (got: ${svgCount})`);
+  assert(svgCount === 91, `SVG diagram count: 91 (got: ${svgCount})`);
 } catch (e) {
   assert(false, 'Failed loading data/questions.js: ' + e.message);
 }
@@ -74,14 +74,14 @@ assert(fs.existsSync(packagesPath), 'data/packages.js exists');
 try {
   const { PACKAGES } = require(packagesPath);
   assert(Array.isArray(PACKAGES), 'PACKAGES is an array');
-  assert(PACKAGES.length === 12, `PACKAGES has exactly 12 items (got: ${PACKAGES.length})`);
+  assert(PACKAGES.length === 24, `PACKAGES has exactly 24 items (got: ${PACKAGES.length})`);
 
   let allFiltersWork = true;
   PACKAGES.forEach((p, idx) => {
     const matchCount = questionsData.filter(p.filter).length;
     if (matchCount === 0) allFiltersWork = false;
   });
-  assert(allFiltersWork, 'All 12 package filter functions match questions');
+  assert(allFiltersWork, 'All 24 package filter functions match questions');
 } catch (e) {
   assert(false, 'Failed loading data/packages.js: ' + e.message);
 }

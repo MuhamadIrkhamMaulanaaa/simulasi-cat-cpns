@@ -468,11 +468,11 @@ suite.test('Proctor Security: Blocks copy in Study mode and unlocks in Review mo
   assert(examCss.includes('user-select: none !important'), 'CSS enforces user-select: none during active exam');
   assert(examCss.includes('-webkit-touch-callout: none !important'), 'CSS disables mobile touch callout during exam');
   assert(examCss.includes('body.exam-screenshot-shield #screenExam'), 'CSS screenshot blur shield present');
-  assert(examCss.includes('.exam-watermark-layer'), 'CSS candidate watermark layer present');
+  assert(!examCss.includes('.exam-watermark-layer'), 'CSS candidate watermark layer removed');
 });
 
-// 19. Anti-screenshot curtain, PrintScreen/Win+Shift+S/Ctrl+Shift+S, window blur & watermark
-suite.test('Proctor Anti-Screenshot: Activates privacy shield on PrintScreen, Snipping blur & renders watermark', () => {
+// 19. Anti-screenshot curtain, PrintScreen/Win+Shift+S/Ctrl+Shift+S, window blur & disabled watermark
+suite.test('Proctor Anti-Screenshot: Activates privacy shield on PrintScreen, Snipping blur & keeps question area watermark-free', () => {
   auth.register({
     nama: 'Bima Pratama',
     email: 'bima@cat.id',
@@ -486,9 +486,9 @@ suite.test('Proctor Anti-Screenshot: Activates privacy shield on PrintScreen, Sn
   screenExamEl.classList.remove('hidden');
   Proctor.syncCopyProtection();
 
-  // Dynamic participant watermark rendered inside question card
-  assertEqual(watermarkEl.classList.contains('hidden'), false, 'Watermark shown during active exam');
-  assert(watermarkEl.innerHTML.includes('27-01-081299988877'), 'Watermark stamps active noPeserta');
+  // Question card stays clean without diagonal watermark overlay
+  assertEqual(watermarkEl.classList.contains('hidden'), true, 'Watermark remains hidden during active exam');
+  assertEqual(watermarkEl.innerHTML, '', 'Watermark content remains empty during active exam');
 
   // Window blur (e.g. Win+Shift+S Snipping Tool overlay) immediately engages privacy shield
   env.window.dispatchEvent({ type: 'blur' });

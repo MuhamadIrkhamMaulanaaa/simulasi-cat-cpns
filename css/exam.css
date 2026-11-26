@@ -357,6 +357,7 @@ body.in-exam #screenExam {
   border: 1.5px solid var(--border-color);
   border-radius: var(--radius-md);
   background: var(--bg-surface);
+  color: var(--text-primary);
   cursor: pointer;
   transition: all var(--transition-fast);
   text-align: left;
@@ -367,13 +368,22 @@ body.in-exam #screenExam {
   box-sizing: border-box;
 }
 
+[data-theme="dark"] .option-btn {
+  background: #111827;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
 .option-btn:not(.is-review):hover {
   border-color: var(--bkn-blue);
   background: #f0f9ff;
+  color: var(--text-primary);
 }
 
 [data-theme="dark"] .option-btn:not(.is-review):hover {
-  background: #082f49;
+  border-color: #38bdf8;
+  background: #0c3556;
+  color: #ffffff;
 }
 
 .option-btn.is-review {
@@ -401,13 +411,18 @@ body.in-exam #screenExam {
 
 [data-theme="dark"] .option-btn.selected {
   border-color: #38bdf8;
-  background: #082f49;
-  color: #7dd3fc;
+  background: #0c4a6e;
+  color: #e0f2fe;
 }
 
 .option-btn.correct {
   border-color: var(--color-answered);
   background: var(--color-answered-light);
+  color: #14532d;
+}
+
+[data-theme="dark"] .option-btn.correct {
+  color: #dcfce7;
 }
 
 .option-btn.correct .opt-letter {
@@ -419,6 +434,11 @@ body.in-exam #screenExam {
 .option-btn.wrong {
   border-color: var(--color-empty);
   background: var(--color-empty-light);
+  color: #7f1d1d;
+}
+
+[data-theme="dark"] .option-btn.wrong {
+  color: #fee2e2;
 }
 
 .option-btn.wrong .opt-letter {
@@ -442,6 +462,12 @@ body.in-exam #screenExam {
   flex-shrink: 0;
   margin-top: 1px;
   transition: all var(--transition-fast);
+}
+
+[data-theme="dark"] .opt-letter {
+  background: #1e293b;
+  border-color: #64748b;
+  color: #f8fafc;
 }
 
 .option-btn.selected .opt-letter {
@@ -501,6 +527,30 @@ body.in-exam #screenExam {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.btn-nav {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-color);
+}
+
+.btn-nav:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--bkn-blue);
+  color: var(--bkn-blue);
+}
+
+[data-theme="dark"] .btn-nav {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+[data-theme="dark"] .btn-nav:hover:not(:disabled) {
+  background: #0c4a6e;
+  border-color: #38bdf8;
+  color: #ffffff;
 }
 
 .btn-doubt-toggle {
@@ -1255,46 +1305,8 @@ body.exam-copy-locked .opt-text img {
 }
 
 /* ==========================================================================
-   ANTI-SCREENSHOT PRIVACY SHIELD & CANDIDATE WATERMARK
+   ANTI-SCREENSHOT PRIVACY SHIELD
    ========================================================================== */
-.exam-watermark-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 38px 18px;
-  padding: 28px 18px;
-  opacity: 0.048;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-.exam-watermark-layer.hidden {
-  display: none;
-}
-
-[data-theme="dark"] .exam-watermark-layer {
-  opacity: 0.068;
-}
-
-.exam-watermark-tile {
-  transform: rotate(-24deg);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--bkn-navy);
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-[data-theme="dark"] .exam-watermark-tile {
-  color: #e2e8f0;
-}
-
 body.exam-screenshot-shield #screenExam,
 body.exam-screenshot-shield .top-header {
   filter: blur(26px) brightness(0.25) !important;

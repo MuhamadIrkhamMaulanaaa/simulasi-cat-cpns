@@ -168,25 +168,8 @@ const Proctor = (function () {
     if (typeof document === 'undefined') return;
     const layer = document.getElementById('examWatermarkLayer');
     if (!layer) return;
-    const locked = isExamCopyProtected();
-    layer.classList.toggle('hidden', !locked);
-    if (!locked) {
-      layer.innerHTML = '';
-      return;
-    }
-    const user =
-      typeof window !== 'undefined' && window.Storage && typeof window.Storage.getActiveUser === 'function'
-        ? window.Storage.getActiveUser()
-        : null;
-    const rawLabel =
-      user && user.noPeserta
-        ? `${user.noPeserta} • ${(user.nama || 'PESERTA').slice(0, 18)}`
-        : 'CAT BKN 2027 • DILARANG SCREENSHOT';
-    const safeLabel = String(rawLabel)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-    layer.innerHTML = Array.from({ length: 12 }, () => `<span class="exam-watermark-tile">${safeLabel}</span>`).join('');
+    layer.classList.add('hidden');
+    layer.innerHTML = '';
   }
 
   function syncCopyProtection() {

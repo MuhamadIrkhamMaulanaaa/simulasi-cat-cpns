@@ -1,0 +1,17 @@
+# CAT CASN / CPNS 2027 — Platform Simulasi Ujian & Analisis Soal
+
+Aplikasi web simulasi **Computer Assisted Test (CAT)** CASN/CPNS 2027 sesuai standar BKN (**KepmenPANRB 321/2024**) dengan **1.514 bank soal** dalam **24 paket ujian** (12 paket Gratis & 12 paket Terkunci, durasi realistis ≤ 120 menit/paket), mencakup SKD Full, FR Kedinasan, Bank Drill Fokus, Tryout Fokus PDF, Kisi-Kisi SKD 2026 & Update TIU Terbaru (91 diagram figural SVG), serta SKB Teknis & Pendidik, dilengkapi webcam AI proctoring lokal, pembobotan TKP 1–5, mode gelap/terang, dan pembahasan interaktif.
+
+- **URL Live (Cloudflare Workers):** https://simulasirkham-cat-cpns.irkham.workers.dev
+- **URL Live (Vercel):** https://simulasi-cat-cpns-live.vercel.app
+- **GitHub Repository:** https://github.com/MuhamadIrkhamMaulanaaa/simulasi-cat-cpns
+
+## Pengujian Lokal
+
+```powershell
+node tests/verify_m1_final.js
+node tests/run_all_tests.js
+node tests/adversarial_boundary_stress.js
+```
+
+*(Lihat juga `TEST_READY.md` dan `ARSITEKTUR_DAN_DESIGN_SYSTEM.md` untuk detail arsitektur serta cakupan 189 E2E + 23 adversarial test.)*

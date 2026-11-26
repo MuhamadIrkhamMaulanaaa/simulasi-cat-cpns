@@ -1,9 +1,11 @@
 # Exclude non-web, docs, archives, and test files from Cloudflare Workers Static Assets
 .git/
 .vercel/
+.wrangler/
 CPNS/
 DEPLOY_CLOUDFLARE/
 Dokumen/
+Kumpulan soal CPNS/
 tests/
 
 *.pdf

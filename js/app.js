@@ -163,9 +163,25 @@ function openGoogleDriveFolder() {
   }
 }
 
+const LOCKED_PACKAGE_IDS = new Set([
+  'fokus_twk_pdf_2',
+  'fokus_tiu_pdf_numerik',
+  'fokus_tiu_pdf_figural',
+  'kisi_tiu_verbal_2026',
+  'kisi_tiu_numerik_1_2026',
+  'kisi_tiu_numerik_2_2026',
+  'kisi_tiu_figural_2026',
+  'kisi_tkp_2026',
+  'skb_p4',
+  'skb_hots',
+  'skb_prakom',
+  'skb_ptp_guru'
+]);
+
 function isPackageLocked(pkgId) {
   if (isFeatureUnlocked()) return false;
-  return ['twk_drill', 'tiu_drill', 'tkp_drill'].includes(pkgId) || String(pkgId).startsWith('skb_');
+  const id = String(pkgId || '');
+  return LOCKED_PACKAGE_IDS.has(id) || id.startsWith('skb_');
 }
 
 function openLockedPackage(pkgId, mode) {
@@ -175,9 +191,14 @@ function openLockedPackage(pkgId, mode) {
     return;
   }
 
-  let title = 'Akses Terkunci: Paket Bank Soal Fokus';
-  let desc = 'Paket drill soal fokus ini memerlukan kata sandi resmi. Hubungi WhatsApp Admin untuk meminta password.';
-  let waMsg = 'Halo Admin, saya minta password akses paket latihan CPNS 2027';
+  const matchedPkg = Array.isArray(window.PACKAGES)
+    ? window.PACKAGES.find((p) => p.id === pkgId)
+    : null;
+  let title = matchedPkg
+    ? `Akses Terkunci: ${matchedPkg.title}`
+    : 'Akses Terkunci: Paket Bank Soal Fokus';
+  let desc = 'Paket soal premium ini dilindungi kata sandi resmi. Hubungi WhatsApp Admin untuk membuka seluruh 12 paket terkunci sekaligus.';
+  let waMsg = `Halo Admin, saya minta password akses paket ${matchedPkg ? matchedPkg.title : 'latihan CPNS 2027'}`;
 
   if (pkgId === 'twk_drill') {
     title = 'Akses Terkunci: Bank Drill Fokus TWK';

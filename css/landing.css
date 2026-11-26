@@ -955,6 +955,7 @@ body.is-logged-in .faq-section {
 }
 
 @media (max-width: 640px) {
+
   .timeline-row,
   .timeline-row.cols-4,
   .timeline-row.cols-3 {

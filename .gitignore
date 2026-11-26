@@ -1,10 +1,12 @@
 # Personal documents & heavy PDFs
 Dokumen/
+Kumpulan soal CPNS/
 *.pdf
 
 # Deployment bundles & temp
 DEPLOY_CLOUDFLARE/
 DEPLOY_CLOUDFLARE_CAT_CPNS_2027.zip
+.wrangler/
 *.zip
 .DS_Store
 Thumbs.db

@@ -21,7 +21,7 @@ const Landing = (function () {
   const HERO_SLIDES = [
     {
       title: 'Seleksi CPNS &amp; Sekolah Kedinasan 2027',
-      tag: 'Pelaksanaan SKD &amp; SKB Metode CAT BKN • 610 Soal',
+      tag: 'Pelaksanaan SKD &amp; SKB Metode CAT BKN • 1514 Soal',
       desc: 'Ikuti simulasi CAT BKN 110 soal (100 menit) sesuai KepmenPANRB 321/2024 lengkap dengan timer anti-drift, pengawasan kamera proctor, serta review rumus cepat &lt;15 detik.'
     },
     {
