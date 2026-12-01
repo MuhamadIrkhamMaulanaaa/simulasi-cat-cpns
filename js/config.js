@@ -88,6 +88,10 @@ const CAT_CONFIG = {
     return digest === this.private674PasswordHash;
   },
   adminWhatsApp: '087784800668',
+  communityLinks: {
+    discussionGroupUrl: 'https://chat.whatsapp.com/EGjwVUm1Sqg7UIqkfaJlMI',
+    simultaneousTryoutUrl: 'https://chat.whatsapp.com/EGjwVUm1Sqg7UIqkfaJlMI'
+  },
   defaultSheetUrl: 'https://script.google.com/macros/s/AKfycbysWUcwKQKOf7QD3Br4vZZBFtMaDaxc_2EYVZIzC7vtnIErmsM8THi4OlGcRMK4jKxsUA/exec',
   passingGrade: {
     TWK: 65,

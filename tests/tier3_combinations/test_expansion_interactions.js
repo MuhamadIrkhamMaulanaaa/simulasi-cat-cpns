@@ -385,6 +385,123 @@ suite.test('Interaction: KepmenPANRB 674/2026 subtest PG (65/166/80-85-60) & Ful
   assertIncludes(doc.getElementById('resTieBreakerBox').innerHTML, 'Disabilitas', 'Result renders Disabilitas & Papua scheme status');
 });
 
+// 11. UiMoments interactive landing overhaul: Mini-Tes 3 Soal, KPI 500+, Bento AI/674/Group, PG Simulator & FAQ Accordion
+suite.test('Interaction: UiMoments renders interactive Mini-Tes, 500+ KPI strip, AI Security demo, PG 674/2026 Simulator, Group link & FAQ accordion', () => {
+  ctx = mountAppSandbox();
+  const { window: win, document: doc, consoleErrors } = ctx;
+
+  assert(Boolean(win.UiMoments), 'window.UiMoments must be mounted');
+  assertIncludes(doc.getElementById('landingStatsStrip').innerHTML, '500+', 'KPI strip must show 500+ registered web accounts');
+  assertIncludes(doc.getElementById('landingStatsStrip').innerHTML, '1.300+', 'KPI strip must show 1.300+ WA group participants');
+  assertIncludes(doc.getElementById('landingCommunityBanner').innerHTML, 'https://chat.whatsapp.com/EGjwVUm1Sqg7UIqkfaJlMI', 'Community banner must link official WhatsApp group');
+
+  // Verify 5 options A-E in Hero Mini-Tes & Indonesia archipelago SVG asset
+  const initialStageHtml = doc.getElementById('heroInteractiveStage').innerHTML;
+  for (const optKey of ['A', 'B', 'C', 'D', 'E']) {
+    assertIncludes(initialStageHtml, `<span class="mini-opt-key">${optKey}</span>`, `Mini-Tes must render option ${optKey}`);
+  }
+  assert(fs.existsSync(path.join(ROOT_DIR, 'assets', 'indonesia-map.svg')), 'assets/indonesia-map.svg must exist');
+  const htmlIndex = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  assertIncludes(htmlIndex, 'Kementerian Pendidikan Tinggi, Sains, dan Teknologi', 'Formasi dropdown includes 15 ministries');
+  assertIncludes(htmlIndex, 'Badan Gizi Nasional (BGN)', 'Formasi dropdown includes 9 central agencies');
+
+  // Interactive 3-question Mini-Tes in Hero
+  win.UiMoments.selectMiniAnswer('MINI_TWK', 'A');
+  win.UiMoments.nextMiniQuestion();
+  win.UiMoments.selectMiniAnswer('MINI_TIU', 'B');
+  win.UiMoments.nextMiniQuestion();
+  win.UiMoments.selectMiniAnswer('MINI_TKP', 'A');
+  win.UiMoments.nextMiniQuestion();
+  assertIncludes(doc.getElementById('heroInteractiveStage').innerHTML, '15', 'All-correct Mini-Tes must score 15/15');
+
+  // Interactive Feature Bento tabs & Privacy Shield demo
+  win.UiMoments.setFeatureTab('security');
+  win.UiMoments.toggleShieldPreview();
+  assertIncludes(doc.getElementById('landingFeatureBento').innerHTML, 'is-shielded', 'Security tab must activate interactive blur shield preview');
+  win.UiMoments.setFeatureTab('kepmen674');
+  assertIncludes(doc.getElementById('landingFeatureBento').innerHTML, '20 November 2026', 'KepmenPANRB 674/2026 tab must cite 20 November 2026');
+
+  // Interactive Passing Grade Simulator across schemes
+  win.UiMoments.setPgScheme('cumlaude');
+  win.UiMoments.updatePgSlider('twk', 60);
+  win.UiMoments.updatePgSlider('tiu', 90);
+  win.UiMoments.updatePgSlider('tkp', 165);
+  assertIncludes(doc.getElementById('landingPgSimulator').innerHTML, 'LULUS AMBANG BATAS CUM LAUDE', 'PG Simulator evaluates Cum Laude & Diaspora accurately');
+
+  // Interactive 2-col '+' FAQ Accordion & Official BKN Schedule + SSCASN link
+  win.UiMoments.toggleFaqAccordion(1);
+  assertIncludes(doc.getElementById('faqAccordionList').innerHTML, 'aria-expanded="true"', 'FAQ accordion toggles open state');
+  assertIncludes(doc.getElementById('faqAccordionList').innerHTML, 'faq-plus-svg', 'FAQ uses centered geometric SVG plus icon');
+  assertIncludes(doc.getElementById('landingPgSimulator').innerHTML, 'Jadwal Resmi BKN', 'PG Simulator section includes Official BKN Schedule');
+  assertIncludes(doc.getElementById('landingPgSimulator').innerHTML, 'https://sscasn.bkn.go.id/', 'BKN Schedule links directly to official sscasn.bkn.go.id');
+  assertIncludes(doc.getElementById('landingCommunityBanner').innerHTML, 'community-visual-invite', 'Community banner renders animated right-hand visual card');
+  assert(fs.existsSync(path.join(ROOT_DIR, 'assets', 'community-group.png')), 'assets/community-group.png must exist');
+  assertIncludes(doc.getElementById('landingCommunityBanner').innerHTML, 'assets/community-group.png', 'Community banner renders uploaded community-group.png illustration');
+  assert(!doc.getElementById('landingCommunityBanner').innerHTML.includes('comm-avatar-stack'), 'Legacy IR/AN/DW avatar stack must be replaced');
+
+  // Verify Tryout ("TO") packages precede all Drill / Bank Soal packages in PACKAGES & #packageList
+  const pkgIds = (win.PACKAGES || []).map((p) => p.id);
+  const toIds = ['skd_hots', 'skd_p1', 'skd_p2', 'skd_p3', 'kepmen674_full', 'skb_p4', 'fokus_twk_pdf', 'fokus_tiu_pdf', 'fokus_tkp_pdf'];
+  const drillIds = ['fr_bocoran', 'twk_drill', 'tiu_drill', 'tkp_drill', 'kisi_twk_2026', 'skb_hots', 'skb_prakom', 'skb_ptp_guru'];
+  const maxToIdx = Math.max(...toIds.map((id) => pkgIds.indexOf(id)));
+  const minDrillIdx = Math.min(...drillIds.map((id) => pkgIds.indexOf(id)));
+  assert(maxToIdx < minDrillIdx, `All Tryout packages (max idx ${maxToIdx}) must appear before Drill/Bank packages (min idx ${minDrillIdx})`);
+
+  win.Landing.resetPackageFilters();
+  const fullPkgListHtml = doc.getElementById('packageList').innerHTML;
+  assert(fullPkgListHtml.indexOf("openPrepModal('skd_hots')") < fullPkgListHtml.indexOf("openPrepModal('twk_drill')"), 'Rendered #packageList places Tryout SKD above Bank Drill');
+  assert(fullPkgListHtml.indexOf("openPrepModal('fokus_tkp_pdf')") < fullPkgListHtml.indexOf("openPrepModal('fr_bocoran')"), 'Rendered #packageList places Tryout Fokus above Drill Bocoran');
+
+  // Verify Indonesia SVG map contains all 38 provincial capitals + IKN (and replaces generic BKN Pusat)
+  const mapSvg = fs.readFileSync(path.join(ROOT_DIR, 'assets', 'indonesia-map.svg'), 'utf8');
+  assert(!mapSvg.includes('BKN Pusat'), 'indonesia-map.svg must use provincial capital names instead of BKN Pusat');
+  const expectedCapitals = [
+    'Banda Aceh', 'Medan', 'Padang', 'Pekanbaru', 'Tanjungpinang', 'Jambi', 'Bengkulu', 'Palembang', 'Pangkalpinang', 'Bandar Lampung',
+    'Serang', 'Jakarta', 'Bandung', 'Semarang', 'Yogyakarta', 'Surabaya',
+    'Denpasar', 'Mataram', 'Kupang',
+    'Pontianak', 'Palangka Raya', 'Banjarbaru', 'Samarinda', 'Tanjung Selor', 'IKN',
+    'Manado', 'Gorontalo', 'Palu', 'Mamuju', 'Makassar', 'Kendari',
+    'Sofifi', 'Ambon',
+    'Sorong', 'Manokwari', 'Nabire', 'Jayapura', 'Wamena', 'Merauke'
+  ];
+  for (const cap of expectedCapitals) {
+    assertIncludes(mapSvg, `>${cap}</text>`, `indonesia-map.svg must plot provincial capital "${cap}"`);
+  }
+
+  // Verify Preview Ruang Ujian uses interactive AI/Anti-SS/Timer simulator (no stock photo) & shares fixed panel class
+  win.UiMoments.setHeroVisualTab('visual');
+  const visualStageHtml = doc.getElementById('heroInteractiveStage').innerHTML;
+  assert(!visualStageHtml.includes('hero-candidates.jpg'), 'Preview Ruang Ujian must not use people stock photo');
+  assertIncludes(visualStageHtml, 'hero-stage-fixed-panel', 'Preview Ruang Ujian uses locked height panel');
+  assertIncludes(visualStageHtml, 'AI Kamera Lokal', 'Preview Ruang Ujian explains local AI');
+  win.UiMoments.setPreviewSubMode('antiss');
+  win.UiMoments.togglePreviewShield();
+  assertIncludes(doc.getElementById('heroInteractiveStage').innerHTML, 'is-blurred', 'Preview Anti-SS simulates blur shield');
+  win.UiMoments.setPreviewSubMode('timer');
+  assertIncludes(doc.getElementById('heroInteractiveStage').innerHTML, 'Waktu 100 Menit', 'Preview Timer explains 100-minute wall-clock');
+  win.UiMoments.setHeroVisualTab('mini');
+
+  win.UiMoments.toggleScheduleStep(0);
+  assertIncludes(doc.getElementById('landingPgSimulator').innerHTML, 'Pengumuman Seleksi', 'BKN Schedule renders official stages');
+
+  // Logged-in portal Free-Only filter & List/Grid view switcher
+  win.Landing.toggleFreeOnlyPackages();
+  assertEqual(doc.getElementById('packageList').innerHTML.includes('TERKUNCI'), false, 'Free-only toggle hides locked packages');
+  win.Landing.toggleFreeOnlyPackages();
+  win.Landing.setPackageViewMode('grid');
+  assert(doc.getElementById('packageList').classList.contains('is-grid-mode'), 'setPackageViewMode("grid") applies is-grid-mode');
+  win.Landing.setPackageViewMode('list');
+  assert(doc.getElementById('packageList').classList.contains('is-list-mode'), 'setPackageViewMode("list") applies is-list-mode');
+
+  // Strict Zero-Gradient Anti-AI-Slop Audit across CSS, HTML & SVG Assets
+  for (const rel of ['css/tokens.css', 'css/base.css', 'css/components.css', 'css/landing.css', 'css/exam.css', 'css/result.css', 'index.html', 'assets/favicon.svg', 'assets/indonesia-map.svg']) {
+    const content = fs.readFileSync(path.join(ROOT_DIR, rel), 'utf8');
+    assert(!/(?:linear|radial|conic)-gradient\s*\(/i.test(content), `${rel} must contain zero CSS/SVG gradients`);
+  }
+
+  assertEqual(consoleErrors.length, 0, `UiMoments interactions must produce 0 console errors (got ${consoleErrors.join('; ')})`);
+});
+
 module.exports = suite;
 
 if (require.main === module) {

@@ -56,13 +56,14 @@ body.in-exam #screenExam {
 }
 
 .cat-stat-val {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 0.95rem;
   font-weight: 700;
   color: #ffffff;
 }
 
-.cat-stat-val.c-ans { color: #38bdf8; }
+.cat-stat-val.c-ans { color: #60a5fa; }
 .cat-stat-val.c-doubt { color: #fbbf24; }
 .cat-stat-val.c-empty { color: #ffffff; }
 
@@ -107,12 +108,12 @@ body.in-exam #screenExam {
 }
 
 .timer-num {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.5px;
+  letter-spacing: -0.01em;
 }
 
 .timer-sub {
@@ -233,7 +234,7 @@ body.in-exam #screenExam {
 }
 
 .q-tag {
-  background: var(--bkn-navy);
+  background: var(--primary);
   color: #ffffff;
   border-radius: var(--radius-sm);
   font-size: 0.75rem;
@@ -375,14 +376,14 @@ body.in-exam #screenExam {
 }
 
 .option-btn:not(.is-review):hover {
-  border-color: var(--bkn-blue);
-  background: #f0f9ff;
+  border-color: var(--primary);
+  background: var(--tonal-blue);
   color: var(--text-primary);
 }
 
 [data-theme="dark"] .option-btn:not(.is-review):hover {
-  border-color: #38bdf8;
-  background: #0c3556;
+  border-color: #60a5fa;
+  background: #172554;
   color: #ffffff;
 }
 
@@ -403,16 +404,16 @@ body.in-exam #screenExam {
 }
 
 .option-btn.selected {
-  border-color: var(--bkn-blue);
-  background: #e0f2fe;
-  color: #0369a1;
+  border-color: var(--primary);
+  background: var(--tonal-blue);
+  color: var(--primary);
   font-weight: 600;
 }
 
 [data-theme="dark"] .option-btn.selected {
-  border-color: #38bdf8;
-  background: #0c4a6e;
-  color: #e0f2fe;
+  border-color: #60a5fa;
+  background: #1e3a8a;
+  color: #eff6ff;
 }
 
 .option-btn.correct {

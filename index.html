@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1481c6">
+  <meta name="theme-color" content="#1d63dc">
   <title>Simulasi CAT BKN CPNS 2027 (1574 Soal)</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -27,30 +27,23 @@
   <header id="siteHeader" class="site-header">
     <div class="header-inner">
       <div class="brand-group" onclick="handleBrandClick()" title="Kembali ke Beranda">
-        <div class="brand-logo-pill">
-          <span class="brand-logo-main">SSCASN</span>
-          <span class="brand-logo-sub">Simulasi CAT CPNS 2027</span>
+        <img src="assets/favicon.svg" alt="Logo CAT CPNS" width="38" height="38" class="brand-mark-svg">
+        <div class="brand-wordmark">
+          <span class="brand-wordmark-main">CAT<span>CPNS</span></span>
+          <span class="brand-wordmark-sub">Simulasi Seleksi 2026/2027</span>
         </div>
         <div class="portal-brand-wrap">
-          <div class="portal-emblem-box" aria-hidden="true">
-            <img src="assets/favicon.svg" alt="" width="36" height="36"
-              style="width:100%; height:100%; border-radius:9px; display:block;">
-          </div>
-          <div class="brand-text-wrap">
-            <span class="brand-title" id="hdrPortalTitle">Beranda Simulasi &amp; Paket Soal</span>
-            <span class="brand-pill" id="hdrPortalSubtitle">Sistem Simulasi Seleksi Calon Aparatur Sipil Negara (CAT BKN
-              2027)</span>
-          </div>
+          <span class="brand-title" id="hdrPortalTitle">Portal Simulasi</span>
+          <span class="brand-pill" id="hdrPortalSubtitle">CAT BKN 2026/2027</span>
         </div>
       </div>
 
       <nav class="top-nav-links" aria-label="Navigasi Utama">
         <button type="button" class="top-nav-link active" onclick="scrollHomeSection('top')">Beranda</button>
-        <button type="button" class="top-nav-link" onclick="scrollHomeSection('timeline')">Paket Penuh</button>
-        <button type="button" class="top-nav-link" onclick="openPortalTabOrLogin('pkg')">Portal Paket</button>
-        <button type="button" class="top-nav-link" onclick="openPortalTabOrLogin('cheat')">Materi &amp; SKB</button>
-        <button type="button" class="top-nav-link" onclick="openPortalTabOrLogin('hist')">Riwayat</button>
-        <button type="button" class="top-nav-link" onclick="scrollHomeSection('faq')">Panduan &amp; FAQ</button>
+        <button type="button" class="top-nav-link" onclick="scrollHomeSection('pgsim')">Jadwal &amp; PG</button>
+        <button type="button" class="top-nav-link" onclick="scrollHomeSection('features')">Fitur</button>
+        <button type="button" class="top-nav-link" onclick="scrollHomeSection('timeline')">Jalur Paket</button>
+        <button type="button" class="top-nav-link" onclick="scrollHomeSection('faq')">FAQ</button>
       </nav>
 
       <div id="catHeaderStats" class="cat-header-stats hidden">
@@ -102,13 +95,7 @@
         <button type="button" id="btnHdrMenu" class="btn btn-ghost-dark hidden" onclick="showScreen('home')">Menu
           Paket</button>
         <button type="button" id="btnHdrRegister" class="btn hdr-register-btn"
-          onclick="openAuthModal(null, 'register')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-          </svg>
-          Buat Akun
-        </button>
+          onclick="openAuthModal(null, 'register')">Daftar Gratis</button>
         <div id="hdrUserMenuWrap" class="hdr-user-menu-wrap">
           <button type="button" id="btnHdrUserWidget" class="btn hdr-login-btn" onclick="handleHeaderUserClick()">Masuk
             / Daftar</button>
@@ -118,7 +105,7 @@
               <div class="hdr-dropdown-sub" id="hdrDropdownUserNo">-</div>
             </div>
             <button type="button" class="hdr-dropdown-item"
-              onclick="closeHeaderUserMenu(); switchHomeTab('profile', true);">Profile Saya</button>
+              onclick="closeHeaderUserMenu(); switchHomeTab('profile', true);">Profil Saya</button>
             <button type="button" class="hdr-dropdown-item"
               onclick="closeHeaderUserMenu(); switchHomeTab('hist', true);">Riwayat Ujian</button>
             <button type="button" class="hdr-dropdown-item"
@@ -146,91 +133,92 @@
 
   <div class="main-container">
     <div id="screenHome" style="display:flex; flex-direction:column;">
+      <!-- BAB 1: PANORAMA NUSANTARA HERO (UNOBSTRUCTED MAP) + DEDICATED INTERACTIVE STAGE -->
       <section id="homeHeroSection" class="landing-hero">
-        <div class="hero-map-bg" aria-hidden="true"></div>
-        <div class="hero-inner">
-          <div class="hero-left">
-            <h1 id="heroTitleText" class="hero-title">Seleksi CPNS &amp; Sekolah Kedinasan 2027</h1>
-            <div id="heroTagText" class="hero-tag">Pelaksanaan SKD &amp; SKB Metode CAT BKN &bull; 1574 Soal</div>
+        <div class="hero-panorama-inner">
+          <div class="hero-center-copy">
+            <div id="heroTagText" class="hero-tag">KepmenPANRB 674/2026 &bull; 1574 Soal &bull; 1.300+ Anggota Grup WA</div>
+            <h1 id="heroTitleText" class="hero-title">Latihan CAT CPNS dengan <span class="text-solid-accent">standar resmi BKN.</span></h1>
             <p id="heroSubtitleText" class="hero-subtitle">
-              Ikuti simulasi CAT BKN 110 soal (100 menit) sesuai KepmenPANRB 674/2026 &amp; 321/2024 lengkap dengan timer anti-drift,
-              pengawasan kamera proctor, serta review rumus cepat &lt;15 detik.
+              Simulasi berbasis komputer dengan materi terbaru 2026, pengawas kamera AI lokal, dan belasan paket tryout gratis bersama 500+ peserta terdaftar.
             </p>
-            <div class="hero-carousel-controls">
-              <button type="button" class="hero-slide-arrow" onclick="prevHeroSlide()"
-                aria-label="Slide Sebelumnya">&lsaquo;</button>
-              <div id="heroSlideDots" class="hero-slide-dots"></div>
-              <button type="button" class="hero-slide-arrow" onclick="nextHeroSlide()"
-                aria-label="Slide Berikutnya">&rsaquo;</button>
-            </div>
+            <div id="heroSlideDots" class="hidden" aria-hidden="true"></div>
             <div class="hero-actions">
-              <button type="button" class="btn btn-hero-white" onclick="openPortalTabOrLogin('pkg', 'skd_hots')">Mulai
-                Tryout SKD Utama</button>
-              <button type="button" id="heroAuthCtaBtn" class="btn btn-ghost-dark" onclick="openAuthModal()">Daftar /
-                Masuk Peserta</button>
-              <button type="button" class="btn btn-ghost-dark" onclick="scrollHomeSection('timeline')">Lihat Paket Soal
-                Penuh</button>
-            </div>
-            <div class="pg-infographic hero-pg-strip">
-              <div class="pg-card">
-                <div class="pg-card-subtest">TWK (30 Soal)</div>
-                <div class="pg-card-threshold">&ge; 65</div>
-                <div class="pg-card-desc">Maks. 150 &bull; +5 / 0</div>
-              </div>
-              <div class="pg-card">
-                <div class="pg-card-subtest">TIU (35 Soal)</div>
-                <div class="pg-card-threshold">&ge; 80</div>
-                <div class="pg-card-desc">Maks. 175 &bull; +5 / 0</div>
-              </div>
-              <div class="pg-card">
-                <div class="pg-card-subtest">TKP (45 Soal)</div>
-                <div class="pg-card-threshold">&ge; 166</div>
-                <div class="pg-card-desc">Maks. 225 &bull; Skala 1&ndash;5</div>
-              </div>
-              <div class="pg-card">
-                <div class="pg-card-subtest">Target 3x Formasi</div>
-                <div class="pg-card-threshold">&ge; 430</div>
-                <div class="pg-card-desc">Maks. 550 &bull; TKP&rarr;TIU&rarr;TWK</div>
-              </div>
+              <button type="button" class="btn btn-primary hero-cta-main" onclick="openPortalTabOrLogin('pkg', 'skd_hots')">Mulai Tryout Gratis &rarr;</button>
+              <button type="button" id="heroAuthCtaBtn" class="btn btn-secondary hero-cta-sub" onclick="openAuthModal()">Daftar / Masuk Peserta</button>
+              <a href="https://chat.whatsapp.com/EGjwVUm1Sqg7UIqkfaJlMI" target="_blank" rel="noopener noreferrer"
+                class="btn btn-outline hero-cta-sub">Grup Pembahasan WA</a>
             </div>
           </div>
-          <div class="hero-right-visual">
-            <img src="assets/hero-candidates.jpg" alt="Calon Peserta Seleksi ASN CPNS &amp; Kedinasan 2027"
-              class="hero-candidates-img">
+
+          <div class="hero-nusantara-showcase" aria-hidden="true">
+            <img src="assets/indonesia-map.svg" alt="" class="hero-nusantara-svg">
           </div>
+        </div>
+
+        <div id="landingStatsStrip" class="landing-stats-strip landing-guest-section" aria-label="Ringkasan Platform"></div>
+
+        <div class="hero-interactive-band landing-guest-section">
+          <div id="heroInteractiveStage" class="hero-stage-container"></div>
         </div>
       </section>
 
+      <!-- BAB 2: JADWAL RESMI BKN + SIMULATOR PASSING GRADE 674/2026 -->
+      <section id="landingPgSimulator" class="landing-pg-sim landing-guest-section" aria-label="Jadwal Resmi dan Simulator Passing Grade"></section>
+
+      <!-- BAB 3: INTERACTIVE FEATURE SWITCHER + SLEEK TRACK LIST -->
+      <div class="landing-surface-white landing-guest-section">
+        <section id="landingFeatureBento" class="landing-feature-bento" aria-label="Keunggulan Platform"></section>
+        <section id="sectionTimelinePengadaan" class="timeline-section">
+          <div class="section-heading-clean">
+            <span class="section-pill-tag">Eksplorasi Kurikulum</span>
+            <h2>Pilih jalur latihan <span class="text-solid-accent">sesuai target formasi</span></h2>
+            <p>Mulai dari simulasi SKD penuh 110 soal hingga drill spesifik subtes dan SKB teknis.</p>
+          </div>
+          <div id="timelineTrackPills" class="timeline-track-pills"></div>
+          <div id="timelineBoardContainer" class="timeline-board-clean"></div>
+        </section>
+      </div>
+
+      <!-- BAB 4: CLEAN 2-COLUMN '+' FAQ + TONAL COMMUNITY STRIP -->
+      <section id="sectionFaqPanduan" class="faq-section">
+        <div class="section-heading-clean">
+          <span class="section-pill-tag">? FAQ</span>
+          <h2>Pertanyaan yang <span class="text-solid-accent">sering diajukan</span></h2>
+          <p>Jawaban singkat seputar simulasi CAT, regulasi 2026, keamanan ujian, dan akses gratis.</p>
+        </div>
+        <div id="faqAccordionList" class="faq-grid"></div>
+      </section>
+
+      <section id="landingCommunityBanner" class="landing-community-banner landing-guest-section" aria-label="Tryout Serentak dan Grup Pembahasan"></section>
+
+      <!-- LOGGED-IN PORTAL WORKSPACE (CLEAN M3 NAVIGATION & NON-BOXY PACKAGE EXPLORER) -->
       <div id="homeSubNavStrip" class="sscasn-subnav-bar">
         <div class="sscasn-subnav-inner">
-          <div class="segmented-nav">
+          <div class="segmented-nav" role="tablist">
             <button type="button" class="nav-item active" id="tabNavPkg" onclick="switchHomeTab('pkg')">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
               </svg>
               Paket Ujian (28)
             </button>
             <button type="button" class="nav-item" id="tabNavHist" onclick="switchHomeTab('hist')">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" />
               </svg>
               Riwayat Ujian
             </button>
             <button type="button" class="nav-item" id="tabNavCheat" onclick="switchHomeTab('cheat')">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" />
               </svg>
-              Ringkasan Materi &amp; Rumus
+              Materi &amp; Rumus
             </button>
             <button type="button" class="nav-item hidden" id="tabNavProfile" onclick="switchHomeTab('profile')">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
               </svg>
-              Profile Saya
+              Profil Saya
             </button>
           </div>
         </div>
@@ -241,103 +229,75 @@
         <div id="userWelcomeBanner" class="user-strip" style="display:none;"></div>
 
         <div id="homeTabPkg">
-          <div id="personalSummaryBar" class="summary-bar-grid"></div>
+          <div id="personalSummaryBar" class="summary-ribbon"></div>
           <div class="pkg-controls-bar">
             <div id="pkgFilterPills" class="filter-pills"></div>
-            <div class="pkg-search-wrap">
-              <input type="search" id="pkgSearchInput" class="pkg-search-input"
-                placeholder="Cari paket, subtes, atau topik..." oninput="setPackageSearch(this.value)">
-              <button type="button" id="btnClearPkgSearch" class="btn-clear-search hidden"
-                onclick="setPackageSearch(''); document.getElementById('pkgSearchInput').value='';"
-                title="Hapus pencarian">&times;</button>
+            <div class="pkg-toolbar-right">
+              <button type="button" id="btnToggleFreeOnly" class="pkg-util-pill" onclick="toggleFreeOnlyPackages()">Gratis Saja</button>
+              <div class="pkg-view-switch" role="group" aria-label="Tampilan Daftar Paket">
+                <button type="button" id="btnPkgViewList" class="pkg-view-btn active" onclick="setPackageViewMode('list')" title="Tampilan Baris Bersih">Baris</button>
+                <button type="button" id="btnPkgViewCompact" class="pkg-view-btn" onclick="setPackageViewMode('grid')" title="Tampilan Grid 2 Kolom">2 Kolom</button>
+              </div>
+              <div class="pkg-search-wrap">
+                <input type="search" id="pkgSearchInput" class="pkg-search-input"
+                  placeholder="Cari paket atau topik..." oninput="setPackageSearch(this.value)">
+                <button type="button" id="btnClearPkgSearch" class="btn-clear-search hidden"
+                  onclick="setPackageSearch(''); document.getElementById('pkgSearchInput').value='';"
+                  title="Hapus pencarian">&times;</button>
+              </div>
             </div>
           </div>
-          <div class="package-grid" id="packageList"></div>
+          <div class="package-grid is-list-mode" id="packageList"></div>
         </div>
 
         <div id="homeTabCheat" class="hidden">
-          <div class="panel-card" style="margin-bottom:18px;">
-            <div
-              style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div class="panel-card" style="margin-bottom:24px;">
+            <div class="flex-between" style="margin-bottom:18px;">
               <div>
-                <span class="badge-tag-blue">MODUL RESMI CPNS 2027</span>
-                <h2 style="font-size:1.25rem; font-weight:800; color:var(--text-primary); margin:6px 0 2px 0;">Modul
-                  Materi Belajar &amp; Rumus Cepat CASN</h2>
-                <p style="font-size:0.86rem; color:var(--text-secondary); margin:0;">Akses Modul PDF Resmi, Rangkuman
-                  Materi SKD &amp; SKB, serta Rumus 15 Detik langsung dari Google Drive.</p>
+                <span class="badge-tag-blue">MODUL BELAJAR DIGITAL</span>
+                <h2 style="font-size:1.3rem; font-weight:800; color:var(--text-primary); margin:8px 0 4px;">Modul Materi &amp; Rumus Cepat CASN</h2>
+                <p style="font-size:0.88rem; color:var(--text-secondary); margin:0;">Akses PDF rangkuman SKD, pola gambar SVG, dan rumus praktis langsung di Google Drive.</p>
               </div>
+              <button type="button" class="btn btn-outline" onclick="openGoogleDriveFolder()">Buka Folder Drive Lengkap &rarr;</button>
             </div>
-            <div
-              style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:14px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px;">
               <div class="modul-card">
                 <div>
                   <div class="flex-between-mb8">
-                    <span class="badge-tag-green">JILID 1 • 112 HALAMAN</span>
+                    <span class="badge-tag-green">JILID 1 &bull; 112 HALAMAN</span>
                     <span id="materiLockBadge" class="badge-tag-red">TERKUNCI</span>
                   </div>
-                  <h3 style="font-size:1.02rem; font-weight:700; color:var(--text-primary); margin:0 0 6px 0;">Kupas
-                    Tuntas Materi SKD TWK, TIU, TKP HOTS CPNS 2027</h3>
-                  <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.45; margin:0 0 14px 0;">
-                    Master materi hafalan UUD 1945, Pilar Negara, Trik Penalaran Aljabar TIU, dan Analisis Kasus TKP
-                    BerAKHLAK skor 5 terverifikasi.
-                  </p>
+                  <h3 style="font-size:1.04rem; font-weight:700; color:var(--text-primary); margin:0 0 6px;">Kupas Tuntas Materi SKD TWK, TIU &amp; TKP HOTS</h3>
+                  <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.5; margin:0;">Rangkuman Empat Konsensus Kebangsaan, silogisme &amp; penalaran induktif TIU, serta indikator TKP skor 5.</p>
                 </div>
-                <button type="button" class="btn btn-primary btn-block-action" onclick="openModulFile(1)">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
-                  </svg>
-                  Buka Modul Jilid 1 (Google Drive)
-                </button>
+                <button type="button" class="btn btn-primary btn-block-action" onclick="openModulFile(1)">Buka Modul Jilid 1</button>
               </div>
               <div class="modul-card">
                 <div>
                   <div class="flex-between-mb8">
-                    <span class="badge-tag-green">JILID 2 • 156 HALAMAN</span>
-                    <span class="badge-tag-blue">UPDATE TERBARU</span>
+                    <span class="badge-tag-green">JILID 2 &bull; 156 HALAMAN</span>
+                    <span class="badge-tag-blue">EDISI TERBARU</span>
                   </div>
-                  <h3 style="font-size:1.02rem; font-weight:700; color:var(--text-primary); margin:0 0 6px 0;">Rumus
-                    Cepat 15 Detik &amp; Evaluasi FR One Shoot</h3>
-                  <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.45; margin:0 0 14px 0;">
-                    Kompilasi rumus hitung cepat TIU (P-Q, X-Y, Kotak Angka 3x3), silogisme, serta pola figural SVG
-                    langsung dari pengalaman lolos CASN.
-                  </p>
+                  <h3 style="font-size:1.04rem; font-weight:700; color:var(--text-primary); margin:0 0 6px;">Rumus Cepat &lt;15 Detik &amp; Pola Figural Matriks</h3>
+                  <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.5; margin:0;">Kompilasi hitung cepat perbandingan 2&ndash;3 data kuantitatif, deret angka, dan penalaran matriks 9 kotak.</p>
                 </div>
-                <button type="button" class="btn btn-primary btn-block-action" onclick="openModulFile(2)">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
-                  </svg>
-                  Buka Modul Jilid 2 (Google Drive)
-                </button>
+                <button type="button" class="btn btn-primary btn-block-action" onclick="openModulFile(2)">Buka Modul Jilid 2</button>
               </div>
-            </div>
-            <div style="text-align:center; margin-top:16px;">
-              <button type="button" class="btn btn-outline" onclick="openGoogleDriveFolder()"
-                style="border-color:#0284c7; color:#0284c7; font-weight:700; padding:8px 20px; font-size:0.84rem; border-radius:8px;">
-                Akses Seluruh Folder Google Drive Modul Lengkap
-              </button>
             </div>
           </div>
 
           <div class="panel-card">
-            <h2 style="font-size:1.15rem; font-weight:600; margin-bottom:14px;">Ringkasan Materi &amp; Rumus Kunci SKD
-              CPNS 2027 (TWK, TIU &amp; TKP)</h2>
-            <h3 class="cheat-heading">1. Rumus Cepat TIU &amp; Bocoran Kedinasan 2026 / CPNS 2027 (Target &lt; 15 Detik)
-            </h3>
+            <h2 style="font-size:1.2rem; font-weight:800; margin-bottom:6px;">Contekan Rumus &amp; Kata Kunci Cepat SKD</h2>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:18px;">Ringkasan pola soal yang paling sering keluar untuk dibaca cepat sebelum mulai simulasi.</p>
+            <h3 class="cheat-heading">1. Rumus Cepat TIU Numerik &amp; Logika (&lt; 15 Detik)</h3>
             <table class="cheat-table">
               <tr>
-                <th style="width:30%;">Tipe Soal FR SKD</th>
+                <th style="width:30%;">Tipe Soal</th>
                 <th>Rumus / Pola Kunci</th>
               </tr>
               <tr>
-                <td><strong>Kotak Angka 3 &times; 3 &amp; Segitiga Angka</strong></td>
-                <td>Uji rasio baris/kolom (<code>&times;2</code>, <code>+k</code>), operasi silang
-                  <code>(Kolom 1 &times; Kolom 2) &plusmn; c = Kolom 3</code>, atau selisih kuadrat
-                  <code>(b + a)(b &minus; a)</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>Operator Simbol Baru (a &otimes; b)</strong></td>
-                <td>Ikuti definisi posisi kiri (<code>a</code>) dan kanan (<code>b</code>) secara presisi; kerjakan
-                  bagian di dalam tanda kurung terlebih dahulu.</td>
+                <td><strong>Kotak Angka 3 &times; 3 &amp; Matriks</strong></td>
+                <td>Uji rasio baris/kolom (<code>&times;2</code>, <code>+k</code>), operasi silang <code>(Kolom 1 &times; Kolom 2) &plusmn; c = Kolom 3</code>, atau selisih kuadrat <code>(b + a)(b &minus; a)</code>.</td>
               </tr>
               <tr>
                 <td><strong>Proyek Terhenti Mendadak</strong></td>
@@ -349,78 +309,49 @@
               </tr>
               <tr>
                 <td><strong>Ekuivalensi &amp; Negasi Implikasi</strong></td>
-                <td><code>P &rarr; Q &equiv; ~Q &rarr; ~P &equiv; ~P &or; Q</code> &nbsp;|&nbsp;
-                  <code>~(P &rarr; Q) &equiv; P &and; ~Q</code></td>
+                <td><code>P &rarr; Q &equiv; ~Q &rarr; ~P &equiv; ~P &or; Q</code> &nbsp;|&nbsp; <code>~(P &rarr; Q) &equiv; P &and; ~Q</code></td>
               </tr>
               <tr>
                 <td><strong>Susul-Menyusul &amp; Berpapasan</strong></td>
-                <td>Susul: <code>t = &Delta;S / (V2 &minus; V1)</code> &nbsp;|&nbsp; Papasan:
-                  <code>t = S_total / (V1 + V2)</code></td>
+                <td>Susul: <code>t = &Delta;S / (V2 &minus; V1)</code> &nbsp;|&nbsp; Papasan: <code>t = S_total / (V1 + V2)</code></td>
               </tr>
               <tr>
                 <td><strong>Pecahan Istimewa Wajib Hafal</strong></td>
-                <td>
-                  <code>1/8 = 12,5% | 3/8 = 37,5% | 5/8 = 62,5% | 7/8 = 87,5% | 1/6 = 16,67% | 1/3 = 33&frac13;% | 5/6 = 83&frac13;%</code>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Selisih Kuadrat &amp; Resiprokal</strong></td>
-                <td><code>a&sup2; &minus; b&sup2; = (a + b)(a &minus; b)</code> &nbsp;|&nbsp; Jika
-                  <code>x + 1/x = k</code> maka <code>x&sup2; + 1/x&sup2; = k&sup2; &minus; 2</code></td>
+                <td><code>1/8 = 12,5% | 3/8 = 37,5% | 5/8 = 62,5% | 7/8 = 87,5% | 1/6 = 16,67% | 1/3 = 33&frac13;%</code></td>
               </tr>
             </table>
-            <h3 class="cheat-heading">2. Pembeda Kunci TWK: Sila ke-2 vs Sila ke-5 Pancasila</h3>
+            <h3 class="cheat-heading">2. Pembeda Cepat TWK: Sila ke-2 vs Sila ke-5</h3>
             <table class="cheat-table">
               <tr>
                 <th style="width:30%;">Sila Pancasila</th>
-                <th>Kata Kunci Pengunci Kasus</th>
+                <th>Kata Kunci Kasus</th>
               </tr>
               <tr>
                 <td><strong>Sila ke-2 (Kemanusiaan)</strong></td>
-                <td>Relasi personal antarmanusia, empati bencana darurat, kesetaraan martabat/HAM individu,
-                  anti-perundungan, kesopanan.</td>
+                <td>Relasi personal antarmanusia, empati darurat kemanusiaan, kesetaraan martabat/HAM individu, anti-perundungan.</td>
               </tr>
               <tr>
                 <td><strong>Sila ke-5 (Keadilan Sosial)</strong></td>
-                <td>Kesejahteraan publik luas, fasilitas umum, hak &amp; kewajiban warga, menghargai karya orang lain
-                  (anti-plagiarisme), hidup hemat/tidak boros, kemandirian ekonomi.</td>
+                <td>Kesejahteraan publik luas, pemerataan akses layanan umum, menghargai hak cipta, hidup hemat, kemandirian ekonomi.</td>
               </tr>
             </table>
-            <h3 class="cheat-heading">3. Panduan Trik &amp; Kunci Jawaban TKP Skor 5 (Passing Grade BKN: 166 / 225)</h3>
+            <h3 class="cheat-heading">3. Indikator Kunci TKP Skor 5 (PG &ge; 166 / 225)</h3>
             <table class="cheat-table">
               <tr>
-                <th style="width:28%;">Pilar Utama TKP (KepmenPAN-RB)</th>
-                <th>Indikator Utama Skor 5 (Pilihan Terbaik)</th>
+                <th style="width:28%;">Aspek TKP</th>
+                <th>Prinsip Opsi Skor 5</th>
               </tr>
               <tr>
                 <td><strong>Pelayanan Publik</strong></td>
-                <td>Utamakan kepuasan masyarakat/pengguna layanan, tidak birokratis/berbelit, ramah, solutif,
-                  transparan, dan tidak pernah membeda-bedakan latar belakang warga.</td>
+                <td>Solutif, transparan, cekatan sesuai SOP tanpa membeda-bedakan latar belakang masyarakat.</td>
               </tr>
               <tr>
-                <td><strong>Jejaring Kerja (Kolaborasi)</strong></td>
-                <td>Mau terbuka berbagi informasi &amp; keahlian, bersinergi aktif lintas unit/instansi, mengutamakan
-                  pencapaian target tim di atas ego pribadi.</td>
+                <td><strong>Jejaring Kerja &amp; Sosial Budaya</strong></td>
+                <td>Terbuka berkolaborasi lintas unit, adaptif terhadap keberagaman, dan menjadi penengah yang menenangkan.</td>
               </tr>
               <tr>
-                <td><strong>Sosial Budaya &amp; Toleransi</strong></td>
-                <td>Sikap adaptif terhadap keberagaman suku, agama, dan budaya di lingkungan kerja; memiliki empati
-                  sosial tinggi serta mampu meredakan gesekan sosial secara damai.</td>
-              </tr>
-              <tr>
-                <td><strong>Teknologi Informasi &amp; Komunikasi</strong></td>
-                <td>Antusias terhadap digitalisasi dan otomasi kerja; proaktif mempelajari sistem/aplikasi baru dan
-                  memanfaatkannya demi efisiensi birokrasi pemerintahan.</td>
-              </tr>
-              <tr>
-                <td><strong>Profesionalisme Kerja</strong></td>
-                <td>Tuntas menjalankan tugas sesuai tupoksi &amp; SOP kedinasan; berintegritas tinggi, disiplin waktu,
-                  dan memisahkan urusan personal dari tanggung jawab kantor.</td>
-              </tr>
-              <tr>
-                <td><strong>Anti Radikalisme</strong></td>
-                <td>Setia seutuhnya pada Pancasila, UUD 1945, dan NKRI; peka mendeteksi dini paham ekstremisme, menolak
-                  intoleransi, serta berani mengambil sikap tegas sesuai regulasi.</td>
+                <td><strong>TIK, Profesionalisme &amp; Anti Radikalisme</strong></td>
+                <td>Proaktif memakai teknologi secara aman (patuh pelindungan data), fokus tupoksi, dan tegas menjaga integritas NKRI.</td>
               </tr>
             </table>
           </div>
@@ -428,16 +359,15 @@
 
         <div id="homeTabHist" class="hidden">
           <div class="panel-card">
-            <div class="flex-between" style="margin-bottom:14px;">
+            <div class="flex-between" style="margin-bottom:18px;">
               <div>
-                <h2 style="font-size:1.15rem; font-weight:700;">Riwayat Hasil Simulasi &amp; Review Pembahasan</h2>
-                <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">Seluruh skor, rincian subtes,
-                  status passing grade, dan jawaban soal tersimpan aman di peramban.</p>
+                <h2 style="font-size:1.2rem; font-weight:800;">Riwayat Hasil Simulasi &amp; Pembahasan</h2>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:3px;">Seluruh skor, evaluasi ambang batas, dan kunci pembahasan tersimpan otomatis di peramban Anda.</p>
               </div>
               <button type="button" class="btn btn-outline" onclick="clearHistory()">Hapus Riwayat</button>
             </div>
-            <div id="historySummaryBar" class="summary-bar-grid hidden"></div>
-            <div id="historyScopeToggle" style="margin-bottom:14px;"></div>
+            <div id="historySummaryBar" class="summary-ribbon hidden"></div>
+            <div id="historyScopeToggle" style="margin-bottom:16px;"></div>
             <div id="historyContainer"></div>
           </div>
         </div>
@@ -446,41 +376,9 @@
           <div id="profileViewContent"></div>
         </div>
       </div>
-
-      <section id="sectionTimelinePengadaan" class="timeline-section">
-        <div class="section-heading-center">
-          <h2>PAKET SOAL PENUH CAT</h2>
-          <div class="section-heading-bar"></div>
-        </div>
-        <div id="timelineTrackPills" class="timeline-track-pills"></div>
-        <div id="timelineBoardContainer" class="timeline-board-card"></div>
-      </section>
-
-      <section id="sectionFaqPanduan" class="faq-section">
-        <div class="section-heading-center">
-          <h2>DASAR HUKUM &amp; PANDUAN RINGKAS</h2>
-          <div class="section-heading-bar"></div>
-        </div>
-        <div class="faq-grid">
-          <div class="faq-item">
-            <div class="faq-q">Dasar Hukum Passing Grade SKD</div>
-            <div class="faq-a">Mengacu pada KepmenPANRB Nomor 321 Tahun 2024: TWK minimal 65, TIU minimal 80, dan TKP
-              minimal 166 (total maksimal 550) dengan pemutus seri prioritas TKP &rarr; TIU &rarr; TWK.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q">Protokol Karantina &amp; Keamanan CAT</div>
-            <div class="faq-a">Mode Simulasi CAT BKN mengaktifkan layar penuh, kamera pengawas, timer wall-clock tahan
-              refresh, serta proteksi anti-salin, anti-klik kanan, dan privasi layar otomatis.</div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-q">Buku Petunjuk Singkat Peserta</div>
-            <div class="faq-a">Daftar / masuk akun untuk mengisolasi progres per peserta, pilih paket SKD atau SKB,
-              kerjakan dengan pintasan A&ndash;E / R / panah, lalu tinjau pembahasan rumus cepat &lt;15 detik.</div>
-          </div>
-        </div>
-      </section>
     </div>
 
+    <!-- LAYAR UJIAN AKTIF (STRUKTUR TETAP UTUH SESUAI INSTRUKSI) -->
     <div id="screenExam" class="hidden">
       <div id="proctorWarningBanner" class="proctor-warn-banner hidden">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -614,7 +512,7 @@
       <div class="result-card">
         <div class="result-header">
           <div>
-            <h2 style="font-size:1.25rem; font-weight:700; color:var(--text-primary);" id="resTitle">Hasil Evaluasi
+            <h2 style="font-size:1.3rem; font-weight:800; color:var(--text-primary);" id="resTitle">Hasil Evaluasi
               Ujian CAT</h2>
             <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;" id="resSubtitle"></p>
           </div>
@@ -629,9 +527,9 @@
         <div class="integrity-card" id="resIntegrityCard">
           <div>
             <div
-              style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px;">
+              style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px;">
               Audit Integritas &amp; Pengawasan Ujian</div>
-            <div style="font-size:0.95rem; font-weight:600; color:var(--text-primary);" id="integritySummaryText">
+            <div style="font-size:0.94rem; font-weight:600; color:var(--text-primary);" id="integritySummaryText">
               Seluruh sesi diselesaikan dalam kepatuhan protokol penuh.</div>
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
@@ -641,17 +539,14 @@
         <div class="score-grid" id="resScoreTiles"></div>
         <div id="resTieBreakerBox" class="tiebreaker-box hidden"></div>
         <div
-          style="display:flex; justify-content:center; gap:12px; margin-top:24px; padding-top:16px; border-top:1px solid var(--border-color); flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" onclick="showScreen('home'); switchHomeTab('hist');"
-            style="padding:10px 22px; font-weight:700; font-size:0.9rem; border-radius:8px;">
+          style="display:flex; justify-content:center; gap:12px; margin-top:24px; padding-top:18px; border-top:1px solid var(--border-color); flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="showScreen('home'); switchHomeTab('hist');">
             Lihat Riwayat Ujian
           </button>
-          <button type="button" class="btn btn-outline" onclick="openUserProfileModal()"
-            style="border-color:#0284c7; color:#0284c7; padding:10px 20px; font-weight:700; font-size:0.9rem; border-radius:8px;">
+          <button type="button" class="btn btn-outline" onclick="openUserProfileModal()">
             Cetak Kartu Ujian (A4)
           </button>
-          <button type="button" class="btn btn-outline" onclick="openDonationModal()"
-            style="border-color:#0284c7; color:#0284c7; padding:10px 18px; font-weight:700; font-size:0.9rem; border-radius:8px;">
+          <button type="button" class="btn btn-outline" onclick="openDonationModal()">
             Dukungan QRIS
           </button>
         </div>
@@ -660,126 +555,68 @@
   </div>
 
   <footer id="siteFooter" class="site-footer">
-    <div class="footer-main-grid">
-      <div class="footer-brand-col">
+    <div class="footer-compact-inner">
+      <div class="footer-compact-top">
         <div class="footer-emblem-lockup">
-          <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="11" r="3" fill="#e11d48" />
-            <circle cx="24" cy="24" r="3.2" fill="#1481c6" />
-            <path d="M12 10c4 4 6 9 6 14s-2 10-6 14M36 10c-4 4-6 9-6 14s2 10 6 14" stroke="#94a3b8" stroke-width="2.6"
-              fill="none" stroke-linecap="round" />
-            <path d="M16 7c3 5 6 10 8 17 2-7 5-12 8-17" stroke="#e11d48" stroke-width="2.8" fill="none"
-              stroke-linecap="round" />
-            <path d="M8 31c6-5 12-7 16-7s10 2 16 7" stroke="#1481c6" stroke-width="3" fill="none"
-              stroke-linecap="round" />
-          </svg>
-          <div class="footer-emblem-text">CAT BKN<br><span
-              style="font-size:0.74rem; font-weight:700; color:#1481c6; letter-spacing:0.4px;">SIMULASI CPNS 2027</span>
+          <img src="assets/favicon.svg" alt="Logo CAT CPNS" width="32" height="32" class="brand-mark-svg" style="width:32px; height:32px; border-radius:9px;">
+          <div>
+            <div class="footer-emblem-text">CAT<span style="color:var(--primary);">CPNS</span></div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">1574 Soal Terkurasi &bull; KepmenPANRB 674/2026</div>
           </div>
         </div>
-        <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5; margin-top:4px;">
-          Portal simulasi latihan mandiri CAT CPNS &amp; Kedinasan 2027 dengan desain terinspirasi sistem seleksi
-          nasional.
-        </p>
-      </div>
 
-      <div>
-        <div class="footer-col-heading">Kontak</div>
-        <div class="footer-contact-list">
-          <div class="footer-contact-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-            </svg>
-            <span>0877-8480-0668 (Admin Support)</span>
-          </div>
-          <div class="footer-contact-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-            </svg>
-            <span>MGNIFICMRNA Course &bull; Konsultasi CPNS 2027</span>
-          </div>
-          <div class="footer-contact-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-            </svg>
-            <span>1574 Soal Terkurasi &bull; Standar KepmenPANRB 674/2026</span>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="footer-col-heading">Tautan</div>
-        <div class="footer-links-cols">
+        <nav class="footer-inline-nav" aria-label="Tautan Footer">
           <button type="button" class="footer-nav-link" onclick="scrollHomeSection('top')">Beranda</button>
-          <button type="button" class="footer-nav-link" onclick="scrollHomeSection('timeline')">Paket Penuh</button>
+          <button type="button" class="footer-nav-link" onclick="scrollHomeSection('pgsim')">Jadwal &amp; PG</button>
           <button type="button" class="footer-nav-link" onclick="openPortalTabOrLogin('pkg')">Portal Paket</button>
-          <button type="button" class="footer-nav-link" onclick="openPortalTabOrLogin('cheat')">Materi &amp;
-            SKB</button>
-          <button type="button" class="footer-nav-link" onclick="openPortalTabOrLogin('hist')">Riwayat Ujian</button>
+          <button type="button" class="footer-nav-link" onclick="openPortalTabOrLogin('cheat')">Materi &amp; Rumus</button>
           <button type="button" class="footer-nav-link" onclick="openDonationModal()">Dukungan QRIS</button>
-        </div>
-      </div>
+        </nav>
 
-      <div>
-        <div class="footer-col-heading">Media Sosial</div>
-        <div class="footer-socials-grid">
+        <div class="footer-socials-inline">
           <a href="https://chat.whatsapp.com/EGjwVUm1Sqg7UIqkfaJlMI" target="_blank" rel="noopener noreferrer"
-            class="social-link" title="Gabung Grup WhatsApp Resmi Persiapan CPNS 2027">
-            <svg viewBox="0 0 24 24" style="fill:#22c55e;">
-              <path
-                d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
+            class="social-link" title="Grup WhatsApp Pembahasan (1.300+ Peserta)">
+            <svg viewBox="0 0 24 24" style="fill:#16a34a;">
+              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
             </svg>
-            <span>Grup WA</span>
+            <span>Grup WA (1.300+)</span>
           </a>
           <a href="https://wa.me/6287784800668?text=Halo%20Admin%20Simulasi%20CAT%20CPNS%202027" target="_blank"
-            rel="noopener noreferrer" class="social-link" title="WhatsApp: 087784800668">
-            <svg viewBox="0 0 24 24" style="fill:#1481c6;">
-              <path
-                d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
+            rel="noopener noreferrer" class="social-link" title="WhatsApp Admin: 0877-8480-0668">
+            <svg viewBox="0 0 24 24" style="fill:var(--primary);">
+              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z" />
             </svg>
             <span>Admin WA</span>
           </a>
-          <a href="https://www.instagram.com/mgnificmrna/" target="_blank" rel="noopener noreferrer" class="social-link"
-            title="Instagram: @mgnificmrna">
+          <a href="https://www.instagram.com/mgnificmrna/" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram">
             <svg viewBox="0 0 24 24">
-              <path
-                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4z" />
             </svg>
             <span>Instagram</span>
           </a>
-          <a href="https://www.linkedin.com/in/irkhammaulana/" target="_blank" rel="noopener noreferrer"
-            class="social-link" title="LinkedIn: Irkham Maulana">
+          <a href="https://www.linkedin.com/in/irkhammaulana/" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn">
             <svg viewBox="0 0 24 24">
-              <path
-                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
             </svg>
             <span>LinkedIn</span>
           </a>
         </div>
       </div>
-    </div>
-    <div class="footer-bottom-bar">
-      2026-2027 &copy; Simulasi CAT CPNS &bull; Created by Irkham Maulana
+
+      <div class="footer-compact-bottom">
+        <span>2026&ndash;2027 &copy; CAT CPNS &bull; Created by Irkham Maulana</span>
+        <span>Admin Support: 0877-8480-0668</span>
+      </div>
     </div>
     <div id="floatingRobotDonation" class="floating-robot-wrap" onclick="openDonationModal()"
-      title="Bantu kembangkan materi &amp; bank soal seikhlasnya">
+      title="Dukung pengembangan materi &amp; bank soal">
       <div class="robot-speech-bubble">
-        Bantu saya mengembangkan materi &amp; bank soal seikhlasnya! (Donasi kode unik 27) ✨
+        Dukung pengembangan materi &amp; bank soal (Donasi kode unik 27)
       </div>
-      <button type="button" class="robot-btn" aria-label="Buka Donasi &amp; Dukungan Robot">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"
+      <button type="button" class="robot-btn" aria-label="Buka Donasi QRIS">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="10" rx="3" />
-          <circle cx="12" cy="5" r="2" />
-          <path d="M12 7v4" />
-          <line x1="8" y1="15" x2="8.01" y2="15" stroke-width="3" />
-          <line x1="16" y1="15" x2="16.01" y2="15" stroke-width="3" />
-          <path d="M9 18c1 .8 2 1 3 1s2-.2 3-1" />
-          <line x1="1" y1="15" x2="3" y2="15" />
-          <line x1="21" y1="15" x2="23" y2="15" />
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
         </svg>
         <span class="robot-badge-pulse"></span>
       </button>
@@ -788,27 +625,26 @@
 
   <div id="a11yFloatingWrap" class="a11y-floating-wrap">
     <div id="a11yPopoverCard" class="a11y-popover-card hidden">
-      <div
-        style="font-size:0.78rem; font-weight:800; color:var(--sscasn-blue); text-transform:uppercase; margin-bottom:6px;">
-        Menu Aksesibilitas</div>
+      <div style="font-size:0.76rem; font-weight:800; color:var(--primary); text-transform:uppercase; margin-bottom:8px;">
+        Pengaturan Tampilan</div>
       <div class="a11y-row">
-        <span>Tema Tampilan</span>
-        <button type="button" class="btn btn-secondary" style="padding:4px 10px; font-size:0.76rem;"
+        <span>Tema Warna</span>
+        <button type="button" class="btn btn-secondary" style="padding:5px 12px; font-size:0.76rem;"
           onclick="toggleTheme()">Gelap / Terang</button>
       </div>
       <div class="a11y-row">
         <span>Ukuran Huruf</span>
-        <button type="button" id="btnA11yFont" class="btn btn-secondary" style="padding:4px 10px; font-size:0.76rem;"
+        <button type="button" id="btnA11yFont" class="btn btn-secondary" style="padding:5px 12px; font-size:0.76rem;"
           onclick="toggleA11yFontScale()">Teks: Normal</button>
       </div>
       <div class="a11y-row">
         <span>Kontras Tinggi</span>
         <button type="button" id="btnA11yContrast" class="btn btn-secondary"
-          style="padding:4px 10px; font-size:0.76rem;" onclick="toggleHighContrast()">Kontras: Normal</button>
+          style="padding:5px 12px; font-size:0.76rem;" onclick="toggleHighContrast()">Kontras: Normal</button>
       </div>
-      <div class="a11y-row" style="border-top:1px solid var(--border-color); margin-top:4px; padding-top:8px;">
+      <div class="a11y-row" style="border-top:1px solid var(--border-color); margin-top:6px; padding-top:10px;">
         <span>Dukungan Portal</span>
-        <button type="button" class="btn btn-primary" style="padding:4px 10px; font-size:0.76rem;"
+        <button type="button" class="btn btn-primary" style="padding:5px 12px; font-size:0.76rem;"
           onclick="toggleA11yMenu(false); openDonationModal();">Donasi QRIS</button>
       </div>
     </div>
@@ -816,7 +652,7 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z" />
       </svg>
-      Aksesibilitas
+      Tampilan
     </button>
   </div>
 
@@ -828,105 +664,73 @@
   </button>
 
   <div id="modalDonation" class="modal-overlay hidden" onclick="if(event.target===this)closeDonationModal()">
-    <div class="modal-card"
-      style="max-width:480px; padding:24px; position:relative; overflow-y:auto; max-height:92vh; border-radius:16px;">
+    <div class="modal-card" style="max-width:480px; padding:26px;">
       <button type="button" onclick="closeDonationModal()" class="modal-close-btn" title="Tutup Modal">&times;</button>
       <div style="text-align:center; margin-bottom:18px;">
-        <div
-          style="width:52px; height:52px; border-radius:50%; background:#eff6ff; border:2px solid #bfdbfe; display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px;">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="10" rx="3" />
-            <circle cx="12" cy="5" r="2" />
-            <path d="M12 7v4" />
-            <line x1="8" y1="15" x2="8.01" y2="15" stroke-width="3" />
-            <line x1="16" y1="15" x2="16.01" y2="15" stroke-width="3" />
-            <path d="M9 18c1 .8 2 1 3 1s2-.2 3-1" />
-          </svg>
-        </div>
-        <span class="badge-tag-blue">DUKUNGAN SUKARELA OPERASIONAL &amp; MATERI</span>
-        <h3 style="font-size:1.25rem; font-weight:800; color:var(--text-primary); margin:6px 0;">Dukungan Donasi via
-          QRIS</h3>
+        <span class="badge-tag-blue">DUKUNGAN SUKARELA OPERASIONAL</span>
+        <h3 style="font-size:1.25rem; font-weight:800; color:var(--text-primary); margin:8px 0 6px;">Dukungan Donasi via QRIS</h3>
         <p style="font-size:0.86rem; color:var(--text-secondary); margin:0; line-height:1.5;">
-          Halo Pejuang NIP! Bantu saya terus mengembangkan materi, modul belajar, dan bank soal CAT CPNS 2027.
-          <strong>Bebas berapapun nominalnya, yang terpenting ikhlas dan tulus.</strong>
+          Bantu pengembangan materi, modul belajar, dan bank soal CAT CPNS. Bebas nominalnya, yang utama ikhlas.
         </p>
       </div>
       <div
-        style="background:#ffffff; border:2px solid #0284c7; border-radius:14px; padding:18px; text-align:center; box-shadow:0 4px 14px rgba(2,132,199,0.08); margin-bottom:16px;">
+        style="background:#ffffff; border:1.5px solid var(--border-strong); border-radius:16px; padding:18px; text-align:center; margin-bottom:16px;">
         <div
           style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:8px; margin-bottom:12px;">
           <div style="display:flex; align-items:center; gap:6px;">
-            <span
-              style="background:#0284c7; color:#fff; font-weight:900; font-size:0.95rem; padding:2px 8px; border-radius:4px;">QRIS</span>
-            <span style="font-size:0.75rem; color:#64748b; font-weight:600;">QR Code Standar Pembayaran Nasional</span>
+            <span style="background:#1d63dc; color:#fff; font-weight:800; font-size:0.88rem; padding:2px 8px; border-radius:6px;">QRIS</span>
+            <span style="font-size:0.74rem; color:#64748b; font-weight:600;">Standar Pembayaran Nasional</span>
           </div>
-          <span
-            style="background:#0369a1; color:#fff; font-weight:800; font-size:0.75rem; padding:2px 8px; border-radius:4px;">GPN</span>
+          <span style="background:#0f172a; color:#fff; font-weight:700; font-size:0.72rem; padding:2px 8px; border-radius:6px;">GPN</span>
         </div>
-        <div style="font-weight:800; font-size:1.1rem; color:#0f172a; margin-bottom:2px;">MGNIFICMRNA - COURSE</div>
-        <div style="font-size:0.8rem; color:#475569; margin-bottom:14px; font-weight:600;">NMID : ID1026635465358 &bull;
-          Kode: A01</div>
-        <div
-          style="display:inline-block; padding:10px; background:#fff; border:1.5px solid #cbd5e1; border-radius:12px; margin-bottom:12px; max-width:280px; width:100%;">
+        <div style="font-weight:800; font-size:1.05rem; color:#0f172a; margin-bottom:2px;">MGNIFICMRNA - COURSE</div>
+        <div style="font-size:0.78rem; color:#475569; margin-bottom:14px; font-weight:600;">NMID : ID1026635465358 &bull; Kode: A01</div>
+        <div style="display:inline-block; padding:10px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:12px; max-width:270px; width:100%;">
           <img id="qrisMainImage" src="qris.jpg" alt="QRIS MGNIFICMRNA - COURSE"
             style="width:100%; height:auto; display:block; border-radius:6px;">
         </div>
-        <div style="margin-bottom:12px;">
-          <a href="qris.jpg" download="QRIS_MGNIFICMRNA_COURSE.jpg" class="btn btn-outline"
-            style="font-size:0.8rem; padding:6px 16px; border-color:#0284c7; color:#0284c7; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:6px; border-radius:8px;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
-            </svg>
+        <div style="margin-bottom:10px;">
+          <a href="qris.jpg" download="QRIS_MGNIFICMRNA_COURSE.jpg" class="btn btn-outline" style="font-size:0.8rem; padding:6px 16px;">
             Simpan Gambar QRIS
           </a>
         </div>
-        <div style="font-size:0.78rem; color:#475569; font-weight:600; line-height:1.45;">
-          Mendukung Semua Bank &amp; E-Wallet: BCA, Mandiri, BRImo, BNI, BSI, GoPay, OVO, DANA, ShopeePay, LinkAja
+        <div style="font-size:0.76rem; color:#64748b; line-height:1.45;">
+          Mendukung BCA, Mandiri, BRImo, BNI, BSI, GoPay, OVO, DANA, ShopeePay &amp; LinkAja
         </div>
       </div>
       <div class="notice-box-amber" style="display:block;">
-        <div style="font-weight:800; font-size:0.86rem; margin-bottom:4px;">💡 PETUNJUK DONASI + KODE UNIK (AKHIRI ANGKA
-          27)</div>
-        <p style="margin:0 0 8px 0;">Sertakan <strong>kode unik 27</strong> di akhir nominal (contoh: <strong>Rp
-            5.027</strong>, <strong>Rp 10.027</strong>, <strong>Rp 20.027</strong>, <strong>Rp 50.027</strong>) agar
-          mudah diverifikasi admin.</p>
+        <div style="font-weight:700; font-size:0.84rem; margin-bottom:3px;">Petunjuk Kode Unik 27</div>
+        <p style="margin:0;">Akhiri nominal dengan angka <strong>27</strong> (misal Rp 10.027 atau Rp 20.027) untuk memudahkan verifikasi admin.</p>
       </div>
       <div
-        style="background:linear-gradient(to right, #f0fdf4, #ecfdf5); border:1px solid #bbf7d0; border-radius:10px; padding:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        style="background:var(--tonal-green); border:1px solid var(--tonal-green-border); border-radius:12px; padding:12px 14px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
-          <div style="font-weight:700; font-size:0.84rem; color:#15803d;">Konfirmasi via WhatsApp</div>
-          <div style="font-size:0.82rem; font-weight:700; color:#0f172a;">0877-8480-0668</div>
+          <div style="font-weight:700; font-size:0.83rem; color:var(--tonal-green-text);">Konfirmasi via WhatsApp</div>
+          <div style="font-size:0.82rem; font-weight:700; color:var(--text-primary);">0877-8480-0668</div>
         </div>
         <a href="https://wa.me/6287784800668?text=Halo%20Admin,%20saya%20sudah%20transfer%20donasi%20dengan%20kode%20unik%2027.%20Berikut%20bukti%20transfernya%20ya"
-          target="_blank" rel="noopener noreferrer"
-          style="background:#16a34a; color:#fff; font-weight:700; font-size:0.78rem; padding:7px 14px; border-radius:6px; text-decoration:none;">Konfirmasi
-          (+27) &rarr;</a>
+          target="_blank" rel="noopener noreferrer" class="btn btn-success-solid" style="padding:7px 14px; font-size:0.78rem;">Konfirmasi (+27) &rarr;</a>
       </div>
       <button type="button" onclick="closeDonationModal()" class="btn btn-primary btn-block-action">Tutup</button>
     </div>
   </div>
 
   <div id="modalPasswordLock" class="modal-overlay hidden" onclick="if(event.target===this)closePasswordModal()">
-    <div class="modal-card" style="max-width:440px; padding:24px; position:relative; border-radius:16px;">
+    <div class="modal-card" style="max-width:440px; padding:26px;">
       <button type="button" onclick="closePasswordModal()" class="modal-close-btn" title="Tutup">&times;</button>
-      <div style="text-align:center; margin-bottom:16px;">
-        <div
-          style="width:48px; height:48px; border-radius:50%; background:#fef2f2; border:1px solid #fee2e2; display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px;">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#dc2626">
-            <path
-              d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+      <div style="text-align:center; margin-bottom:18px;">
+        <div style="width:46px; height:46px; border-radius:50%; background:var(--tonal-blue); color:var(--primary); display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
           </svg>
         </div>
-        <h3 id="lockModalTitle"
-          style="font-size:1.15rem; font-weight:800; color:var(--text-primary); margin:0 0 6px 0;">Akses Materi Terkunci
-        </h3>
-        <p id="lockModalDesc" style="font-size:0.84rem; color:var(--text-secondary); margin:0; line-height:1.45;">
-          Modul belajar ini dilindungi kata sandi resmi harian. Hubungi WhatsApp Admin untuk mendapatkan password.
+        <h3 id="lockModalTitle" style="font-size:1.15rem; font-weight:800; color:var(--text-primary); margin:0 0 6px;">Akses Materi Terkunci</h3>
+        <p id="lockModalDesc" style="font-size:0.85rem; color:var(--text-secondary); margin:0; line-height:1.5;">
+          Paket ini dilindungi kode akses. Hubungi WhatsApp Admin untuk membuka paket terkunci.
         </p>
       </div>
       <div style="margin-bottom:14px;">
-        <label class="form-label" for="inputFeaturePassword">Masukkan Kata Sandi Akses:</label>
+        <label class="form-label" for="inputFeaturePassword">Kata Sandi Akses</label>
         <div class="password-input-wrap">
           <input type="password" id="inputFeaturePassword" class="form-input" placeholder="Masukkan password..."
             onkeydown="if(event.key==='Enter')verifyFeaturePassword()">
@@ -934,57 +738,47 @@
             onclick="togglePasswordVisibility('inputFeaturePassword', this)" aria-label="Lihat Kata Sandi"
             title="Intip / Lihat">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
             </svg>
           </button>
         </div>
-        <div id="lockPasswordError" class="hidden"
-          style="color:#ef4444; font-size:0.78rem; font-weight:600; margin-top:5px;">
+        <div id="lockPasswordError" class="hidden" style="color:var(--cat-red); font-size:0.79rem; font-weight:600; margin-top:6px;">
           Kata sandi tidak valid. Hubungi WhatsApp Admin: 087784800668.
         </div>
       </div>
       <div id="lockDonationNotice" class="notice-box-amber">
-        <div><strong>Akses Materi Wajib Donasi:</strong> Bebas berapapun asal ikhlas (+ kode unik 27).</div>
-        <button type="button" onclick="closePasswordModal(); openDonationModal();"
-          style="background:#b45309; color:#fff; border:none; padding:5px 10px; border-radius:6px; font-size:0.72rem; font-weight:700; cursor:pointer; white-space:nowrap;">Scan
-          QRIS &rarr;</button>
+        <div><strong>Dukungan Sukarela:</strong> Donasi seikhlasnya (+ kode unik 27).</div>
+        <button type="button" class="btn btn-warning-solid" style="padding:5px 11px; font-size:0.74rem;"
+          onclick="closePasswordModal(); openDonationModal();">QRIS &rarr;</button>
       </div>
       <div style="display:flex; gap:10px;">
-        <button type="button" onclick="verifyFeaturePassword()" class="btn btn-primary"
-          style="flex:1; justify-content:center;">Buka Akses</button>
+        <button type="button" onclick="verifyFeaturePassword()" class="btn btn-primary" style="flex:1;">Buka Akses</button>
         <a id="btnLockWaRequest"
           href="https://wa.me/6287784800668?text=Halo%20Admin,%20saya%20minta%20password%20akses%20CPNS%202027"
-          target="_blank" rel="noopener noreferrer" class="btn btn-outline"
-          style="border-color:#22c55e; color:#15803d; font-weight:700;">Minta via WA</a>
+          target="_blank" rel="noopener noreferrer" class="btn btn-outline">Minta via WA</a>
       </div>
     </div>
   </div>
 
   <div id="modalUserAuth" class="modal-overlay hidden" onclick="if(event.target===this)closeAuthModal()">
-    <div class="modal-card auth-modal-card"
-      style="max-width:520px; padding:24px; position:relative; overflow-y:auto; max-height:92vh;">
+    <div class="modal-card auth-modal-card" style="max-width:500px; padding:28px;">
       <button type="button" onclick="closeAuthModal()" class="modal-close-btn">&times;</button>
-      <div style="text-align:center; margin-bottom:16px;">
-        <span class="badge-tag-blue">PORTAL SELEKSI CASN 2027</span>
-        <h3 style="font-size:1.22rem; font-weight:800; color:var(--text-primary); margin:6px 0 4px 0;">Portal Akun
-          Peserta CAT</h3>
-        <p style="font-size:0.83rem; color:var(--text-secondary); margin:0; line-height:1.45;">
-          Mendukung multi-peserta di satu perangkat dengan proteksi PIN 6 digit &amp; riwayat skor terisolasi per
-          peserta.
+      <div style="text-align:center; margin-bottom:18px;">
+        <span class="badge-tag-blue">AKUN PESERTA SIMULASI</span>
+        <h3 style="font-size:1.25rem; font-weight:800; color:var(--text-primary); margin:8px 0 4px;">Masuk ke Ruang Latihan</h3>
+        <p style="font-size:0.84rem; color:var(--text-secondary); margin:0; line-height:1.5;">
+          Simpan progres pengerjaan, statistik skor pribadi, dan cetak kartu peserta A4.
         </p>
       </div>
 
       <div id="authQuickSwitchWrap" class="quick-switch-wrap hidden">
-        <div class="quick-switch-label">Akun Terdaftar di Perangkat Ini (Klik untuk Masuk):</div>
+        <div class="quick-switch-label">Akun Tersimpan di Perangkat Ini</div>
         <div id="authQuickSwitchList" class="quick-switch-list"></div>
       </div>
 
       <div class="auth-tabs">
-        <button type="button" id="authTabBtnLogin" class="auth-tab-btn active" onclick="switchAuthTab('login')">Masuk
-          Akun</button>
-        <button type="button" id="authTabBtnRegister" class="auth-tab-btn" onclick="switchAuthTab('register')">Daftar
-          Peserta Baru</button>
+        <button type="button" id="authTabBtnLogin" class="auth-tab-btn active" onclick="switchAuthTab('login')">Masuk Akun</button>
+        <button type="button" id="authTabBtnRegister" class="auth-tab-btn" onclick="switchAuthTab('register')">Daftar Baru</button>
       </div>
 
       <div id="authPaneLogin">
@@ -992,69 +786,58 @@
         <div id="authResetSuccess" class="auth-hint-ok hidden" style="margin-bottom:12px;"></div>
         <form id="formUserLogin" onsubmit="handleLoginSubmit(event)">
           <div class="form-group">
-            <label class="form-label" for="authLoginIdentifier">Email / No. HP / No. Peserta (27-01-...)</label>
+            <label class="form-label" for="authLoginIdentifier">Email / No. HP / No. Peserta</label>
             <input type="text" id="authLoginIdentifier" required
               placeholder="Contoh: peserta@gmail.com atau 081234567890" class="form-input">
           </div>
           <div class="form-group">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <label class="form-label" for="authLoginPin" style="margin-bottom:0;">PIN Keamanan (6 Digit Angka)</label>
+              <label class="form-label" for="authLoginPin" style="margin-bottom:0;">PIN 6 Digit</label>
               <button type="button" onclick="toggleForgotPinPane(true)"
-                style="border:none; background:none; color:var(--sscasn-blue); font-size:0.78rem; font-weight:700; cursor:pointer; padding:0;">Lupa
-                PIN?</button>
+                style="border:none; background:none; color:var(--primary); font-size:0.78rem; font-weight:700; cursor:pointer; padding:0;">Lupa PIN?</button>
             </div>
             <div class="password-input-wrap">
               <input type="password" id="authLoginPin" required maxlength="6" inputmode="numeric"
                 placeholder="Masukkan 6 digit PIN" class="form-input">
               <button type="button" class="btn-eye-toggle" data-eye-for="authLoginPin"
-                onclick="togglePasswordVisibility('authLoginPin', this)" aria-label="Lihat PIN"
-                title="Intip / Lihat PIN">
+                onclick="togglePasswordVisibility('authLoginPin', this)" aria-label="Lihat PIN" title="Lihat PIN">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+                  <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
                 </svg>
               </button>
             </div>
           </div>
-          <button type="submit" class="btn btn-primary btn-block-action"
-            style="background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%); border:none;">
-            Masuk ke Portal CAT
-          </button>
+          <button type="submit" class="btn btn-primary btn-block-action">Masuk ke Portal CAT</button>
         </form>
         <form id="authForgotPinPane" class="hidden" onsubmit="handleResetPinSubmit(event)">
           <div id="authResetError" class="auth-inline-error hidden"></div>
-          <p style="font-size:0.82rem; color:var(--text-secondary); margin:0 0 12px; line-height:1.45;">
-            Verifikasi <strong>Email</strong> dan <strong>No. HP</strong> yang terdaftar di perangkat ini untuk mengatur
-            ulang PIN 6 digit Anda.
+          <p style="font-size:0.83rem; color:var(--text-secondary); margin:0 0 12px; line-height:1.5;">
+            Masukkan <strong>Email</strong> dan <strong>No. HP</strong> yang terdaftar di perangkat ini untuk membuat PIN baru.
           </p>
           <div class="form-group">
             <label class="form-label" for="resetPinEmail">Email Terdaftar</label>
-            <input type="email" id="resetPinEmail" required placeholder="Contoh: irkhammuhamad80@gmail.com"
-              class="form-input">
+            <input type="email" id="resetPinEmail" required placeholder="peserta@gmail.com" class="form-input">
           </div>
           <div class="form-group">
-            <label class="form-label" for="resetPinNoHp">Nomor HP / WhatsApp Terdaftar</label>
-            <input type="tel" id="resetPinNoHp" required placeholder="Contoh: 081228322893" class="form-input">
+            <label class="form-label" for="resetPinNoHp">Nomor HP Terdaftar</label>
+            <input type="tel" id="resetPinNoHp" required placeholder="081234567890" class="form-input">
           </div>
           <div class="form-group">
-            <label class="form-label" for="resetPinNewPin">Buat PIN Baru (6 Digit Angka)</label>
+            <label class="form-label" for="resetPinNewPin">PIN Baru (6 Digit Angka)</label>
             <div class="password-input-wrap">
               <input type="password" id="resetPinNewPin" required maxlength="6" inputmode="numeric"
                 placeholder="6 digit angka baru" class="form-input">
               <button type="button" class="btn-eye-toggle" data-eye-for="resetPinNewPin"
-                onclick="togglePasswordVisibility('resetPinNewPin', this)" aria-label="Lihat PIN Baru"
-                title="Intip / Lihat PIN Baru">
+                onclick="togglePasswordVisibility('resetPinNewPin', this)" aria-label="Lihat PIN Baru" title="Lihat PIN Baru">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+                  <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
                 </svg>
               </button>
             </div>
           </div>
           <div style="display:flex; gap:8px;">
             <button type="button" class="btn btn-outline" onclick="toggleForgotPinPane(false)">Kembali</button>
-            <button type="submit" class="btn btn-primary" style="flex:1; justify-content:center;">Simpan PIN
-              Baru</button>
+            <button type="submit" class="btn btn-primary" style="flex:1;">Simpan PIN Baru</button>
           </div>
         </form>
       </div>
@@ -1063,64 +846,76 @@
         <div id="authRegisterError" class="auth-inline-error hidden"></div>
         <form id="formUserAuth" onsubmit="handleRegisterSubmit(event)">
           <div class="form-group">
-            <label class="form-label" for="authInputNama">Nama Lengkap Peserta <span
-                style="color:#ef4444;">*</span></label>
-            <input type="text" id="authInputNama" required placeholder="Contoh: Irkham Maulana (min. 3 karakter)"
-              class="form-input">
+            <label class="form-label" for="authInputNama">Nama Lengkap Peserta *</label>
+            <input type="text" id="authInputNama" required placeholder="Minimal 3 karakter" class="form-input">
           </div>
           <div class="form-group">
-            <label class="form-label" for="authInputEmail">Email Aktif Peserta <span
-                style="color:#ef4444;">*</span></label>
-            <input type="email" id="authInputEmail" required placeholder="Contoh: peserta@gmail.com" class="form-input">
+            <label class="form-label" for="authInputEmail">Email Aktif *</label>
+            <input type="email" id="authInputEmail" required placeholder="peserta@gmail.com" class="form-input">
           </div>
           <div class="form-group">
-            <label class="form-label" for="authInputNoHp">Nomor WhatsApp / HP Aktif (08 / 62 / +62) <span
-                style="color:#ef4444;">*</span></label>
-            <input type="tel" id="authInputNoHp" required placeholder="Contoh: 087784800668" class="form-input">
-            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:3px;">Nomor peserta otomatis terformat
-              menjadi <strong>27-01-[Nomor HP]</strong>.</div>
+            <label class="form-label" for="authInputNoHp">Nomor WhatsApp / HP (08 / 62) *</label>
+            <input type="tel" id="authInputNoHp" required placeholder="081234567890" class="form-input">
           </div>
           <div class="form-group">
-            <label class="form-label" for="authInputFormasi">Pilihan Formasi / Jabatan CPNS</label>
+            <label class="form-label" for="authInputFormasi">Target Kementerian / Lembaga CPNS 2026</label>
             <select id="authInputFormasi" class="form-select">
-              <option value="">-- Pilih Formasi (Opsional / Umum) --</option>
-              <option value="Pranata Komputer Ahli Pertama">Pranata Komputer Ahli Pertama</option>
-              <option value="Pranata Komputer Terampil">Pranata Komputer Terampil</option>
-              <option value="Pengembang Teknologi Pembelajaran (PTP)">Pengembang Teknologi Pembelajaran (PTP)</option>
-              <option value="Penata Layanan Operasional">Penata Layanan Operasional</option>
-              <option value="Pengadministrasi Perkantoran">Pengadministrasi Perkantoran</option>
-              <option value="Guru &amp; Tenaga Pendidik">Guru &amp; Tenaga Pendidik</option>
-              <option value="Analis Kebijakan / Perencana">Analis Kebijakan / Perencana</option>
-              <option value="Formasi Umum SKD (Kementerian / Lembaga)">Formasi Umum SKD (Kementerian / Lembaga)</option>
-              <option value="Formasi Umum SKD (Pemerintah Daerah)">Formasi Umum SKD (Pemerintah Daerah)</option>
-              <option value="Sekolah Kedinasan (IPDN / STAN / Poltekip)">Sekolah Kedinasan (IPDN / STAN / Poltekip)
-              </option>
+              <option value="">-- Pilih Kementerian / Lembaga CPNS 2026 --</option>
+              <optgroup label="15 Kementerian Pembuka CPNS 2026">
+                <option value="Kementerian Pendidikan Tinggi, Sains, dan Teknologi">Kementerian Pendidikan Tinggi, Sains, dan Teknologi</option>
+                <option value="Kementerian Pendidikan Dasar dan Menengah">Kementerian Pendidikan Dasar dan Menengah</option>
+                <option value="Kementerian Kesehatan">Kementerian Kesehatan</option>
+                <option value="Kementerian Agama">Kementerian Agama</option>
+                <option value="Kementerian Kehutanan">Kementerian Kehutanan</option>
+                <option value="Kementerian Koperasi">Kementerian Koperasi</option>
+                <option value="Kementerian Pemuda dan Olahraga">Kementerian Pemuda dan Olahraga</option>
+                <option value="Kementerian Kelautan dan Perikanan">Kementerian Kelautan dan Perikanan</option>
+                <option value="Kementerian Hukum">Kementerian Hukum</option>
+                <option value="Kementerian Imigrasi dan Pemasyarakatan">Kementerian Imigrasi dan Pemasyarakatan</option>
+                <option value="Kementerian Hak Asasi Manusia">Kementerian Hak Asasi Manusia</option>
+                <option value="Kementerian Kependudukan dan Pembangunan Keluarga">Kementerian Kependudukan dan Pembangunan Keluarga</option>
+                <option value="Kementerian Luar Negeri">Kementerian Luar Negeri</option>
+                <option value="Kementerian Pertanian">Kementerian Pertanian</option>
+                <option value="Kementerian Keuangan">Kementerian Keuangan</option>
+              </optgroup>
+              <optgroup label="9 Lembaga &amp; Instansi Pusat CPNS 2026">
+                <option value="Badan Pengawasan Keuangan dan Pembangunan (BPKP)">Badan Pengawasan Keuangan dan Pembangunan (BPKP)</option>
+                <option value="Badan Gizi Nasional (BGN)">Badan Gizi Nasional (BGN)</option>
+                <option value="Mahkamah Agung">Mahkamah Agung</option>
+                <option value="Kejaksaan Agung">Kejaksaan Agung</option>
+                <option value="Badan Pusat Statistik (BPS)">Badan Pusat Statistik (BPS)</option>
+                <option value="Badan Pemeriksa Keuangan (BPK)">Badan Pemeriksa Keuangan (BPK)</option>
+                <option value="Badan Intelijen Negara (BIN)">Badan Intelijen Negara (BIN)</option>
+                <option value="Badan Siber dan Sandi Negara (BSSN)">Badan Siber dan Sandi Negara (BSSN)</option>
+                <option value="Kepolisian Negara Republik Indonesia (Polri)">Kepolisian Negara Republik Indonesia (Polri)</option>
+              </optgroup>
+              <optgroup label="Jalur Lainnya">
+                <option value="Pemerintah Daerah (Provinsi / Kabupaten / Kota)">Pemerintah Daerah (Provinsi / Kabupaten / Kota)</option>
+                <option value="Sekolah Kedinasan">Sekolah Kedinasan</option>
+                <option value="Umum">Umum</option>
+              </optgroup>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label" for="authInputPin">Buat PIN Login (6 Digit Angka) <span
-                style="color:#ef4444;">*</span></label>
+            <label class="form-label" for="authInputPin">PIN Login (6 Digit Angka) *</label>
             <div class="auth-pin-row">
               <div class="password-input-wrap">
                 <input type="password" id="authInputPin" required maxlength="6" inputmode="numeric"
-                  placeholder="6 digit angka (misal: 123456)" class="form-input">
+                  placeholder="6 digit angka" class="form-input">
                 <button type="button" class="btn-eye-toggle" data-eye-for="authInputPin"
-                  onclick="togglePasswordVisibility('authInputPin', this)" aria-label="Lihat PIN"
-                  title="Intip / Lihat PIN">
+                  onclick="togglePasswordVisibility('authInputPin', this)" aria-label="Lihat PIN" title="Lihat PIN">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path
-                      d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
                   </svg>
                 </button>
               </div>
               <button type="button" id="btnGeneratePin" class="btn btn-secondary" onclick="generateAndFillPin()"
-                style="white-space:nowrap;">Buat PIN Otomatis</button>
+                style="white-space:nowrap;">PIN Acak</button>
             </div>
             <div id="authPinGeneratedHint" class="auth-hint-ok hidden"></div>
           </div>
           <div class="form-group">
-            <label class="form-label" for="authInputFoto">Unggah Pas Foto Resmi 3:4 <span
-                style="color:#ef4444;">*</span></label>
+            <label class="form-label" for="authInputFoto">Pas Foto 3:4 *</label>
             <div class="foto-upload-box">
               <div id="authFotoPreviewWrap" class="foto-preview-thumb">
                 <span>FOTO<br>3:4</span>
@@ -1128,29 +923,23 @@
               <div class="foto-upload-meta">
                 <input type="file" id="authInputFoto" accept="image/*" class="foto-upload-input"
                   onchange="handleRegisterFotoChange(this)">
-                <div id="authFotoStatusText"
-                  style="font-size:0.72rem; color:var(--text-muted); margin-top:4px; line-height:1.4;">Wajib unggah
-                  pas foto (JPG/PNG/WebP) untuk membuat Kartu Peserta Simulasi.
+                <div id="authFotoStatusText" style="font-size:0.72rem; color:var(--text-muted); margin-top:4px; line-height:1.4;">
+                  Wajib unggah pas foto (JPG/PNG/WebP) untuk Kartu Peserta.
                 </div>
               </div>
             </div>
           </div>
-          <button type="submit" class="btn btn-primary btn-block-action"
-            style="background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%); border:none;">
-            Daftar &amp; Masuk CAT
-          </button>
+          <button type="submit" class="btn btn-primary btn-block-action">Daftar &amp; Masuk CAT</button>
         </form>
       </div>
     </div>
   </div>
 
   <div id="modalEditProfile" class="modal-overlay hidden" onclick="if(event.target===this)closeEditProfileModal()">
-    <div class="modal-card auth-modal-card"
-      style="max-width:480px; padding:24px; position:relative; overflow-y:auto; max-height:92vh;">
+    <div class="modal-card auth-modal-card" style="max-width:480px; padding:26px;">
       <button type="button" onclick="closeEditProfileModal()" class="modal-close-btn" title="Tutup">&times;</button>
       <h3 style="font-size:1.15rem; font-weight:800; color:var(--text-primary); margin:0 0 4px;">Ubah Biodata Diri</h3>
-      <p style="font-size:0.82rem; color:var(--text-secondary); margin:0 0 14px;">Perbarui nama, nomor WhatsApp, formasi
-        tujuan, atau PIN login Anda.</p>
+      <p style="font-size:0.83rem; color:var(--text-secondary); margin:0 0 16px;">Perbarui identitas, formasi tujuan, atau PIN akun Anda.</p>
       <div id="editProfileError" class="auth-inline-error hidden"></div>
       <form onsubmit="handleEditProfileSubmit(event)">
         <div class="form-group">
@@ -1162,33 +951,52 @@
           <input type="tel" id="editProfileNoHp" required class="form-input">
         </div>
         <div class="form-group">
-          <label class="form-label" for="editProfileFormasi">Formasi Jabatan</label>
+          <label class="form-label" for="editProfileFormasi">Target Kementerian / Lembaga CPNS 2026</label>
           <select id="editProfileFormasi" class="form-select">
             <option value="Umum">Umum</option>
-            <option value="Pranata Komputer Ahli Pertama">Pranata Komputer Ahli Pertama</option>
-            <option value="Pranata Komputer Terampil">Pranata Komputer Terampil</option>
-            <option value="Pengembang Teknologi Pembelajaran (PTP)">Pengembang Teknologi Pembelajaran (PTP)</option>
-            <option value="Penata Layanan Operasional">Penata Layanan Operasional</option>
-            <option value="Pengadministrasi Perkantoran">Pengadministrasi Perkantoran</option>
-            <option value="Guru &amp; Tenaga Pendidik">Guru &amp; Tenaga Pendidik</option>
-            <option value="Analis Kebijakan / Perencana">Analis Kebijakan / Perencana</option>
-            <option value="Formasi Umum SKD (Kementerian / Lembaga)">Formasi Umum SKD (Kementerian / Lembaga)</option>
-            <option value="Formasi Umum SKD (Pemerintah Daerah)">Formasi Umum SKD (Pemerintah Daerah)</option>
-            <option value="Sekolah Kedinasan (IPDN / STAN / Poltekip)">Sekolah Kedinasan (IPDN / STAN / Poltekip)
-            </option>
+            <optgroup label="15 Kementerian Pembuka CPNS 2026">
+              <option value="Kementerian Pendidikan Tinggi, Sains, dan Teknologi">Kementerian Pendidikan Tinggi, Sains, dan Teknologi</option>
+              <option value="Kementerian Pendidikan Dasar dan Menengah">Kementerian Pendidikan Dasar dan Menengah</option>
+              <option value="Kementerian Kesehatan">Kementerian Kesehatan</option>
+              <option value="Kementerian Agama">Kementerian Agama</option>
+              <option value="Kementerian Kehutanan">Kementerian Kehutanan</option>
+              <option value="Kementerian Koperasi">Kementerian Koperasi</option>
+              <option value="Kementerian Pemuda dan Olahraga">Kementerian Pemuda dan Olahraga</option>
+              <option value="Kementerian Kelautan dan Perikanan">Kementerian Kelautan dan Perikanan</option>
+              <option value="Kementerian Hukum">Kementerian Hukum</option>
+              <option value="Kementerian Imigrasi dan Pemasyarakatan">Kementerian Imigrasi dan Pemasyarakatan</option>
+              <option value="Kementerian Hak Asasi Manusia">Kementerian Hak Asasi Manusia</option>
+              <option value="Kementerian Kependudukan dan Pembangunan Keluarga">Kementerian Kependudukan dan Pembangunan Keluarga</option>
+              <option value="Kementerian Luar Negeri">Kementerian Luar Negeri</option>
+              <option value="Kementerian Pertanian">Kementerian Pertanian</option>
+              <option value="Kementerian Keuangan">Kementerian Keuangan</option>
+            </optgroup>
+            <optgroup label="9 Lembaga &amp; Instansi Pusat CPNS 2026">
+              <option value="Badan Pengawasan Keuangan dan Pembangunan (BPKP)">Badan Pengawasan Keuangan dan Pembangunan (BPKP)</option>
+              <option value="Badan Gizi Nasional (BGN)">Badan Gizi Nasional (BGN)</option>
+              <option value="Mahkamah Agung">Mahkamah Agung</option>
+              <option value="Kejaksaan Agung">Kejaksaan Agung</option>
+              <option value="Badan Pusat Statistik (BPS)">Badan Pusat Statistik (BPS)</option>
+              <option value="Badan Pemeriksa Keuangan (BPK)">Badan Pemeriksa Keuangan (BPK)</option>
+              <option value="Badan Intelijen Negara (BIN)">Badan Intelijen Negara (BIN)</option>
+              <option value="Badan Siber dan Sandi Negara (BSSN)">Badan Siber dan Sandi Negara (BSSN)</option>
+              <option value="Kepolisian Negara Republik Indonesia (Polri)">Kepolisian Negara Republik Indonesia (Polri)</option>
+            </optgroup>
+            <optgroup label="Jalur Lainnya">
+              <option value="Pemerintah Daerah (Provinsi / Kabupaten / Kota)">Pemerintah Daerah (Provinsi / Kabupaten / Kota)</option>
+              <option value="Sekolah Kedinasan">Sekolah Kedinasan</option>
+            </optgroup>
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label" for="editProfilePin">PIN Baru (Opsional, 6 digit angka)</label>
+          <label class="form-label" for="editProfilePin">PIN Baru (Opsional, 6 digit)</label>
           <div class="password-input-wrap">
             <input type="password" id="editProfilePin" maxlength="6" inputmode="numeric"
               placeholder="Kosongkan bila tidak ganti PIN" class="form-input">
             <button type="button" class="btn-eye-toggle" data-eye-for="editProfilePin"
-              onclick="togglePasswordVisibility('editProfilePin', this)" aria-label="Lihat PIN Baru"
-              title="Intip / Lihat PIN Baru">
+              onclick="togglePasswordVisibility('editProfilePin', this)" aria-label="Lihat PIN Baru" title="Lihat PIN Baru">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
               </svg>
             </button>
           </div>
@@ -1202,8 +1010,9 @@
             <div class="foto-upload-meta">
               <input type="file" id="editProfileFoto" accept="image/*" class="foto-upload-input"
                 onchange="handleEditFotoChange(this)">
-              <div id="editFotoStatusText" style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">Kosongkan
-                bila tidak ingin mengubah pas foto saat ini.</div>
+              <div id="editFotoStatusText" style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">
+                Kosongkan bila tidak mengubah pas foto saat ini.
+              </div>
             </div>
           </div>
         </div>
@@ -1216,38 +1025,34 @@
   </div>
 
   <div id="modalUserProfile" class="modal-overlay hidden" onclick="if(event.target===this)closeUserProfileModal()">
-    <div class="modal-card" style="max-width:580px; padding:24px; position:relative; overflow-y:auto; max-height:92vh;">
+    <div class="modal-card" style="max-width:580px; padding:26px;">
       <button type="button" onclick="closeUserProfileModal()" class="modal-close-btn">&times;</button>
       <div id="printParticipantCardArea"
-        style="background:#ffffff; border:2px solid #0284c7; border-radius:12px; padding:20px; color:#0f172a; box-shadow:0 4px 14px rgba(2,132,199,0.08); margin-bottom:18px;">
+        style="background:#ffffff; border:1.5px solid #1d63dc; border-radius:14px; padding:20px; color:#0f172a; margin-bottom:18px;">
         <div
-          style="border-bottom:2px solid #0284c7; padding-bottom:10px; margin-bottom:14px; display:flex; align-items:center; gap:12px;">
-          <img src="assets/favicon.svg" alt="Logo Simulasi CAT BKN" width="48" height="48"
-            style="width:48px; height:48px; border-radius:10px; flex-shrink:0; display:block;">
+          style="border-bottom:1.5px solid #1d63dc; padding-bottom:12px; margin-bottom:14px; display:flex; align-items:center; gap:12px;">
+          <img src="assets/favicon.svg" alt="Logo CAT CPNS" width="44" height="44"
+            style="width:44px; height:44px; border-radius:10px; flex-shrink:0; display:block;">
           <div style="flex:1;">
-            <div style="font-size:0.72rem; font-weight:700; color:#0369a1; letter-spacing:0.5px;">BADAN KEPEGAWAIAN
-              NEGARA REPUBLIK INDONESIA</div>
-            <div style="font-size:0.95rem; font-weight:900; color:#0f172a; line-height:1.25;">KARTU TANDA PESERTA UJIAN
-              SELEKSI CASN 2027</div>
-            <div style="font-size:0.7rem; color:#64748b;">Sistem Computer Assisted Test (CAT) &bull; Terakreditasi
-              Standar Nasional</div>
+            <div style="font-size:0.7rem; font-weight:700; color:#1d63dc; letter-spacing:0.04em;">SIMULASI COMPUTER ASSISTED TEST</div>
+            <div style="font-size:0.96rem; font-weight:800; color:#0f172a; line-height:1.25;">KARTU TANDA PESERTA LATIHAN CASN 2026/2027</div>
+            <div style="font-size:0.7rem; color:#64748b;">Standar Evaluasi KepmenPANRB Nomor 674 Tahun 2026</div>
           </div>
         </div>
         <div style="display:grid; grid-template-columns:100px 1fr; gap:14px; margin-bottom:14px; align-items:start;">
           <div style="text-align:center;">
             <div id="cardAvatarFrame"
-              style="width:96px; height:110px; background:#f0f9ff; border:2px dashed #0284c7; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4px; overflow:hidden;">
+              style="width:96px; height:112px; background:#eff6ff; border:1.5px dashed #93c5fd; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4px; overflow:hidden;">
               <img id="cardAvatarPhoto" src="" alt="Pas Foto Peserta" class="card-avatar-photo hidden">
               <div id="cardAvatarPlaceholder"
                 style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
                 <div id="cardAvatarInitial"
-                  style="width:44px; height:44px; border-radius:50%; background:#0284c7; color:#fff; font-size:1.2rem; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:4px;">
+                  style="width:42px; height:42px; border-radius:50%; background:#1d63dc; color:#fff; font-size:1.15rem; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:4px;">
                   P</div>
-                <span style="font-size:0.65rem; font-weight:700; color:#0369a1;">PAS FOTO CAT</span>
+                <span style="font-size:0.64rem; font-weight:700; color:#1d63dc;">PAS FOTO</span>
               </div>
             </div>
-            <span
-              style="font-size:0.65rem; color:#16a34a; font-weight:800; display:block; margin-top:4px;">TERVERIFIKASI</span>
+            <span style="font-size:0.64rem; color:#16a34a; font-weight:800; display:block; margin-top:4px;">TERDAFTAR</span>
           </div>
           <table style="width:100%; font-size:0.8rem; border-collapse:collapse; color:#1e293b;">
             <tr>
@@ -1256,11 +1061,11 @@
             </tr>
             <tr>
               <td class="text-muted-row">Email Peserta</td>
-              <td style="padding:4px 0; font-weight:700; color:#0284c7;" id="cardDisplayEmail">-</td>
+              <td style="padding:4px 0; font-weight:700; color:#1d63dc;" id="cardDisplayEmail">-</td>
             </tr>
             <tr>
               <td class="text-muted-row">No. Peserta</td>
-              <td style="padding:4px 0; font-weight:800; color:#0284c7;" id="cardDisplayNoPeserta">-</td>
+              <td style="padding:4px 0; font-weight:800; color:#1d63dc;" id="cardDisplayNoPeserta">-</td>
             </tr>
             <tr>
               <td class="text-muted-row">No. WhatsApp</td>
@@ -1284,8 +1089,7 @@
           style="border-top:1px dashed #cbd5e1; padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
           <div>
             <div style="font-size:0.68rem; font-weight:700; color:#475569;">STATUS PERANGKAT:</div>
-            <div style="font-size:0.72rem; color:#16a34a; font-weight:700;">Tersimpan Aman &amp; Terisolasi Multi-Akun
-            </div>
+            <div style="font-size:0.72rem; color:#16a34a; font-weight:700;">Tersimpan Aman &amp; Terisolasi Multi-Akun</div>
           </div>
           <div style="text-align:right;">
             <div
@@ -1306,59 +1110,41 @@
       <div
         style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-top:1px solid var(--border-color); padding-top:12px;">
         <div style="display:flex; gap:8px;">
-          <button type="button" class="btn btn-primary" onclick="printParticipantCard()"
-            style="font-size:0.8rem; padding:6px 12px;">Cetak Kartu (A4)</button>
+          <button type="button" class="btn btn-primary" onclick="printParticipantCard()">Cetak Kartu (A4)</button>
           <button type="button" id="btnProfileLogout" class="btn btn-outline" onclick="logoutUser()"
-            style="font-size:0.8rem; padding:6px 12px; color:#dc2626; border-color:#fecaca;">Ganti Akun /
-            Keluar</button>
+            style="color:var(--cat-red);">Ganti Akun / Keluar</button>
         </div>
-        <button type="button" class="btn btn-secondary" onclick="closeUserProfileModal()"
-          style="font-size:0.82rem; padding:6px 14px;">Tutup</button>
+        <button type="button" class="btn btn-secondary" onclick="closeUserProfileModal()">Tutup</button>
       </div>
     </div>
   </div>
 
   <div id="prepModal" class="modal-overlay hidden">
     <div class="modal-card modal-prep">
-      <span class="prep-header-tag">PROTOKOL RESMI CAT BKN 2027</span>
-      <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:6px; color:var(--text-primary);">Pakta Integritas
-        &amp; Persiapan Layar Penuh</h3>
-      <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.5;">Sebelum memulai simulasi ujian,
-        perhatikan ketentuan dan protokol karantina seleksi nasional berikut:</p>
+      <span class="prep-header-tag">Protokol Simulasi CAT</span>
+      <h3 style="font-size:1.22rem; font-weight:800; margin-bottom:6px; color:var(--text-primary);">Pakta Integritas &amp; Persiapan Layar Penuh</h3>
+      <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.5;">Perhatikan ketentuan ujian sebelum memasuki ruang simulasi:</p>
       <div class="prep-rule-list">
         <div class="prep-rule-item"><span class="prep-rule-num">1</span>
-          <div><strong class="text-block-primary">Mode Karantina Satu Layar Penuh (Fullscreen Lockdown)</strong>Peramban
-            Anda akan dikunci otomatis ke mode layar penuh. Dilarang menutup atau meminimalkan jendela hingga waktu
-            ujian selesai.</div>
+          <div><strong class="text-block-primary">Layar Penuh Terkunci (Fullscreen Lockdown)</strong>Peramban dikunci ke layar penuh hingga sesi berakhir.</div>
         </div>
         <div class="prep-rule-item"><span class="prep-rule-num">2</span>
-          <div><strong class="text-block-primary">Posisikan Diri Sebagai Peserta CPNS Sesungguhnya</strong>Kerjakan
-            seluruh butir soal secara mandiri dan jujur. Jangan berbuat curang, membuka tab pencarian, atau dibantu oleh
-            AI maupun pihak lain.</div>
+          <div><strong class="text-block-primary">Kejujuran &amp; Kemandirian</strong>Kerjakan seluruh soal sendiri tanpa membuka tab lain atau bantuan pihak luar.</div>
         </div>
         <div class="prep-rule-item"><span class="prep-rule-num">3</span>
-          <div><strong class="text-block-primary">Kamera Pengawas &amp; Auto-Save Progres</strong>Kamera perangkat
-            diaktifkan sebagai instrumen pengawasan visual. Jawaban &amp; sisa waktu tersimpan otomatis (tahan
-            refresh/crash).</div>
+          <div><strong class="text-block-primary">Kamera Pengawas AI &amp; Auto-Save</strong>Kamera memantau fokus secara lokal di perangkat Anda; jawaban tersimpan otomatis.</div>
         </div>
         <div class="prep-rule-item"><span class="prep-rule-num">4</span>
-          <div><strong class="text-block-primary">Sistem Keamanan Anti-Beralih Tab &amp; Jendela</strong>Setiap
-            perpindahan tab atau keluar layar penuh akan memicu peringatan dan tercatat pada log audit integritas.</div>
-        </div>
-        <div class="prep-rule-item"><span class="prep-rule-num">5</span>
-          <div><strong class="text-block-primary">Evaluasi &amp; Pembahasan Lengkap</strong>Skor Passing Grade
-            KepmenPANRB 674/2026 dan pembahasan analitis langsung terbuka saat sesi selesai.</div>
+          <div><strong class="text-block-primary">Proteksi Anti-Salin &amp; Anti-Screenshot</strong>Pindah jendela atau percobaan tangkapan layar akan menyamarkan soal dan tercatat pada audit.</div>
         </div>
       </div>
       <div id="prepCameraError" class="prep-camera-error hidden">
-        <strong>Akses Kamera Ditolak / Tidak Ditemukan:</strong> Harap izinkan akses kamera pada ikon gembok peramban,
-        lalu klik Coba Lagi.
+        <strong>Akses Kamera Belum Aktif:</strong> Izinkan kamera pada ikon gembok alamat peramban, lalu coba kembali.
       </div>
       <div class="prep-agree-box">
         <label class="prep-agree-label">
           <input type="checkbox" id="chkAgreeIntegrity" onchange="togglePrepAgree(this.checked)">
-          <span>Saya memahami seluruh tata tertib ini, bersedia mengaktifkan kamera pengawas, dan siap mematuhi pakta
-            integritas ujian tanpa bantuan AI atau pihak lain.</span>
+          <span>Saya menyetujui pakta integritas ini dan bersedia mengaktifkan kamera serta mode layar penuh.</span>
         </label>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
@@ -1367,7 +1153,7 @@
           <button type="button" id="btnStartStudyFallback" class="btn btn-secondary hidden"
             onclick="startStudyFallbackFromPrep()">Latihan Mandiri (Tanpa Kamera)</button>
           <button type="button" id="btnStartExamConfirmed" class="btn btn-primary" disabled
-            onclick="executeConfirmedCatStart()">Izinkan Kamera &amp; Masuk Layar Penuh</button>
+            onclick="executeConfirmedCatStart()">Mulai Ujian Layar Penuh</button>
         </div>
       </div>
     </div>
@@ -1376,35 +1162,33 @@
   <div id="finishModal" class="modal-overlay hidden">
     <div class="modal-card modal-finish-big">
       <div class="finish-big-title">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"
           stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
           <path d="M7 11V7a5 5 0 0 1 10 0v4" />
         </svg>
-        Konfirmasi Penguncian Lembar Jawaban CAT
+        Konfirmasi Penguncian Jawaban
       </div>
-      <p style="font-size:0.92rem; color:var(--text-secondary); line-height:1.5;">
-        Apakah Anda yakin ingin mengakhiri sesi simulasi ini? Lembar jawaban Anda akan dinilai otomatis, disimpan ke
-        riwayat, dan mode layar penuh akan ditutup.
+      <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.5;">
+        Akhiri sesi simulasi sekarang? Jawaban Anda akan langsung dinilai dan disimpan ke riwayat.
       </p>
       <div class="finish-stats-grid">
         <div class="finish-stat-card ans"><span class="finish-stat-val" id="bigModalStatAns">0</span><span
-            class="finish-stat-label">Yakin Dijawab</span></div>
+            class="finish-stat-label">Dijawab</span></div>
         <div class="finish-stat-card dbt"><span class="finish-stat-val" id="bigModalStatDoubt">0</span><span
             class="finish-stat-label">Ragu-Ragu</span></div>
         <div class="finish-stat-card emp"><span class="finish-stat-val" id="bigModalStatEmpty">0</span><span
-            class="finish-stat-label">Belum Dijawab</span></div>
+            class="finish-stat-label">Kosong</span></div>
       </div>
       <div id="finishNoticeBox" class="finish-notice-box ready"></div>
       <div
-        style="font-size:0.84rem; color:var(--text-muted); margin-bottom:20px; display:flex; justify-content:space-between;">
+        style="font-size:0.83rem; color:var(--text-muted); margin-bottom:20px; display:flex; justify-content:space-between;">
         <span id="bigModalTimeRemaining">Sisa Waktu: 00:00:00</span>
-        <span>Protokol: CAT BKN Karantina Terpadu</span>
+        <span>Evaluasi KepmenPANRB 674/2026</span>
       </div>
       <div class="finish-big-actions">
-        <button type="button" class="btn btn-outline" onclick="closeFinishModal()">Kembali Periksa Jawaban</button>
-        <button type="button" class="btn btn-primary" onclick="confirmFinishExam()">Ya, Kunci Jawaban &amp;
-          Selesaikan</button>
+        <button type="button" class="btn btn-outline" onclick="closeFinishModal()">Periksa Kembali</button>
+        <button type="button" class="btn btn-primary" onclick="confirmFinishExam()">Kunci &amp; Lihat Skor</button>
       </div>
     </div>
   </div>
@@ -1415,18 +1199,16 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="#dc2626">
           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
         </svg>
-        <h3 style="font-size:1.15rem; font-weight:700; color:#dc2626;">PERINGATAN: LAYAR PENUH TERPUTUS</h3>
+        <h3 style="font-size:1.12rem; font-weight:700; color:#dc2626;">Layar Penuh Terputus</h3>
       </div>
       <p style="font-size:0.9rem; line-height:1.5; color:var(--text-secondary); margin-bottom:14px;">
-        Anda terdeteksi keluar dari mode layar penuh. Sesuai regulasi CAT BKN, simulasi ujian harus berlangsung dalam
-        mode karantina satu layar penuh.
+        Simulasi CAT harus berlangsung dalam mode layar penuh. Silakan kembali ke layar penuh untuk melanjutkan.
       </p>
       <div style="font-size:0.86rem; font-weight:700; color:#dc2626; margin-bottom:18px;">
-        Total Pelanggaran Layar Terdeteksi: <span id="fsExitCountText">1</span> kali
+        Pelanggaran Layar Terdeteksi: <span id="fsExitCountText">1</span> kali
       </div>
       <div style="display:flex; justify-content:flex-end;">
-        <button type="button" class="btn btn-danger-solid" onclick="resumeFullscreenFromWarning()">Kembali ke Mode Layar
-          Penuh</button>
+        <button type="button" class="btn btn-danger-solid" onclick="resumeFullscreenFromWarning()">Kembali ke Layar Penuh</button>
       </div>
     </div>
   </div>
@@ -1437,17 +1219,16 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="#d97706">
           <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
         </svg>
-        <h3 style="font-size:1.15rem; font-weight:700; color:#d97706;">PERINGATAN: DETEKSI PERPINDAHAN JENDELA</h3>
+        <h3 style="font-size:1.12rem; font-weight:700; color:#d97706;">Perpindahan Jendela Terdeteksi</h3>
       </div>
       <p style="font-size:0.9rem; line-height:1.5; color:var(--text-secondary); margin-bottom:14px;">
-        Anda terdeteksi beralih ke tab peramban lain atau membuka aplikasi eksternal selama simulasi ujian.
+        Anda terdeteksi meninggalkan tab ujian selama sesi berlangsung.
       </p>
       <div style="font-size:0.86rem; font-weight:700; color:#d97706; margin-bottom:18px;">
-        Total Perpindahan Jendela Terdeteksi: <span id="tabSwitchCountText">1</span> kali
+        Total Perpindahan Jendela: <span id="tabSwitchCountText">1</span> kali
       </div>
       <div style="display:flex; justify-content:flex-end;">
-        <button type="button" class="btn btn-warning-solid" onclick="dismissTabSwitchWarning()">Saya Mengerti &amp;
-          Lanjutkan Ujian</button>
+        <button type="button" class="btn btn-warning-solid" onclick="dismissTabSwitchWarning()">Lanjutkan Ujian</button>
       </div>
     </div>
   </div>
@@ -1455,8 +1236,7 @@
   <div id="proctorSecurityToast" class="proctor-security-toast hidden" role="status" aria-live="polite">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
       style="flex-shrink:0; color:#f87171;">
-      <path
-        d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+      <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
     </svg>
     <span id="proctorSecurityToastText">Klik kanan &amp; salin soal dinonaktifkan selama ujian.</span>
   </div>
@@ -1467,16 +1247,12 @@
     <div class="proctor-shield-card">
       <svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
         style="color:#f87171; margin-bottom:10px;">
-        <path
-          d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" />
+        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" />
       </svg>
-      <h3 id="proctorShieldTitle" style="font-size:1.15rem; font-weight:800; color:#ffffff; margin-bottom:8px;">LAYAR
-        SOAL DISAMARKAN SEMENTARA</h3>
+      <h3 id="proctorShieldTitle" style="font-size:1.15rem; font-weight:800; color:#ffffff; margin-bottom:8px;">LAYAR SOAL DISAMARKAN SEMENTARA</h3>
       <p id="proctorPrivacyShieldText" style="font-size:0.9rem; color:#cbd5e1; line-height:1.55; margin-bottom:14px;">
-        Terdeteksi upaya screenshot, tangkapan layar, atau jendela kehilangan fokus. Soal disembunyikan otomatis demi
-        keamanan bank soal.</p>
-      <div style="font-size:0.8rem; color:#94a3b8; font-weight:600;">Kembali fokus &amp; klik area layar ujian untuk
-        melanjutkan.</div>
+        Terdeteksi upaya screenshot, tangkapan layar, atau jendela kehilangan fokus. Soal disembunyikan otomatis demi keamanan bank soal.</p>
+      <div style="font-size:0.8rem; color:#94a3b8; font-weight:600;">Klik area layar ujian untuk melanjutkan.</div>
     </div>
   </div>
 
@@ -1490,6 +1266,7 @@
   <script src="js/exam.js"></script>
   <script src="js/history.js"></script>
   <script src="js/landing.js"></script>
+  <script src="js/ui-moments.js"></script>
   <script src="js/app.js"></script>
   <script>
     if (typeof window.initApp === 'function') {

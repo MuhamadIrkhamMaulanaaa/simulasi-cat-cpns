@@ -37,53 +37,7 @@ const PDF_TIU_FIGURAL_TOPICS = new Set([
 ]);
 
 const PACKAGES = [
-  {
-    id: 'kepmen674_twk', featured: true, isFullSKD: false, private674: true,
-    regulation: 'KepmenPANRB 674/2026',
-    subtestPg: { group: 'TWK', cutoff: 65, maxScore: 150, regulation: 'KepmenPANRB 674/2026' },
-    tag: 'EKSKLUSIF KEPMENPANRB 674/2026 • TWK HOTS',
-    title: 'Paket TWK Kisi-Kisi Resmi KepmenPANRB 674/2026 (30 Soal)',
-    desc: '30 Soal HOTS TWK sesuai KepmenPANRB 674/2026: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan & Bahasa Indonesia • Benar +5 / Salah 0 • Skor Maks 150 • Ambang Batas (PG) ≥ 65 • 30 Menit.',
-    minutes: 30, filter: q => KEPMEN674_TWK_IDS.has(q.id)
-  },
-  {
-    id: 'kepmen674_tkp', featured: true, isFullSKD: false, private674: true,
-    regulation: 'KepmenPANRB 674/2026',
-    subtestPg: { group: 'TKP', cutoff: 166, maxScore: 225, regulation: 'KepmenPANRB 674/2026' },
-    tag: 'EKSKLUSIF KEPMENPANRB 674/2026 • TKP HOTS',
-    title: 'Paket TKP Kisi-Kisi Resmi KepmenPANRB 674/2026 (45 Soal)',
-    desc: '45 Soal HOTS TKP berbobot 1–5 (Kosong 0) sesuai KepmenPANRB 674/2026: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi TIK, Profesionalisme & Anti Radikalisme • Skor Maks 225 • Ambang Batas (PG) ≥ 166 • 40 Menit.',
-    minutes: 40, filter: q => KEPMEN674_TKP_IDS.has(q.id)
-  },
-  {
-    id: 'kepmen674_tiu', featured: true, isFullSKD: false, private674: true,
-    regulation: 'KepmenPANRB 674/2026',
-    subtestPg: {
-      group: 'TIU',
-      cutoff: 80,
-      maxScore: 175,
-      specialCutoffs: { cumlaudeDiaspora: 85, disabilitasPapua: 60 },
-      regulation: 'KepmenPANRB 674/2026'
-    },
-    tag: 'EKSKLUSIF KEPMENPANRB 674/2026 • TIU BARU',
-    title: 'Paket TIU Kisi-Kisi Resmi KepmenPANRB 674/2026 (35 Soal)',
-    desc: '35 Soal HOTS TIU sesuai KepmenPANRB 674/2026: Silogisme, Penalaran Induktif (Baru), Analitis, Berhitung, Deret, Perbandingan 2–3 Data, Soal Cerita, Serial, Analogi & Penalaran Matriks SVG • Skor Maks 175 • PG ≥ 80 (Cum Laude 85 / Disabilitas 60) • 35 Menit.',
-    minutes: 35, filter: q => KEPMEN674_TIU_IDS.has(q.id)
-  },
-  {
-    id: 'kepmen674_full', featured: true, isFullSKD: true, orderByGroup: true, private674: true,
-    regulation: 'KepmenPANRB 674/2026',
-    tag: 'EKSKLUSIF KEPMENPANRB 674/2026 • SIMULASI PENUH SKD',
-    title: 'Paket Full SKD Kisi-Kisi Resmi KepmenPANRB 674/2026 (110 Soal)',
-    desc: '110 Soal HOTS Simulasi Penuh SKD (30 TWK + 35 TIU + 45 TKP, set soal terpisah) sesuai KepmenPANRB 674/2026 • Waktu Resmi 100 Menit • Skor Maks 550 • Evaluasi PG Umum (65/80/166), Cum Laude/Diaspora (311 & TIU≥85) & Disabilitas/Papua (286 & TIU≥60).',
-    minutes: 100, filter: q => KEPMEN674_FULL_IDS.has(q.id)
-  },
-  {
-    id: 'fr_bocoran', featured: true, isFullSKD: false, tag: 'BOCORAN FR KEDINASAN 2026 & CPNS 2027',
-    title: 'Drill Bocoran Kotak Angka, Operator Simbol & Figural SVG',
-    desc: '28 Soal Spesial FR Kedinasan 2026 & CPNS 2027: Kotak Angka 3×3 ("Berapa Angka Dalam Kotak?"), Segitiga Berpola, Operator Simbol Khusus, & Seluruh Soal Figural Visual SVG.',
-    minutes: 30, filter: q => BASELINE_FR_PKGS.includes(q.pkg) && (q.pkg === 'BOCORAN' || Boolean(q.svg))
-  },
+  // === 1. TRYOUT SIMULASI PENUH (TO UTAMA DI AWAL) ===
   {
     id: 'skd_hots', featured: true, isFullSKD: true, tag: 'SIMULASI PENUH SKD • PAKET UTAMA HOTS',
     title: 'Tryout SKD CPNS 2027 — Paket Utama HOTS (110 Soal)',
@@ -109,6 +63,99 @@ const PACKAGES = [
     minutes: 100, filter: q => q.pkg === 'SKD_P3'
   },
   {
+    id: 'kepmen674_full', featured: true, isFullSKD: true, orderByGroup: true, private674: true,
+    regulation: 'KepmenPANRB 674/2026',
+    tag: 'EKSKLUSIF KEPMENPANRB 674/2026 • SIMULASI PENUH SKD',
+    title: 'Paket Full SKD Kisi-Kisi Resmi KepmenPANRB 674/2026 (110 Soal)',
+    desc: '110 Soal HOTS Simulasi Penuh SKD (30 TWK + 35 TIU + 45 TKP, set soal terpisah) sesuai KepmenPANRB 674/2026 • Waktu Resmi 100 Menit • Skor Maks 550 • Evaluasi PG Umum (65/80/166), Cum Laude/Diaspora (311 & TIU≥85) & Disabilitas/Papua (286 & TIU≥60).',
+    minutes: 100, filter: q => KEPMEN674_FULL_IDS.has(q.id)
+  },
+  {
+    id: 'skb_p4', featured: true, isFullSKD: false, tag: 'SIMULASI PENUH SKB • PAKET 4 (100 SOAL)',
+    title: 'Tryout SKB Teknis — Paket Penuh CAT BKN (100 Soal)',
+    desc: '100 Soal Standar BKN (50 Soal Rumpun Pranata Komputer + 50 Soal Rumpun PTP & Guru Informatika) • Waktu Resmi 90 Menit.',
+    minutes: 90, filter: q => q.pkg === 'SKB_P4'
+  },
+
+  // === 2. TRYOUT FOKUS SUBTES & PAKET RESMI 674/2026 ===
+  {
+    id: 'fokus_twk_pdf', featured: true, isFullSKD: false, tag: 'TRYOUT FOKUS PDF • TWK BAGIAN 1',
+    title: 'Tryout Fokus TWK PDF Bag. 1 — Pilar Negara & Nasionalisme (112 Soal)',
+    desc: '112 Soal Fokus TWK hasil ekstraksi PDF SoalCPNS & Al Faiz: Implementasi Pancasila, UUD 1945, Nasionalisme & Pilar NKRI • 90 Menit.',
+    minutes: 90, filter: q => q.pkg === 'PDF_TWK' && PDF_TWK_PART1_TOPICS.has(q.subtopic)
+  },
+  {
+    id: 'fokus_tiu_pdf', featured: true, isFullSKD: false, tag: 'TRYOUT FOKUS PDF • TIU VERBAL',
+    title: 'Tryout Fokus TIU PDF — Verbal, Silogisme & Analitis (125 Soal)',
+    desc: '125 Soal Fokus TIU Verbal hasil ekstraksi PDF SoalCPNS & Al Faiz: Analogi Kata/Kalimat, Pola Kalimat, Silogisme & Penalaran Analitis • 100 Menit.',
+    minutes: 100, filter: q => q.pkg === 'PDF_TIU' && PDF_TIU_VERBAL_TOPICS.has(q.subtopic)
+  },
+  {
+    id: 'fokus_tkp_pdf', featured: true, isFullSKD: false, tag: 'TRYOUT FOKUS PDF • TKP 6 TEMA',
+    title: 'Tryout Fokus TKP Bertema HOTS PDF (95 Soal)',
+    desc: '95 Soal Fokus TKP berbobot 1–5 hasil ekstraksi PDF SoalCPNS & Al Faiz: Pelayanan Publik, Profesionalisme, Jejaring Kerja, TIK, Sosial Budaya & Anti-Radikalisme • 80 Menit.',
+    minutes: 80, filter: q => q.pkg === 'PDF_TKP'
+  },
+  {
+    id: 'fokus_twk_pdf_2', featured: true, isFullSKD: false, tag: 'TRYOUT FOKUS PDF • TWK BAGIAN 2',
+    title: 'Tryout Fokus TWK PDF Bag. 2 — Integritas, Bela Negara & Bahasa (103 Soal)',
+    desc: '103 Soal Fokus TWK hasil ekstraksi PDF SoalCPNS & Al Faiz: Integritas, Bela Negara, Gagasan Utama, Kalimat Efektif & Bahasa Indonesia • 85 Menit.',
+    minutes: 85, filter: q => q.pkg === 'PDF_TWK' && !PDF_TWK_PART1_TOPICS.has(q.subtopic)
+  },
+  {
+    id: 'fokus_tiu_pdf_numerik', featured: true, isFullSKD: false, tag: 'TRYOUT FOKUS PDF • TIU NUMERIK',
+    title: 'Tryout Fokus TIU PDF — Numerik, Berhitung & Tabel (136 Soal)',
+    desc: '136 Soal Fokus TIU Numerik hasil ekstraksi PDF SoalCPNS & Al Faiz: Pecahan/Desimal, Hubungan X–Y, Pola Bilangan, Perbandingan, Kecukupan Data & Tabel • 110 Menit.',
+    minutes: 110, filter: q => q.pkg === 'PDF_TIU' && !PDF_TIU_VERBAL_TOPICS.has(q.subtopic) && !PDF_TIU_FIGURAL_TOPICS.has(q.subtopic)
+  },
+  {
+    id: 'fokus_tiu_pdf_figural', featured: true, isFullSKD: false, tag: 'TRYOUT FOKUS PDF • TIU FIGURAL SVG',
+    title: 'Tryout Fokus TIU PDF — Figural SVG & 9 Kotak (48 Soal)',
+    desc: '48 Soal Fokus TIU Figural Visual SVG hasil ekstraksi PDF SoalCPNS & Al Faiz: Analogi, Ketidaksamaan, Serial & Matriks 9 Kotak • 45 Menit.',
+    minutes: 45, filter: q => q.pkg === 'PDF_TIU' && PDF_TIU_FIGURAL_TOPICS.has(q.subtopic)
+  },
+  {
+    id: 'kepmen674_twk', featured: true, isFullSKD: false, private674: true,
+    regulation: 'KepmenPANRB 674/2026',
+    subtestPg: { group: 'TWK', cutoff: 65, maxScore: 150, regulation: 'KepmenPANRB 674/2026' },
+    tag: 'EKSKLUSIF KEPMENPANRB 674/2026 • TWK HOTS',
+    title: 'Paket TWK Kisi-Kisi Resmi KepmenPANRB 674/2026 (30 Soal)',
+    desc: '30 Soal HOTS TWK sesuai KepmenPANRB 674/2026: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan & Bahasa Indonesia • Benar +5 / Salah 0 • Skor Maks 150 • Ambang Batas (PG) ≥ 65 • 30 Menit.',
+    minutes: 30, filter: q => KEPMEN674_TWK_IDS.has(q.id)
+  },
+  {
+    id: 'kepmen674_tiu', featured: true, isFullSKD: false, private674: true,
+    regulation: 'KepmenPANRB 674/2026',
+    subtestPg: {
+      group: 'TIU',
+      cutoff: 80,
+      maxScore: 175,
+      specialCutoffs: { cumlaudeDiaspora: 85, disabilitasPapua: 60 },
+      regulation: 'KepmenPANRB 674/2026'
+    },
+    tag: 'EKSKLUSIF KEPMENPANRB 674/2026 • TIU BARU',
+    title: 'Paket TIU Kisi-Kisi Resmi KepmenPANRB 674/2026 (35 Soal)',
+    desc: '35 Soal HOTS TIU sesuai KepmenPANRB 674/2026: Silogisme, Penalaran Induktif (Baru), Analitis, Berhitung, Deret, Perbandingan 2–3 Data, Soal Cerita, Serial, Analogi & Penalaran Matriks SVG • Skor Maks 175 • PG ≥ 80 (Cum Laude 85 / Disabilitas 60) • 35 Menit.',
+    minutes: 35, filter: q => KEPMEN674_TIU_IDS.has(q.id)
+  },
+  {
+    id: 'kepmen674_tkp', featured: true, isFullSKD: false, private674: true,
+    regulation: 'KepmenPANRB 674/2026',
+    subtestPg: { group: 'TKP', cutoff: 166, maxScore: 225, regulation: 'KepmenPANRB 674/2026' },
+    tag: 'EKSKLUSIF KEPMENPANRB 674/2026 • TKP HOTS',
+    title: 'Paket TKP Kisi-Kisi Resmi KepmenPANRB 674/2026 (45 Soal)',
+    desc: '45 Soal HOTS TKP berbobot 1–5 (Kosong 0) sesuai KepmenPANRB 674/2026: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi TIK, Profesionalisme & Anti Radikalisme • Skor Maks 225 • Ambang Batas (PG) ≥ 166 • 40 Menit.',
+    minutes: 40, filter: q => KEPMEN674_TKP_IDS.has(q.id)
+  },
+
+  // === 3. DRILL & BANK SOAL LATIHAN (DI BAWAH TRYOUT) ===
+  {
+    id: 'fr_bocoran', featured: true, isFullSKD: false, tag: 'BOCORAN FR KEDINASAN 2026 & CPNS 2027',
+    title: 'Drill Bocoran Kotak Angka, Operator Simbol & Figural SVG',
+    desc: '28 Soal Spesial FR Kedinasan 2026 & CPNS 2027: Kotak Angka 3×3 ("Berapa Angka Dalam Kotak?"), Segitiga Berpola, Operator Simbol Khusus, & Seluruh Soal Figural Visual SVG.',
+    minutes: 30, filter: q => BASELINE_FR_PKGS.includes(q.pkg) && (q.pkg === 'BOCORAN' || Boolean(q.svg))
+  },
+  {
     id: 'twk_drill', featured: false, isFullSKD: false, tag: 'BANK SUBTES SKD • 4 PAKET GABUNGAN',
     title: 'Bank Drill Fokus TWK & Bahasa Indonesia (120 Soal)',
     desc: '120 Soal Gabungan 4 Paket SKD: Nasionalisme, Integritas, Bela Negara, Pilar Negara & Bahasa Indonesia EYD V • Target 90 Menit.',
@@ -125,42 +172,6 @@ const PACKAGES = [
     title: 'Bank Drill Fokus TKP BerAKHLAK Skor 5 (180 Soal)',
     desc: '180 Soal Gabungan 4 Paket SKD: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme & Anti-Radikalisme • 120 Menit.',
     minutes: 120, filter: q => q.group === 'TKP' && BASELINE_SKD_PKGS.includes(q.pkg)
-  },
-  {
-    id: 'fokus_twk_pdf', featured: true, isFullSKD: false, tag: 'TRYOUT FOKUS PDF • TWK BAGIAN 1',
-    title: 'Tryout Fokus TWK PDF Bag. 1 — Pilar Negara & Nasionalisme (112 Soal)',
-    desc: '112 Soal Fokus TWK hasil ekstraksi PDF SoalCPNS & Al Faiz: Implementasi Pancasila, UUD 1945, Nasionalisme & Pilar NKRI • 90 Menit.',
-    minutes: 90, filter: q => q.pkg === 'PDF_TWK' && PDF_TWK_PART1_TOPICS.has(q.subtopic)
-  },
-  {
-    id: 'fokus_twk_pdf_2', featured: true, isFullSKD: false, tag: 'TRYOUT FOKUS PDF • TWK BAGIAN 2',
-    title: 'Tryout Fokus TWK PDF Bag. 2 — Integritas, Bela Negara & Bahasa (103 Soal)',
-    desc: '103 Soal Fokus TWK hasil ekstraksi PDF SoalCPNS & Al Faiz: Integritas, Bela Negara, Gagasan Utama, Kalimat Efektif & Bahasa Indonesia • 85 Menit.',
-    minutes: 85, filter: q => q.pkg === 'PDF_TWK' && !PDF_TWK_PART1_TOPICS.has(q.subtopic)
-  },
-  {
-    id: 'fokus_tiu_pdf', featured: true, isFullSKD: false, tag: 'TRYOUT FOKUS PDF • TIU VERBAL',
-    title: 'Tryout Fokus TIU PDF — Verbal, Silogisme & Analitis (125 Soal)',
-    desc: '125 Soal Fokus TIU Verbal hasil ekstraksi PDF SoalCPNS & Al Faiz: Analogi Kata/Kalimat, Pola Kalimat, Silogisme & Penalaran Analitis • 100 Menit.',
-    minutes: 100, filter: q => q.pkg === 'PDF_TIU' && PDF_TIU_VERBAL_TOPICS.has(q.subtopic)
-  },
-  {
-    id: 'fokus_tiu_pdf_numerik', featured: true, isFullSKD: false, tag: 'TRYOUT FOKUS PDF • TIU NUMERIK',
-    title: 'Tryout Fokus TIU PDF — Numerik, Berhitung & Tabel (136 Soal)',
-    desc: '136 Soal Fokus TIU Numerik hasil ekstraksi PDF SoalCPNS & Al Faiz: Pecahan/Desimal, Hubungan X–Y, Pola Bilangan, Perbandingan, Kecukupan Data & Tabel • 110 Menit.',
-    minutes: 110, filter: q => q.pkg === 'PDF_TIU' && !PDF_TIU_VERBAL_TOPICS.has(q.subtopic) && !PDF_TIU_FIGURAL_TOPICS.has(q.subtopic)
-  },
-  {
-    id: 'fokus_tiu_pdf_figural', featured: true, isFullSKD: false, tag: 'TRYOUT FOKUS PDF • TIU FIGURAL SVG',
-    title: 'Tryout Fokus TIU PDF — Figural SVG & 9 Kotak (48 Soal)',
-    desc: '48 Soal Fokus TIU Figural Visual SVG hasil ekstraksi PDF SoalCPNS & Al Faiz: Analogi, Ketidaksamaan, Serial & Matriks 9 Kotak • 45 Menit.',
-    minutes: 45, filter: q => q.pkg === 'PDF_TIU' && PDF_TIU_FIGURAL_TOPICS.has(q.subtopic)
-  },
-  {
-    id: 'fokus_tkp_pdf', featured: true, isFullSKD: false, tag: 'TRYOUT FOKUS PDF • TKP 6 TEMA',
-    title: 'Tryout Fokus TKP Bertema HOTS PDF (95 Soal)',
-    desc: '95 Soal Fokus TKP berbobot 1–5 hasil ekstraksi PDF SoalCPNS & Al Faiz: Pelayanan Publik, Profesionalisme, Jejaring Kerja, TIK, Sosial Budaya & Anti-Radikalisme • 80 Menit.',
-    minutes: 80, filter: q => q.pkg === 'PDF_TKP'
   },
   {
     id: 'kisi_twk_2026', featured: true, isFullSKD: false, tag: 'BANK KISI-KISI 2026 • 8 MATERI × 5 SOAL',
@@ -197,12 +208,6 @@ const PACKAGES = [
     title: 'Bank Soal Kisi-Kisi TKP CPNS 2026 (30 Soal)',
     desc: '30 Soal berbobot 1–5 sesuai Kisi-Kisi KepmenPANRB 2026: 6 materi TKP (Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme & Anti Radikalisme) masing-masing 5 soal • 30 Menit.',
     minutes: 30, filter: q => q.pkg === 'KISI_TKP_2026'
-  },
-  {
-    id: 'skb_p4', featured: true, isFullSKD: false, tag: 'SIMULASI PENUH SKB • PAKET 4 (100 SOAL)',
-    title: 'Tryout SKB Teknis — Paket Penuh CAT BKN (100 Soal)',
-    desc: '100 Soal Standar BKN (50 Soal Rumpun Pranata Komputer + 50 Soal Rumpun PTP & Guru Informatika) • Waktu Resmi 90 Menit.',
-    minutes: 90, filter: q => q.pkg === 'SKB_P4'
   },
   {
     id: 'skb_hots', featured: false, isFullSKD: false, tag: 'SKB INTI HOTS • 60 SOAL',

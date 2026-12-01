@@ -248,23 +248,19 @@ function createAuth(storage, env) {
 
         if (banner) {
           banner.style.display = 'block';
+          const cfg = (env && env.CAT_CONFIG) || (typeof window !== 'undefined' ? window.CAT_CONFIG : null);
+          const groupUrl = (cfg && cfg.communityLinks && cfg.communityLinks.discussionGroupUrl)
+            || 'https://chat.whatsapp.com/EGjwVUm1Sqg7UIqkfaJlMI';
           banner.innerHTML = `
             <div class="user-strip-inner">
               <div class="user-strip-info">
-                <div class="user-strip-label">PESERTA TERDAFTAR • NO. ${safeNo}</div>
-                <div class="user-strip-name">Selamat Datang, ${safeNama}!</div>
-                <div class="user-strip-meta">
-                  <span>Formasi: <strong>${safeFormasi}</strong></span>
-                  <span>Email: <strong>${authEsc(user.email || '-')}</strong></span>
-                </div>
-                <div class="user-strip-actions" style="margin-top:12px;">
-                  <button type="button" class="btn btn-primary" onclick="switchHomeTab('pkg', true)">Pilih Paket Ujian CAT</button>
-                  <button type="button" class="btn btn-secondary" onclick="switchHomeTab('profile')">Profile Saya</button>
-                  <button type="button" class="btn btn-outline" onclick="openUserProfileModal()">Kartu Peserta (A4)</button>
-                </div>
+                <div class="user-strip-label">Peserta Terdaftar &middot; ${safeNo}</div>
+                <div class="user-strip-name">Halo, ${safeNama}</div>
+                <div class="user-strip-meta">Formasi <strong>${safeFormasi}</strong> &middot; ${authEsc(user.email || '-')}</div>
               </div>
-              <div class="user-strip-watermark-icon" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              <div class="user-strip-actions">
+                <button type="button" class="btn btn-secondary" onclick="openUserProfileModal()">Kartu Peserta (A4)</button>
+                <a href="${authEsc(groupUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Grup Pembahasan WA</a>
               </div>
             </div>
           `;

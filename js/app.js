@@ -167,6 +167,9 @@ function verifyFeaturePassword() {
     } else if (errEl) {
       errEl.classList.remove('hidden');
       errEl.textContent = 'Kode akses khusus tidak valid. Paket ini dikunci eksklusif oleh pemilik.';
+      if (window.UiMoments && typeof window.UiMoments.triggerCodeShake === 'function') {
+        window.UiMoments.triggerCodeShake('inputFeaturePassword');
+      }
     }
     return;
   }
@@ -182,6 +185,9 @@ function verifyFeaturePassword() {
   } else if (errEl) {
     errEl.classList.remove('hidden');
     errEl.textContent = 'Kata sandi tidak valid. Hubungi WhatsApp Admin: 087784800668.';
+    if (window.UiMoments && typeof window.UiMoments.triggerCodeShake === 'function') {
+      window.UiMoments.triggerCodeShake('inputFeaturePassword');
+    }
   }
 }
 
@@ -388,6 +394,8 @@ function scrollHomeSection(sectionKey) {
     return;
   }
   const map = {
+    features: 'landingFeatureBento',
+    pgsim: 'landingPgSimulator',
     timeline: 'sectionTimelinePengadaan',
     faq: 'sectionFaqPanduan',
     paket: 'homeSubNavStrip'
@@ -471,6 +479,7 @@ function showScreen(screenName) {
     }
     if (window.Auth && typeof window.Auth.syncUI === 'function') window.Auth.syncUI(document);
     if (window.Landing) window.Landing.refresh();
+    if (window.UiMoments && typeof window.UiMoments.init === 'function') window.UiMoments.init();
     if (window.History) window.History.render();
   }
 
@@ -539,6 +548,7 @@ function initApp() {
   if (window.Auth && typeof document !== 'undefined') window.Auth.syncUI(document);
   updateLockBadges();
   if (window.Landing) window.Landing.refresh();
+  if (window.UiMoments && typeof window.UiMoments.init === 'function') window.UiMoments.init();
   if (window.History) window.History.render();
 }
 

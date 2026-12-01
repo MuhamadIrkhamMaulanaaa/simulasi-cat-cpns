@@ -76,9 +76,15 @@
 .score-box {
   background: var(--bg-subtle);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: 16px;
   text-align: center;
+  transition: transform 0.2s var(--spring), border-color 0.2s var(--ease);
+}
+
+.score-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-border);
 }
 
 .score-box-title {
@@ -96,7 +102,8 @@
   color: var(--text-primary);
   line-height: 1.2;
   margin-bottom: 6px;
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
 }
 
 .score-badge {
