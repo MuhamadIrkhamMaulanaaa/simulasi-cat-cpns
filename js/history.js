@@ -71,7 +71,7 @@ const History = (function () {
       <div class="summary-stat-card">
         <span class="summary-stat-label">Lulus PG SKD</span>
         <strong class="summary-stat-value">${skdEntries.length ? `${pgPassCount}/${skdEntries.length}` : '-'}</strong>
-        <span class="summary-stat-sub">KepmenPANRB 321/2024</span>
+        <span class="summary-stat-sub">KepmenPANRB 674/2026</span>
       </div>
       <div class="summary-stat-card">
         <span class="summary-stat-label">Rata-Rata Akurasi</span>

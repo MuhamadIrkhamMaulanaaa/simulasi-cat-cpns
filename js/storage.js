@@ -10,6 +10,7 @@ const STORAGE_KEYS = {
   LEGACY_HISTORY: 'cpns2027_pti_hist',
   LEGACY_HIST_MIGRATED: 'cat_legacy_hist_migrated',
   FEATURE_UNLOCKED: 'cat_skb_materi_unlocked',
+  PRIVATE_674_UNLOCKED: 'cat_private_674_unlocked',
   THEME: 'cat_theme',
   FONT_SCALE: 'cat_font_scale'
 };

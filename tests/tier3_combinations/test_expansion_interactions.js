@@ -16,6 +16,7 @@ const {
   ROOT_DIR,
   OPEN_PACKAGE_IDS,
   LOCKED_PACKAGE_IDS,
+  PRIVATE_674_IDS,
   mountAppSandbox,
   extractCardHtml,
   extractSoalCounts
@@ -288,6 +289,100 @@ suite.test('Interaction: index.html static counters (<title>, #heroTagText, #tab
   // Also verify Landing.refresh() dynamic HERO_SLIDES[0].tag rendered in #heroTagText
   const renderedHeroCounts = extractSoalCounts(doc.getElementById('heroTagText').innerHTML);
   assert(renderedHeroCounts.includes(totalQ), `HERO_SLIDES[0].tag rendered in #heroTagText must contain ${totalQ} Soal`);
+});
+
+// 9. Private KepmenPANRB 674/2026 password lock isolation & zero plaintext exposure
+suite.test('Interaction: Private 674 packages reject ?admin=true and standard password, hide WA/donation prompts, and unlock only via owner password', () => {
+  const ownerSecret = String.fromCharCode(83,117,107,53,51,115,67,101,80,101,101,78,101,83,50,48,50,54,33);
+
+  // Zero plaintext secret in public source files
+  for (const rel of ['index.html', 'js/config.js', 'js/app.js', 'data/packages.js', 'data/questions.js']) {
+    const src = fs.readFileSync(path.join(ROOT_DIR, rel), 'utf8');
+    assert(!src.includes(ownerSecret), `Plaintext owner password must NOT appear in ${rel}`);
+  }
+
+  // ?admin=true and FEATURE_UNLOCKED='true' must NOT unlock private 674 packages
+  ctx = mountAppSandbox({
+    search: '?admin=true',
+    localStorage: { cat_skb_materi_unlocked: 'true' }
+  });
+  const { window: win, document: doc } = ctx;
+  registerActiveCandidate(win, '9');
+
+  for (const id of PRIVATE_674_IDS) {
+    assertEqual(win.isPackageLocked(id), true, `Private package "${id}" must remain locked even under ?admin=true & FEATURE_UNLOCKED`);
+  }
+
+  // Opening kepmen674_twk opens private modal (hides WA button & donation box)
+  win.openLockedPackage('kepmen674_twk', 'study');
+  const lockModal = doc.getElementById('modalPasswordLock');
+  assert(!lockModal.classList.contains('hidden'), '#modalPasswordLock must open for kepmen674_twk');
+  assert(doc.getElementById('btnLockWaRequest').classList.contains('hidden'), '#btnLockWaRequest must be hidden in private674 mode');
+  assert(doc.getElementById('lockDonationNotice').classList.contains('hidden'), '#lockDonationNotice must be hidden in private674 mode');
+
+  // Standard featureAccessPassword must FAIL on private674 modal
+  doc.getElementById('inputFeaturePassword').value = win.CAT_CONFIG.featureAccessPassword;
+  win.verifyFeaturePassword();
+  assert(!lockModal.classList.contains('hidden'), 'Standard password must NOT unlock kepmen674_twk');
+  assert(!doc.getElementById('lockPasswordError').classList.contains('hidden'), 'Error shown on standard password');
+
+  // Owner password unlocks all 4 private packages & starts study exam
+  doc.getElementById('inputFeaturePassword').value = ownerSecret;
+  win.verifyFeaturePassword();
+  assert(lockModal.classList.contains('hidden'), 'Owner password closes modal');
+  for (const id of PRIVATE_674_IDS) {
+    assertEqual(win.isPackageLocked(id), false, `Owner password unlocks "${id}"`);
+  }
+  assertEqual(win.Exam.getState().pkg.id, 'kepmen674_twk', 'Launches kepmen674_twk');
+  assertEqual(win.Exam.getState().questions.length, 30, 'kepmen674_twk loads 30 questions');
+
+  // Manual re-lock restores lock on all 4 private packages
+  win.showScreen('home');
+  win.lockFeaturesManually();
+  for (const id of PRIVATE_674_IDS) {
+    assertEqual(win.isPackageLocked(id), true, `lockFeaturesManually must re-lock "${id}"`);
+  }
+});
+
+// 10. KepmenPANRB 674/2026 Passing Grade evaluation (Subtest PG + Full SKD Umum/CumLaude/Disabilitas + Subtest Ordering)
+suite.test('Interaction: KepmenPANRB 674/2026 subtest PG (65/166/80-85-60) & Full SKD 110 subtest ordering work accurately', () => {
+  ctx = mountAppSandbox();
+  const { window: win, document: doc } = ctx;
+  registerActiveCandidate(win, '10');
+
+  const scoring = win.createScoring();
+  // Subtest PG checks
+  const twkPkg = win.PACKAGES.find((p) => p.id === 'kepmen674_twk');
+  assertEqual(scoring.evaluatePassingGrade({ TWK: 64 }, false, twkPkg.subtestPg).passAll, false, 'TWK 64 fails PG 65');
+  assertEqual(scoring.evaluatePassingGrade({ TWK: 65 }, false, twkPkg.subtestPg).passAll, true, 'TWK 65 passes PG 65');
+
+  const tkpPkg = win.PACKAGES.find((p) => p.id === 'kepmen674_tkp');
+  assertEqual(scoring.evaluatePassingGrade({ TKP: 165 }, false, tkpPkg.subtestPg).passAll, false, 'TKP 165 fails PG 166');
+  assertEqual(scoring.evaluatePassingGrade({ TKP: 166 }, false, tkpPkg.subtestPg).passAll, true, 'TKP 166 passes PG 166');
+
+  const tiuPkg = win.PACKAGES.find((p) => p.id === 'kepmen674_tiu');
+  const tiu80 = scoring.evaluatePassingGrade({ TIU: 80 }, false, tiuPkg.subtestPg);
+  assertEqual(tiu80.passAll, true, 'TIU 80 passes Umum');
+  assertEqual(tiu80.passCumlaudeDiaspora, false, 'TIU 80 fails CumLaude/Diaspora 85');
+  assertEqual(tiu80.passDisabilitasPapua, true, 'TIU 80 passes Disabilitas/Papua 60');
+
+  // Full SKD special schemes (Lampiran II KepmenPANRB 674/2026)
+  const fullCumOnly = scoring.evaluatePassingGrade({ TWK: 60, TIU: 90, TKP: 165 }, true); // total = 315
+  assertEqual(fullCumOnly.passAll, false, 'TWK 60 & TKP 165 fail Umum');
+  assertEqual(fullCumOnly.passCumlaudeDiaspora, true, 'Total 315 >= 311 & TIU 90 >= 85 passes CumLaude/Diaspora');
+  assertEqual(fullCumOnly.passDisabilitasPapua, true, 'Total 315 >= 286 & TIU 90 >= 60 passes Disabilitas/Papua');
+
+  // Verify kepmen674_full subtest ordering TWK (0..29) -> TIU (30..64) -> TKP (65..109) & Result rendering
+  win.startDirectPackage('kepmen674_full', 'study');
+  const st = win.Exam.getState();
+  assertEqual(st.questions.length, 110, 'kepmen674_full loads 110 questions');
+  assert(st.questions.slice(0, 30).every((q) => q.group === 'TWK'), 'Questions 1..30 must be TWK');
+  assert(st.questions.slice(30, 65).every((q) => q.group === 'TIU'), 'Questions 31..65 must be TIU');
+  assert(st.questions.slice(65, 110).every((q) => q.group === 'TKP'), 'Questions 66..110 must be TKP');
+
+  win.confirmFinishExam();
+  assertIncludes(doc.getElementById('resTieBreakerBox').innerHTML, 'Cum Laude', 'Result renders Cum Laude & Diaspora scheme status');
+  assertIncludes(doc.getElementById('resTieBreakerBox').innerHTML, 'Disabilitas', 'Result renders Disabilitas & Papua scheme status');
 });
 
 module.exports = suite;

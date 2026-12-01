@@ -21,8 +21,8 @@ const Landing = (function () {
   const HERO_SLIDES = [
     {
       title: 'Seleksi CPNS &amp; Sekolah Kedinasan 2027',
-      tag: 'Pelaksanaan SKD &amp; SKB Metode CAT BKN • 1514 Soal',
-      desc: 'Ikuti simulasi CAT BKN 110 soal (100 menit) sesuai KepmenPANRB 321/2024 lengkap dengan timer anti-drift, pengawasan kamera proctor, serta review rumus cepat &lt;15 detik.'
+      tag: 'Pelaksanaan SKD &amp; SKB Metode CAT BKN • 1574 Soal',
+      desc: 'Ikuti simulasi CAT BKN 110 soal (100 menit) sesuai KepmenPANRB 674/2026 &amp; 321/2024 lengkap dengan timer anti-drift, pengawasan kamera proctor, serta review rumus cepat &lt;15 detik.'
     },
     {
       title: 'Target Passing Grade &amp; Ranking BKN',
@@ -451,7 +451,13 @@ const Landing = (function () {
 
         const pgBadgeHtml = pkg.isFullSKD
           ? '<span class="pkg-meta-chip pg">PG: 65 / 80 / 166</span>'
-          : '';
+          : (pkg.subtestPg && pkg.subtestPg.group
+            ? `<span class="pkg-meta-chip pg">PG ${landEsc(pkg.subtestPg.group)}: &ge; ${pkg.subtestPg.cutoff}</span>`
+            : '');
+
+        const lockBadgeHtml = locked
+          ? `<span class="badge-tag-red">${pkg.private674 ? 'EKSKLUSIF &bull; TERKUNCI' : 'TERKUNCI'}</span>`
+          : '<span class="badge-tag-green">GRATIS</span>';
 
         const actionsHtml = locked
           ? `
@@ -471,7 +477,7 @@ const Landing = (function () {
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
                 <span class="pkg-badge" style="margin-bottom:0;">${landEsc(pkg.tag)}</span>
-                ${locked ? '<span class="badge-tag-red">TERKUNCI</span>' : '<span class="badge-tag-green">GRATIS</span>'}
+                ${lockBadgeHtml}
               </div>
               <h3 class="pkg-title">${landEsc(pkg.title)}</h3>
               <div class="pkg-meta-row">

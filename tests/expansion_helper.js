@@ -115,6 +115,7 @@ const NEW_OPEN_PACKAGE_IDS = [
 
 const SKB_LOCKED_IDS = ['skb_p4', 'skb_hots', 'skb_prakom', 'skb_ptp_guru'];
 const FULL_SKD_IDS = ['skd_hots', 'skd_p1', 'skd_p2', 'skd_p3'];
+const PRIVATE_674_IDS = ['kepmen674_twk', 'kepmen674_tkp', 'kepmen674_tiu', 'kepmen674_full'];
 
 const OPEN_PACKAGE_IDS = [
   'fr_bocoran',
@@ -134,6 +135,11 @@ const LOCKED_PACKAGE_IDS = [
   ...SKB_LOCKED_IDS
 ];
 
+const ALL_LOCKED_PACKAGE_IDS = [
+  ...PRIVATE_674_IDS,
+  ...LOCKED_PACKAGE_IDS
+];
+
 const REQUIRED_DOM_IDS = [
   'siteHeader', 'siteFooter', 'hdrPortalTitle', 'hdrPortalSubtitle',
   'catHeaderStats', 'statHdrLimit', 'statHdrTotal', 'statHdrAns', 'statHdrDoubt', 'statHdrEmpty',
@@ -150,7 +156,7 @@ const REQUIRED_DOM_IDS = [
   'historySummaryBar', 'historyScopeToggle', 'historyContainer',
   'materiLockBadge', 'materiLockBadge1', 'materiLockBadge2',
   'modalDonation', 'modalPasswordLock', 'lockModalTitle', 'lockModalDesc',
-  'inputFeaturePassword', 'lockPasswordError', 'btnLockWaRequest',
+  'inputFeaturePassword', 'lockPasswordError', 'lockDonationNotice', 'btnLockWaRequest',
   'modalUserAuth', 'authQuickSwitchWrap', 'authQuickSwitchList',
   'authTabBtnLogin', 'authTabBtnRegister', 'authPaneLogin', 'authPaneRegister', 'authForgotPinPane',
   'formUserLogin', 'authLoginIdentifier', 'authLoginPin', 'authLoginError',
@@ -466,6 +472,8 @@ module.exports = {
   NEW_OPEN_PACKAGE_IDS,
   OPEN_PACKAGE_IDS,
   LOCKED_PACKAGE_IDS,
+  PRIVATE_674_IDS,
+  ALL_LOCKED_PACKAGE_IDS,
   SKB_LOCKED_IDS,
   FULL_SKD_IDS,
   getIndexHtmlScriptSrcs,

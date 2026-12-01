@@ -75,8 +75,37 @@ function createScoring() {
       };
     },
 
-    evaluatePassingGrade(scoresByGroup, isFullSKD = true) {
+    evaluatePassingGrade(scoresByGroup, isFullSKD = true, subtestPg = null) {
+      const safeNum = (val) => (typeof val === 'number' && Number.isFinite(val) ? val : 0);
+      const s = scoresByGroup || {};
+
       if (!isFullSKD) {
+        if (subtestPg && subtestPg.group && typeof subtestPg.cutoff === 'number') {
+          const grp = subtestPg.group;
+          const score = safeNum(s[grp]);
+          const cutoff = Number(subtestPg.cutoff) || 0;
+          const passed = score >= cutoff;
+          const special = subtestPg.specialCutoffs || null;
+          return {
+            passTWK: grp === 'TWK' ? passed : true,
+            passTIU: grp === 'TIU' ? passed : true,
+            passTKP: grp === 'TKP' ? passed : true,
+            passAll: passed,
+            isCompetitive: false,
+            subtestMode: true,
+            group: grp,
+            score,
+            cutoff,
+            maxScore: Number(subtestPg.maxScore) || 0,
+            specialCutoffs: special,
+            passCumlaudeDiaspora: special && typeof special.cumlaudeDiaspora === 'number'
+              ? score >= special.cumlaudeDiaspora
+              : null,
+            passDisabilitasPapua: special && typeof special.disabilitasPapua === 'number'
+              ? score >= special.disabilitasPapua
+              : null
+          };
+        }
         return {
           passTWK: true,
           passTIU: true,
@@ -86,8 +115,6 @@ function createScoring() {
         };
       }
 
-      const safeNum = (val) => (typeof val === 'number' && Number.isFinite(val) ? val : 0);
-      const s = scoresByGroup || {};
       const twk = safeNum(s.TWK);
       const tiu = safeNum(s.TIU);
       const tkp = safeNum(s.TKP);
@@ -98,6 +125,8 @@ function createScoring() {
       const passAll = passTWK && passTIU && passTKP;
       const total = twk + tiu + tkp;
       const isCompetitive = passAll && total >= 430;
+      const passCumlaudeDiaspora = total >= 311 && tiu >= 85;
+      const passDisabilitasPapua = total >= 286 && tiu >= 60;
 
       return {
         passTWK,
@@ -105,6 +134,8 @@ function createScoring() {
         passTKP,
         passAll,
         isCompetitive,
+        passCumlaudeDiaspora,
+        passDisabilitasPapua,
         total
       };
     },
@@ -196,6 +227,14 @@ const Result = (function () {
     const maxes = entry.maxByGroup || {};
 
     if (entry.isFullSKD) {
+      const regLabel = entry.regulation ? resEsc(entry.regulation.toUpperCase()) : 'KEPMENPANRB 674/2026 &amp; 321/2024';
+      const passCum = pg.passCumlaudeDiaspora !== undefined
+        ? pg.passCumlaudeDiaspora
+        : ((entry.totalScore || 0) >= 311 && (scores.TIU || 0) >= 85);
+      const passDis = pg.passDisabilitasPapua !== undefined
+        ? pg.passDisabilitasPapua
+        : ((entry.totalScore || 0) >= 286 && (scores.TIU || 0) >= 60);
+
       if (verdictEl) {
         verdictEl.innerHTML = `
           <div class="result-banner ${pg.passAll ? 'pass' : 'fail'}">
@@ -203,14 +242,14 @@ const Result = (function () {
               ${pg.passAll
                 ? (pg.isCompetitive
                   ? 'MEMENUHI NILAI AMBANG BATAS &amp; SANGAT KOMPETITIF (3x FORMASI)'
-                  : 'MEMENUHI NILAI AMBANG BATAS (PASSING GRADE) KEPMENPANRB 321/2024')
-                : 'BELUM MEMENUHI NILAI AMBANG BATAS (PASSING GRADE)'}
+                  : `MEMENUHI NILAI AMBANG BATAS (PASSING GRADE) ${regLabel}`)
+                : 'BELUM MEMENUHI NILAI AMBANG BATAS KEBUTUHAN UMUM (PASSING GRADE)'}
             </strong>
             <div>
               ${pg.passAll
                 ? (pg.isCompetitive
                   ? 'Selamat! Nilai akumulasi SKD Anda melampaui zona aman kompetitif (≥ 430) dan berpeluang tinggi masuk perankingan 3x formasi menuju tahap SKB.'
-                  : 'Ketiga subtes TWK, TIU, dan TKP memenuhi Passing Grade. Tingkatkan konsistensi skor menuju target ≥ 430 agar aman bersaing di perankingan 3x formasi.')
+                  : 'Ketiga subtes TWK, TIU, dan TKP memenuhi Passing Grade Kebutuhan Umum. Tingkatkan konsistensi skor menuju target ≥ 430 agar aman bersaing di perankingan 3x formasi.')
                 : 'Periksa subtes yang belum mencapai ambang batas minimal di bawah ini dan gunakan tombol Pembahasan Soal Salah Saja untuk meninjau strategi cepatnya.'}
             </div>
           </div>
@@ -237,7 +276,83 @@ const Result = (function () {
             <div class="tb-arrow">&rarr;</div>
             <div class="tb-step"><span>3. TWK (Bobot Prioritas 3)</span><strong>${scores.TWK || 0} / ${maxes.TWK || 150}</strong></div>
           </div>
+          <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border-color); font-size:0.8rem; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <strong style="color:var(--text-primary);">Ambang Batas KepmenPANRB 674/2026:</strong>
+            <span class="score-badge ${pg.passAll ? 'ok' : 'fail'}">Umum (65/80/166): ${pg.passAll ? 'MEMENUHI' : 'BELUM'}</span>
+            <span class="score-badge ${passCum ? 'ok' : 'fail'}">Cum Laude &amp; Diaspora (≥311 &amp; TIU≥85): ${passCum ? 'MEMENUHI' : 'BELUM'}</span>
+            <span class="score-badge ${passDis ? 'ok' : 'fail'}">Disabilitas &amp; Papua (≥286 &amp; TIU≥60): ${passDis ? 'MEMENUHI' : 'BELUM'}</span>
+          </div>
         `;
+      }
+    } else if (entry.subtestPg && entry.subtestPg.group) {
+      const spg = entry.subtestPg;
+      const grp = spg.group;
+      const cutoff = Number(spg.cutoff) || 0;
+      const maxVal = entry.maxScore || Number(spg.maxScore) || 0;
+      const passedSub = entry.totalScore >= cutoff;
+      const metrics = entry.metrics || {};
+      const special = spg.specialCutoffs || null;
+
+      if (verdictEl) {
+        verdictEl.innerHTML = `
+          <div class="result-banner ${passedSub ? 'pass' : 'fail'}">
+            <strong style="font-size:1.05rem; display:block; margin-bottom:4px;">
+              ${passedSub
+                ? `MEMENUHI NILAI AMBANG BATAS SUBTES ${resEsc(grp)} (KEPMENPANRB 674/2026)`
+                : `BELUM MEMENUHI NILAI AMBANG BATAS SUBTES ${resEsc(grp)} (PG ≥ ${cutoff})`}
+            </strong>
+            <div>
+              Skor ${resEsc(grp)} Anda: <strong>${entry.totalScore} / ${maxVal}</strong> (Ambang Batas Kebutuhan Umum ≥ ${cutoff}).
+              ${passedSub
+                ? 'Pertahankan ketepatan penalaran HOTS dan kecepatan manajemen waktu.'
+                : `Masih kurang ${cutoff - entry.totalScore} poin untuk melampaui Nilai Ambang Batas resmi ${resEsc(grp)}.`}
+            </div>
+          </div>
+        `;
+      }
+
+      if (tilesEl) {
+        const extraTile = special
+          ? `
+            <div class="score-box">
+              <div class="score-box-title">PG Kebutuhan Khusus TIU</div>
+              <div class="score-box-val" style="font-size:1.05rem; padding:4px 0;">CL/Diasp ≥${special.cumlaudeDiaspora} • Disab/Papua ≥${special.disabilitasPapua}</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+                <span class="score-badge ${entry.totalScore >= special.cumlaudeDiaspora ? 'ok' : 'fail'}">CL: ${entry.totalScore >= special.cumlaudeDiaspora ? 'LULUS' : 'BELUM'}</span>
+                <span class="score-badge ${entry.totalScore >= special.disabilitasPapua ? 'ok' : 'fail'}">Disab: ${entry.totalScore >= special.disabilitasPapua ? 'LULUS' : 'BELUM'}</span>
+              </div>
+            </div>
+          `
+          : `
+            <div class="score-box">
+              <div class="score-box-title">Durasi Pengerjaan</div>
+              <div class="score-box-val" style="font-size:1.25rem; padding:6px 0;">${resEsc(formatDurationId(entry.durationSeconds))}</div>
+              <span class="score-badge ok">Alokasi: ${Math.round((entry.allocatedSeconds || 0) / 60)} Menit</span>
+            </div>
+          `;
+        tilesEl.innerHTML = [
+          renderProgressTile(`${grp} (PG: ${cutoff})`, entry.totalScore, maxVal, cutoff, passedSub, passedSub ? 'LULUS PG' : 'DI BAWAH PG'),
+          `
+            <div class="score-box">
+              <div class="score-box-title">Persentase Capaian</div>
+              <div class="score-box-val">${entry.percentage}%</div>
+              <span class="score-badge ${passedSub ? 'ok' : 'fail'}">Dari ${maxVal} Poin Maks</span>
+            </div>
+          `,
+          `
+            <div class="score-box">
+              <div class="score-box-title">Jawaban Poin Penuh (5)</div>
+              <div class="score-box-val">${metrics.correctCount || 0} <span class="score-box-max">/ ${metrics.totalQuestions || 0}</span></div>
+              <span class="score-badge ok">Terjawab: ${metrics.answeredCount || 0}</span>
+            </div>
+          `,
+          extraTile
+        ].join('');
+      }
+
+      if (tieBoxEl) {
+        tieBoxEl.classList.add('hidden');
+        tieBoxEl.innerHTML = '';
       }
     } else {
       const masteryOk = entry.percentage >= 70;

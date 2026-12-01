@@ -1,6 +1,7 @@
 // js/app.js - Application Bootstrap, Screen Router, Theme & Feature Modals
 
 let passwordSuccessCallback = null;
+let passwordModalMode = 'standard'; // 'standard' | 'private674'
 
 function initTheme() {
   if (typeof document === 'undefined') return;
@@ -59,6 +60,16 @@ function updateLockBadges() {
   });
 }
 
+function isPrivate674Unlocked() {
+  try {
+    return window.Storage && window.STORAGE_KEYS
+      ? window.Storage.getRaw(window.STORAGE_KEYS.PRIVATE_674_UNLOCKED, null) === 'true'
+      : false;
+  } catch (_) {
+    return false;
+  }
+}
+
 function unlockFeaturePermanently() {
   if (window.Storage && window.STORAGE_KEYS) {
     window.Storage.setRaw(window.STORAGE_KEYS.FEATURE_UNLOCKED, 'true');
@@ -67,31 +78,46 @@ function unlockFeaturePermanently() {
   if (window.Landing) window.Landing.renderPackages();
 }
 
+function unlockPrivate674Permanently() {
+  if (window.Storage && window.STORAGE_KEYS) {
+    window.Storage.setRaw(window.STORAGE_KEYS.PRIVATE_674_UNLOCKED, 'true');
+  }
+  updateLockBadges();
+  if (window.Landing) window.Landing.renderPackages();
+}
+
 function lockFeaturesManually() {
   if (window.Storage && window.STORAGE_KEYS) {
     window.Storage.removeRaw(window.STORAGE_KEYS.FEATURE_UNLOCKED);
+    if (window.STORAGE_KEYS.PRIVATE_674_UNLOCKED) {
+      window.Storage.removeRaw(window.STORAGE_KEYS.PRIVATE_674_UNLOCKED);
+    }
   }
   if (typeof window !== 'undefined' && window.location && window.location.search) {
     window.history.replaceState({}, document.title, window.location.pathname);
   }
   updateLockBadges();
   if (window.Landing) window.Landing.renderPackages();
-  alert('Seluruh paket fokus TWK/TIU/TKP, Modul Belajar Jilid 1 & 2, serta SKB telah berhasil dikunci kembali.');
+  alert('Seluruh paket terkunci (termasuk Paket Eksklusif KepmenPANRB 674/2026), Modul Belajar Jilid 1 & 2, serta SKB telah berhasil dikunci kembali.');
   if (typeof window.closeUserProfileModal === 'function') window.closeUserProfileModal();
 }
 
-function openPasswordModal(title, desc, callback, waCustomText) {
+function openPasswordModal(title, desc, callback, waCustomText, modalMode = 'standard') {
   passwordSuccessCallback = typeof callback === 'function' ? callback : null;
+  passwordModalMode = modalMode === 'private674' ? 'private674' : 'standard';
+  const isPrivate = passwordModalMode === 'private674';
   const titleEl = document.getElementById('lockModalTitle');
   const descEl = document.getElementById('lockModalDesc');
   const inputEl = document.getElementById('inputFeaturePassword');
   const errEl = document.getElementById('lockPasswordError');
   const waBtn = document.getElementById('btnLockWaRequest');
+  const donationNoticeEl = document.getElementById('lockDonationNotice');
 
   if (titleEl && title) titleEl.textContent = title;
   if (descEl && desc) descEl.textContent = desc;
   if (inputEl) {
     inputEl.value = '';
+    inputEl.placeholder = isPrivate ? 'Masukkan kode akses khusus pemilik...' : 'Masukkan password...';
     if (inputEl.type === 'text' && typeof window.togglePasswordVisibility === 'function') {
       window.togglePasswordVisibility('inputFeaturePassword');
     } else {
@@ -100,9 +126,13 @@ function openPasswordModal(title, desc, callback, waCustomText) {
     setTimeout(() => inputEl.focus(), 100);
   }
   if (errEl) errEl.classList.add('hidden');
-  if (waBtn && window.CAT_CONFIG) {
-    const msg = waCustomText || 'Halo Admin, saya minta password akses Simulasi CAT CPNS 2027';
-    waBtn.href = `https://wa.me/62${window.CAT_CONFIG.adminWhatsApp.replace(/^0/, '')}?text=${encodeURIComponent(msg)}`;
+  if (donationNoticeEl) donationNoticeEl.classList.toggle('hidden', isPrivate);
+  if (waBtn) {
+    waBtn.classList.toggle('hidden', isPrivate);
+    if (!isPrivate && window.CAT_CONFIG) {
+      const msg = waCustomText || 'Halo Admin, saya minta password akses Simulasi CAT CPNS 2027';
+      waBtn.href = `https://wa.me/62${window.CAT_CONFIG.adminWhatsApp.replace(/^0/, '')}?text=${encodeURIComponent(msg)}`;
+    }
   }
 
   const modal = document.getElementById('modalPasswordLock');
@@ -113,12 +143,34 @@ function closePasswordModal() {
   const modal = document.getElementById('modalPasswordLock');
   if (modal) modal.classList.add('hidden');
   passwordSuccessCallback = null;
+  passwordModalMode = 'standard';
 }
 
 function verifyFeaturePassword() {
   const inputEl = document.getElementById('inputFeaturePassword');
   const errEl = document.getElementById('lockPasswordError');
   const entered = inputEl ? inputEl.value.trim() : '';
+
+  if (passwordModalMode === 'private674') {
+    const ok = Boolean(
+      entered &&
+      window.CAT_CONFIG &&
+      typeof window.CAT_CONFIG.verifyPrivate674Password === 'function' &&
+      window.CAT_CONFIG.verifyPrivate674Password(entered)
+    );
+    if (ok) {
+      unlockPrivate674Permanently();
+      const cb = passwordSuccessCallback;
+      closePasswordModal();
+      alert('Kode akses khusus terverifikasi! 4 Paket Eksklusif Kisi-Kisi Resmi KepmenPANRB 674/2026 telah dibuka.');
+      if (typeof cb === 'function') cb();
+    } else if (errEl) {
+      errEl.classList.remove('hidden');
+      errEl.textContent = 'Kode akses khusus tidak valid. Paket ini dikunci eksklusif oleh pemilik.';
+    }
+    return;
+  }
+
   const expected = window.CAT_CONFIG ? window.CAT_CONFIG.featureAccessPassword : '';
 
   if (entered && entered === expected) {
@@ -163,6 +215,13 @@ function openGoogleDriveFolder() {
   }
 }
 
+const PRIVATE_674_PACKAGE_IDS = new Set([
+  'kepmen674_twk',
+  'kepmen674_tkp',
+  'kepmen674_tiu',
+  'kepmen674_full'
+]);
+
 const LOCKED_PACKAGE_IDS = new Set([
   'fokus_twk_pdf_2',
   'fokus_tiu_pdf_numerik',
@@ -178,9 +237,16 @@ const LOCKED_PACKAGE_IDS = new Set([
   'skb_ptp_guru'
 ]);
 
+function isPrivate674Package(pkgId) {
+  return PRIVATE_674_PACKAGE_IDS.has(String(pkgId || ''));
+}
+
 function isPackageLocked(pkgId) {
-  if (isFeatureUnlocked()) return false;
   const id = String(pkgId || '');
+  if (isPrivate674Package(id)) {
+    return !isPrivate674Unlocked();
+  }
+  if (isFeatureUnlocked()) return false;
   return LOCKED_PACKAGE_IDS.has(id) || id.startsWith('skb_');
 }
 
@@ -194,6 +260,21 @@ function openLockedPackage(pkgId, mode) {
   const matchedPkg = Array.isArray(window.PACKAGES)
     ? window.PACKAGES.find((p) => p.id === pkgId)
     : null;
+
+  if (isPrivate674Package(pkgId)) {
+    openPasswordModal(
+      matchedPkg ? `Akses Eksklusif: ${matchedPkg.title}` : 'Akses Eksklusif KepmenPANRB 674/2026',
+      'Paket Kisi-Kisi Resmi KepmenPANRB Nomor 674 Tahun 2026 ini dikunci khusus oleh pemilik. Masukkan kode akses pribadi untuk membuka ke-4 paket eksklusif.',
+      () => {
+        if (mode === 'cat') window.openPrepModal(pkgId);
+        else window.startDirectPackage(pkgId, mode);
+      },
+      null,
+      'private674'
+    );
+    return;
+  }
+
   let title = matchedPkg
     ? `Akses Terkunci: ${matchedPkg.title}`
     : 'Akses Terkunci: Paket Bank Soal Fokus';
@@ -503,7 +584,10 @@ if (typeof window !== 'undefined') {
   window.closeDonationModal = closeDonationModal;
   window.confirmDonationDone = confirmDonationDone;
   window.isFeatureUnlocked = isFeatureUnlocked;
+  window.isPrivate674Package = isPrivate674Package;
+  window.isPrivate674Unlocked = isPrivate674Unlocked;
   window.unlockFeaturePermanently = unlockFeaturePermanently;
+  window.unlockPrivate674Permanently = unlockPrivate674Permanently;
   window.lockFeaturesManually = lockFeaturesManually;
   window.updateLockBadges = updateLockBadges;
   window.openPasswordModal = openPasswordModal;
@@ -523,6 +607,8 @@ if (typeof module !== 'undefined' && module.exports) {
     showScreen,
     switchHomeTab,
     toggleTheme,
-    isPackageLocked
+    isPackageLocked,
+    isPrivate674Package,
+    isPrivate674Unlocked
   };
 }

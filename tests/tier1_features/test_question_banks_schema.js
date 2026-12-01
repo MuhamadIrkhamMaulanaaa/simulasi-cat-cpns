@@ -143,8 +143,8 @@ suite.test('R2: fokus_* PDF packages cover all 619 extracted PDF items across th
   }
 });
 
-// 6. All 1514 questions across TWK, TIU, TKP are reachable through split drill, focus, and kisi-kisi packages
-suite.test('R2: Combined open drill, focus, and kisi-kisi packages cover 100% of TWK, TIU, and TKP banks', () => {
+// 6. All pre-674 questions (1514) and KepmenPANRB 674/2026 questions (60) are reachable through their respective packages
+suite.test('R2: Combined split packages cover 100% of pre-674 banks and kepmen674_* cover 100% of KEPMEN_674_* banks', () => {
   const specs = [
     { group: 'TWK', ids: ['twk_drill', 'fokus_twk_pdf', 'fokus_twk_pdf_2', 'kisi_twk_2026'] },
     { group: 'TIU', ids: ['tiu_drill', 'fokus_tiu_pdf', 'fokus_tiu_pdf_numerik', 'fokus_tiu_pdf_figural', 'kisi_tiu_verbal_2026', 'kisi_tiu_numerik_1_2026', 'kisi_tiu_numerik_2_2026', 'kisi_tiu_figural_2026'] },
@@ -161,9 +161,24 @@ suite.test('R2: Combined open drill, focus, and kisi-kisi packages cover 100% of
         covered.add(q.id);
       }
     }
-    const groupTotal = questions.filter((q) => q.group === s.group).length;
-    assertEqual(covered.size, groupTotal, `Split packages must cover 100% of ${s.group} (${groupTotal})`);
+    const groupTotal = questions.filter((q) => q.group === s.group && !String(q.pkg).startsWith('KEPMEN_674_')).length;
+    assertEqual(covered.size, groupTotal, `Split packages must cover 100% of pre-674 ${s.group} (${groupTotal})`);
   }
+
+  const k674Questions = questions.filter((q) => String(q.pkg).startsWith('KEPMEN_674_'));
+  assertEqual(k674Questions.length, 60, `Expected 60 KEPMEN_674_* questions (got ${k674Questions.length})`);
+  const k674Covered = new Set();
+  for (const id of ['kepmen674_twk', 'kepmen674_tkp', 'kepmen674_tiu', 'kepmen674_full']) {
+    const pkg = packages.find((p) => p.id === id);
+    assert(Boolean(pkg), `Package "${id}" must exist`);
+    for (const q of questions.filter(pkg.filter)) {
+      if (String(q.pkg).startsWith('KEPMEN_674_')) {
+        assert(!k674Covered.has(q.id), `KEPMEN_674 question "${q.id}" duplicated across kepmen674_* packages`);
+        k674Covered.add(q.id);
+      }
+    }
+  }
+  assertEqual(k674Covered.size, 60, 'All 60 KEPMEN_674_* questions must be reachable via kepmen674_* packages');
 });
 
 // 7. Inline SVG validity on visual/figural items

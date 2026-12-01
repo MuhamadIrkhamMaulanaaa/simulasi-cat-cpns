@@ -1,7 +1,12 @@
-// data/packages.js - 24 Paket Simulasi CAT CPNS 2027 (Dipecah Realistis <= 120 Menit / Paket)
+// data/packages.js - 28 Paket Simulasi CAT CPNS 2027 (Termasuk 4 Paket Eksklusif KepmenPANRB 674/2026)
 const BASELINE_FR_PKGS = ['BOCORAN', 'HOTS', 'SKD_P1', 'SKD_P2', 'SKD_P3'];
 const BASELINE_SKD_PKGS = ['HOTS', 'SKD_P1', 'SKD_P2', 'SKD_P3'];
 const BASELINE_TIU_PKGS = ['HOTS', 'BOCORAN', 'SKD_P1', 'SKD_P2', 'SKD_P3'];
+
+const KEPMEN674_TWK_IDS = new Set(["TWK_1","TWK_2","TWK_3","TWK_4","TWK_5","TWK_7","TWK_8","TWK_9","TWK_10","TWK_11","TWK_13","TWK_14","TWK_15","TWK_16","TWK_17","TWK_18","TWK_19","TWK_25","TWK_26","TWK_27","TWK_28","TWK_29","K674_SUB_TWK_01","K674_SUB_TWK_02","K674_SUB_TWK_03","K674_SUB_TWK_04","K674_SUB_TWK_05","K674_SUB_TWK_06","K674_SUB_TWK_07","K674_SUB_TWK_08"]);
+const KEPMEN674_TKP_IDS = new Set(["TKP_66","TKP_67","TKP_68","TKP_69","TKP_70","TKP_71","TKP_74","TKP_75","TKP_76","TKP_77","TKP_78","TKP_79","TKP_80","TKP_81","TKP_82","TKP_83","TKP_84","TKP_85","TKP_86","TKP_87","TKP_88","TKP_89","TKP_90","TKP_91","TKP_92","TKP_95","TKP_96","TKP_97","TKP_98","TKP_99","TKP_100","TKP_103","TKP_104","TKP_105","TKP_106","TKP_107","TKP_108","K674_SUB_TKP_01","K674_SUB_TKP_02","K674_SUB_TKP_03","K674_SUB_TKP_04","K674_SUB_TKP_05","K674_SUB_TKP_06","K674_SUB_TKP_07","K674_SUB_TKP_08"]);
+const KEPMEN674_TIU_IDS = new Set(["TIU_35","TIU_36","TIU_37","TIU_39","TIU_40","TIU_41","TIU_43","TIU_44","TIU_45","TIU_47","TIU_48","TIU_49","TIU_50","TIU_52","TIU_56","TIU_57","TIU_58","KISI_TIU_206","KISI_TIU_207","KISI_TIU_196","KISI_TIU_197","K674_SUB_TIU_01","K674_SUB_TIU_02","K674_SUB_TIU_03","K674_SUB_TIU_04","K674_SUB_TIU_05","K674_SUB_TIU_06","K674_SUB_TIU_07","K674_SUB_TIU_08","K674_SUB_TIU_09","K674_SUB_TIU_10","K674_SUB_TIU_11","K674_SUB_TIU_12","K674_SUB_TIU_13","K674_SUB_TIU_14"]);
+const KEPMEN674_FULL_IDS = new Set(["KISI_TWK_001","KISI_TWK_002","KISI_TWK_003","KISI_TWK_004","KISI_TWK_005","KISI_TWK_006","KISI_TWK_007","KISI_TWK_008","KISI_TWK_009","KISI_TWK_010","KISI_TWK_011","KISI_TWK_012","KISI_TWK_013","KISI_TWK_014","KISI_TWK_015","KISI_TWK_016","KISI_TWK_017","KISI_TWK_036","KISI_TWK_037","KISI_TWK_038","KISI_TWK_039","KISI_TWK_040","K674_FULL_TWK_01","K674_FULL_TWK_02","K674_FULL_TWK_03","K674_FULL_TWK_04","K674_FULL_TWK_05","K674_FULL_TWK_06","K674_FULL_TWK_07","K674_FULL_TWK_08","KISI_TIU_011","KISI_TIU_012","KISI_TIU_013","KISI_TIU_031","KISI_TIU_032","KISI_TIU_033","KISI_TIU_111","KISI_TIU_112","KISI_TIU_113","KISI_TIU_066","KISI_TIU_067","KISI_TIU_068","KISI_TIU_069","KISI_TIU_171","KISI_TIU_126","KISI_TIU_127","KISI_TIU_128","KISI_TIU_208","KISI_TIU_209","KISI_TIU_198","KISI_TIU_199","K674_FULL_TIU_01","K674_FULL_TIU_02","K674_FULL_TIU_03","K674_FULL_TIU_04","K674_FULL_TIU_05","K674_FULL_TIU_06","K674_FULL_TIU_07","K674_FULL_TIU_08","K674_FULL_TIU_09","K674_FULL_TIU_10","K674_FULL_TIU_11","K674_FULL_TIU_12","K674_FULL_TIU_13","K674_FULL_TIU_14","KISI_TKP_001","KISI_TKP_002","KISI_TKP_003","KISI_TKP_004","KISI_TKP_005","SKD_P3_66","SKD_P3_67","KISI_TKP_006","KISI_TKP_007","KISI_TKP_008","KISI_TKP_009","KISI_TKP_010","SKD_P3_74","SKD_P3_75","KISI_TKP_011","KISI_TKP_012","KISI_TKP_013","KISI_TKP_014","KISI_TKP_015","SKD_P3_82","SKD_P3_83","KISI_TKP_016","KISI_TKP_017","KISI_TKP_018","KISI_TKP_019","KISI_TKP_020","SKD_P3_90","KISI_TKP_021","KISI_TKP_022","KISI_TKP_023","KISI_TKP_024","KISI_TKP_025","KISI_TKP_026","KISI_TKP_027","KISI_TKP_028","KISI_TKP_029","KISI_TKP_030","K674_FULL_TKP_01","K674_FULL_TKP_02","K674_FULL_TKP_03","K674_FULL_TKP_04","K674_FULL_TKP_05","K674_FULL_TKP_06","K674_FULL_TKP_07","K674_FULL_TKP_08"]);
 
 const PDF_TWK_PART1_TOPICS = new Set([
   'Nasionalisme',
@@ -32,6 +37,47 @@ const PDF_TIU_FIGURAL_TOPICS = new Set([
 ]);
 
 const PACKAGES = [
+  {
+    id: 'kepmen674_twk', featured: true, isFullSKD: false, private674: true,
+    regulation: 'KepmenPANRB 674/2026',
+    subtestPg: { group: 'TWK', cutoff: 65, maxScore: 150, regulation: 'KepmenPANRB 674/2026' },
+    tag: 'EKSKLUSIF KEPMENPANRB 674/2026 • TWK HOTS',
+    title: 'Paket TWK Kisi-Kisi Resmi KepmenPANRB 674/2026 (30 Soal)',
+    desc: '30 Soal HOTS TWK sesuai KepmenPANRB 674/2026: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan & Bahasa Indonesia • Benar +5 / Salah 0 • Skor Maks 150 • Ambang Batas (PG) ≥ 65 • 30 Menit.',
+    minutes: 30, filter: q => KEPMEN674_TWK_IDS.has(q.id)
+  },
+  {
+    id: 'kepmen674_tkp', featured: true, isFullSKD: false, private674: true,
+    regulation: 'KepmenPANRB 674/2026',
+    subtestPg: { group: 'TKP', cutoff: 166, maxScore: 225, regulation: 'KepmenPANRB 674/2026' },
+    tag: 'EKSKLUSIF KEPMENPANRB 674/2026 • TKP HOTS',
+    title: 'Paket TKP Kisi-Kisi Resmi KepmenPANRB 674/2026 (45 Soal)',
+    desc: '45 Soal HOTS TKP berbobot 1–5 (Kosong 0) sesuai KepmenPANRB 674/2026: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi TIK, Profesionalisme & Anti Radikalisme • Skor Maks 225 • Ambang Batas (PG) ≥ 166 • 40 Menit.',
+    minutes: 40, filter: q => KEPMEN674_TKP_IDS.has(q.id)
+  },
+  {
+    id: 'kepmen674_tiu', featured: true, isFullSKD: false, private674: true,
+    regulation: 'KepmenPANRB 674/2026',
+    subtestPg: {
+      group: 'TIU',
+      cutoff: 80,
+      maxScore: 175,
+      specialCutoffs: { cumlaudeDiaspora: 85, disabilitasPapua: 60 },
+      regulation: 'KepmenPANRB 674/2026'
+    },
+    tag: 'EKSKLUSIF KEPMENPANRB 674/2026 • TIU BARU',
+    title: 'Paket TIU Kisi-Kisi Resmi KepmenPANRB 674/2026 (35 Soal)',
+    desc: '35 Soal HOTS TIU sesuai KepmenPANRB 674/2026: Silogisme, Penalaran Induktif (Baru), Analitis, Berhitung, Deret, Perbandingan 2–3 Data, Soal Cerita, Serial, Analogi & Penalaran Matriks SVG • Skor Maks 175 • PG ≥ 80 (Cum Laude 85 / Disabilitas 60) • 35 Menit.',
+    minutes: 35, filter: q => KEPMEN674_TIU_IDS.has(q.id)
+  },
+  {
+    id: 'kepmen674_full', featured: true, isFullSKD: true, orderByGroup: true, private674: true,
+    regulation: 'KepmenPANRB 674/2026',
+    tag: 'EKSKLUSIF KEPMENPANRB 674/2026 • SIMULASI PENUH SKD',
+    title: 'Paket Full SKD Kisi-Kisi Resmi KepmenPANRB 674/2026 (110 Soal)',
+    desc: '110 Soal HOTS Simulasi Penuh SKD (30 TWK + 35 TIU + 45 TKP, set soal terpisah) sesuai KepmenPANRB 674/2026 • Waktu Resmi 100 Menit • Skor Maks 550 • Evaluasi PG Umum (65/80/166), Cum Laude/Diaspora (311 & TIU≥85) & Disabilitas/Papua (286 & TIU≥60).',
+    minutes: 100, filter: q => KEPMEN674_FULL_IDS.has(q.id)
+  },
   {
     id: 'fr_bocoran', featured: true, isFullSKD: false, tag: 'BOCORAN FR KEDINASAN 2026 & CPNS 2027',
     title: 'Drill Bocoran Kotak Angka, Operator Simbol & Figural SVG',

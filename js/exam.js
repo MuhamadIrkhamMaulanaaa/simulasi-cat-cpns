@@ -50,8 +50,12 @@ function createExamEngine(storage, questions, packages, env) {
       const pkg = (packages || []).find((p) => p.id === pkgId);
       if (!pkg) throw new Error(`Package ${pkgId} not found`);
 
-      const qList = (questions || []).filter(pkg.filter);
+      let qList = (questions || []).filter(pkg.filter);
       if (qList.length === 0) throw new Error(`No questions matched for package ${pkgId}`);
+      if (pkg.orderByGroup) {
+        const order = { TWK: 0, TIU: 1, TKP: 2, SKB: 3 };
+        qList = qList.slice().sort((a, b) => (order[a.group] ?? 9) - (order[b.group] ?? 9));
+      }
 
       const durationMinutes = pkg.minutes || 100;
       const now = Date.now();
@@ -187,8 +191,12 @@ function createExamEngine(storage, questions, packages, env) {
       const pkg = (packages || []).find((p) => p.id === snap.pkgId);
       if (!pkg) return false;
 
-      const qList = (questions || []).filter(pkg.filter);
+      let qList = (questions || []).filter(pkg.filter);
       if (qList.length === 0) return false;
+      if (pkg.orderByGroup) {
+        const order = { TWK: 0, TIU: 1, TKP: 2, SKB: 3 };
+        qList = qList.slice().sort((a, b) => (order[a.group] ?? 9) - (order[b.group] ?? 9));
+      }
 
       const mode = snap.mode || 'cat';
       const endTime = Number(snap.examEndTime) || Date.now();
@@ -267,7 +275,9 @@ function createExamEngine(storage, questions, packages, env) {
       const user = storage ? storage.getActiveUser() : null;
       const scoreResult = scoring.calculateScores(state.questions, state.answers);
       const isFullSKD = Boolean(state.pkg && state.pkg.isFullSKD);
-      const pgResult = scoring.evaluatePassingGrade(scoreResult.scoresByGroup, isFullSKD);
+      const subtestPg = state.pkg && state.pkg.subtestPg ? state.pkg.subtestPg : null;
+      const regulation = state.pkg && state.pkg.regulation ? state.pkg.regulation : null;
+      const pgResult = scoring.evaluatePassingGrade(scoreResult.scoresByGroup, isFullSKD, subtestPg);
 
       const allocatedSeconds = ((state.pkg && state.pkg.minutes) || 100) * 60;
       const durationSeconds = state.mode === 'study' && state.startTime
@@ -299,6 +309,8 @@ function createExamEngine(storage, questions, packages, env) {
         maxScore: scoreResult.maxScore,
         percentage: scoreResult.percentage,
         isFullSKD,
+        subtestPg,
+        regulation,
         passingGrade: pgResult,
         violations: {
           tabSwitches: tabSw,
