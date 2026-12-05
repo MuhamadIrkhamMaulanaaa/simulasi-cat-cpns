@@ -60,7 +60,7 @@ suite.test('Live jurusan lookup supports exact majors, "pti" alias, and fallback
   assertEqual(unknown.tableHits.length, 0);
 });
 
-suite.test('Filtering & sorting: instansi, jenjang (S-2), PTI focus mode, and salary/kuota ordering', () => {
+suite.test('Filtering & sorting: instansi, jenjang (S-2), keyword search, and salary/kuota ordering', () => {
   const fm = createFormasiMonitor(FORMASI_DATA, null, {});
 
   const allByKuota = fm.getFilteredRecords();
@@ -76,15 +76,14 @@ suite.test('Filtering & sorting: instansi, jenjang (S-2), PTI focus mode, and sa
   assert(s2List.every((r) => r.labelPendidikan.includes('S-2')));
 
   fm.setJenjangFilter('all');
-  fm.setPtiOnly(true);
-  const ptiList = fm.getFilteredRecords();
-  assert(ptiList.length >= 6, `PTI focus mode must return >= 6 records, got ${ptiList.length}`);
-  assert(ptiList.every((r) => ['S1_PTI', 'S2_PTI', 'SERUMPUN'].includes(r.ptiStatus)));
+  fm.handleLiveInput('Hukum');
+  const hukumList = fm.getFilteredRecords();
+  assert(hukumList.length >= 4, `Hukum query must return >= 4 records, got ${hukumList.length}`);
 
+  fm.clearSearch();
   fm.setInstansiFilter('Badan Pusat Statistik');
-  const bpsPti = fm.getFilteredRecords();
-  assertEqual(bpsPti.length, 1);
-  assertEqual(bpsPti[0].id, 'bps-prakom');
+  const bpsList = fm.getFilteredRecords();
+  assertEqual(bpsList.length, 2);
   assertEqual(fmClassifyPtiStatus('S-2 Pendidikan Teknologi Informasi', 'S-2'), 'S2_PTI');
 });
 
@@ -126,6 +125,8 @@ suite.test('Public read-only compliance & CSV export: zero JSON import/sync UI e
   assert(!html.includes('modalFormasiSync'), 'Public UI must NOT expose JSON sync modal');
   assert(!html.includes('Sync / Impor SSCASN'), 'Public UI must NOT expose JSON sync button');
   assert(!html.includes('fmSyncJsonText'), 'Public UI must NOT expose JSON paste textarea');
+  assert(!html.includes('Fokus S-1'), 'Public UI must NOT expose Fokus PTI chip or card');
+  assert(!html.includes('fmFilterMode'), 'Public UI must NOT expose Fokus PTI dropdown filter');
   assert(!html.includes('workers.dev'), 'Public UI must NOT hardcode external workers.dev links');
 
   const exported = win.FormasiMonitor.buildCsvString();

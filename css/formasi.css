@@ -218,24 +218,6 @@
   border-color: var(--primary);
 }
 
-.fm-chip-pti {
-  border-color: var(--tonal-green-border);
-  background: var(--tonal-green);
-  color: var(--tonal-green-text);
-}
-
-.fm-chip-pti:hover {
-  border-color: var(--color-answered);
-  background: var(--tonal-green);
-  color: var(--tonal-green-text);
-}
-
-.fm-chip-pti.active {
-  background: var(--color-answered);
-  border-color: var(--color-answered);
-  color: #ffffff;
-}
-
 /* Live Lookup & Default Highlight Grid (Balances Left Card Height) */
 .fm-live-results {
   display: grid;
@@ -263,15 +245,6 @@
   background: var(--tonal-blue);
 }
 
-.fm-lj-item.is-highlight-pti {
-  border-color: var(--tonal-green-border);
-  background: var(--tonal-green);
-}
-
-.fm-lj-item.is-highlight-pti:hover {
-  border-color: var(--color-answered);
-}
-
 .fm-lj-head {
   display: flex;
   justify-content: space-between;
@@ -291,10 +264,6 @@
   font-weight: 800;
   color: var(--primary);
   white-space: nowrap;
-}
-
-.fm-lj-item.is-highlight-pti .fm-lj-count {
-  color: var(--tonal-green-text);
 }
 
 .fm-lj-sub {
@@ -512,7 +481,7 @@
 
 .fm-filter-bar {
   display: grid;
-  grid-template-columns: 1.3fr 1.1fr 0.75fr 0.8fr 0.85fr auto;
+  grid-template-columns: 1.4fr 1.1fr 0.8fr 0.9fr auto;
   gap: 10px;
   align-items: end;
 }

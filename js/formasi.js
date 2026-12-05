@@ -1,4 +1,4 @@
-// js/formasi.js - Pantau Formasi CPNS 2026 (Semua Jurusan & Fokus PTI)
+// js/formasi.js - Pantau Formasi CPNS 2026 (Semua Jurusan & 21 Instansi Pusat)
 // Zero-Build Browser Module + CommonJS Dual Export + Node Test Sandbox Safe
 // Public Read-Only Verified Dataset (updated directly via data/formasi.js)
 
@@ -160,7 +160,6 @@ function createFormasiMonitor(rawData, storage, env) {
       q: '',
       instansi: 'all',
       jenjang: 'all',
-      ptiOnly: false,
       sortBy: 'kuota_desc'
     },
     records: (data.SEED_FORMASI || []).map(normalizeRecord),
@@ -185,13 +184,6 @@ function createFormasiMonitor(rawData, storage, env) {
       return `<span class="${cls}" title="${fmEsc(instansi)}"><span class="fm-agency-logo-fallback" style="display:inline-flex;">${fmEsc(item.abbr)}</span></span>`;
     }
     return `<span class="${cls}" title="${fmEsc(instansi)}"><img src="${fmEsc(item.url)}" alt="Logo ${fmEsc(instansi)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex';"><span class="fm-agency-logo-fallback">${fmEsc(item.abbr)}</span></span>`;
-  }
-
-  function getPtiBadgeHtml(ptiStatus) {
-    if (ptiStatus === 'S1_PTI') return '<span class="fm-badge fm-badge-green">S-1 PTI</span>';
-    if (ptiStatus === 'S2_PTI') return '<span class="fm-badge fm-badge-blue">S-2 PTI</span>';
-    if (ptiStatus === 'SERUMPUN') return '<span class="fm-badge fm-badge-warm">Serumpun Kependidikan</span>';
-    return '';
   }
 
   function showToast(msg) {
@@ -220,9 +212,6 @@ function createFormasiMonitor(rawData, storage, env) {
     const f = state.filters;
     const q = (f.q || '').trim().toLowerCase();
     const list = state.records.filter((r) => {
-      if (f.ptiOnly && !['S1_PTI', 'S2_PTI', 'SERUMPUN'].includes(r.ptiStatus)) {
-        return false;
-      }
       if (f.instansi !== 'all' && r.instansi !== f.instansi) {
         return false;
       }
@@ -287,12 +276,12 @@ function createFormasiMonitor(rawData, storage, env) {
 
   function buildDefaultHighlightsHtml() {
     return `
-      <button type="button" class="fm-lj-item is-highlight-pti" onclick="FormasiMonitor.togglePtiFocus()">
+      <button type="button" class="fm-lj-item" onclick="FormasiMonitor.pickJurusan('S-1 Hukum', 'Hukum', false)">
         <div class="fm-lj-head">
-          <span class="fm-lj-name">Fokus S-1 / S-2 PTI</span>
-          <span class="fm-lj-count fm-num">402+ kursi</span>
+          <span class="fm-lj-name">Rumpun Hukum &amp; Kebijakan</span>
+          <span class="fm-lj-count fm-num">28.675 kursi</span>
         </div>
-        <div class="fm-lj-sub">BPS, Kemenhut, Kemdiktisaintek, Kementan, Kemendikdasmen</div>
+        <div class="fm-lj-sub">Kemenhut, Kejaksaan RI (Jaksa 600), MA, Kemenkum, Kemenkeu</div>
       </button>
       <button type="button" class="fm-lj-item" onclick="FormasiMonitor.sortBySalaryAndFocus()">
         <div class="fm-lj-head">
@@ -321,7 +310,6 @@ function createFormasiMonitor(rawData, storage, env) {
   function buildShellHtml() {
     const chipsHtml = [
       '<button type="button" class="fm-chip active" data-fm-chip="">Semua Jurusan</button>',
-      '<button type="button" class="fm-chip fm-chip-pti" id="fmQuickPtiBtn" onclick="FormasiMonitor.togglePtiFocus()">Fokus S-1/S-2 PTI</button>',
       '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 Ilmu Komunikasi">S-1 Ilmu Komunikasi (30.121)</button>',
       '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 Hukum">S-1 Hukum (28.675)</button>',
       '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 Kehutanan">S-1 Kehutanan (22.262)</button>',
@@ -353,7 +341,7 @@ function createFormasiMonitor(rawData, storage, env) {
               <div class="fm-search-wrap">
                 <svg class="fm-search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                 <input id="fmLiveJurusanInput" class="fm-search-input" type="search" autocomplete="off"
-                  placeholder="Ketik jurusan (cth: PTI, Ilmu Komunikasi, Hukum, Akuntansi, Teknik Informatika)..."
+                  placeholder="Ketik jurusan (cth: Ilmu Komunikasi, Hukum, Akuntansi, Teknik Sipil, Teknik Informatika)..."
                   oninput="FormasiMonitor.handleLiveInput(this.value)">
                 <button type="button" class="fm-clear-btn" id="fmLiveJurusanClear" aria-label="Hapus pencarian" onclick="FormasiMonitor.clearSearch()">&times;</button>
               </div>
@@ -422,7 +410,7 @@ function createFormasiMonitor(rawData, storage, env) {
             <div class="fm-filter-bar">
               <div class="fm-field">
                 <label for="fmFilterQ">Cari Jabatan / Jurusan / Lokasi</label>
-                <input id="fmFilterQ" class="fm-input" type="search" placeholder="Contoh: Pranata Komputer, PTI, Auditor..."
+                <input id="fmFilterQ" class="fm-input" type="search" placeholder="Contoh: Pranata Komputer, Auditor, Hukum..."
                   oninput="FormasiMonitor.handleTableSearch(this.value)">
               </div>
               <div class="fm-field">
@@ -438,13 +426,6 @@ function createFormasiMonitor(rawData, storage, env) {
                   <option value="S-1">S-1 / Sarjana</option>
                   <option value="D-IV">D-IV</option>
                   <option value="S-2">S-2 / Magister</option>
-                </select>
-              </div>
-              <div class="fm-field">
-                <label for="fmFilterMode">Cakupan Jurusan</label>
-                <select id="fmFilterMode" class="fm-select" onchange="FormasiMonitor.setPtiOnly(this.value === 'pti')">
-                  <option value="all">Semua Jurusan</option>
-                  <option value="pti">Fokus PTI &amp; Serumpun</option>
                 </select>
               </div>
               <div class="fm-field">
@@ -557,16 +538,8 @@ function createFormasiMonitor(rawData, storage, env) {
     if (wrap && typeof wrap.querySelectorAll === 'function') {
       wrap.querySelectorAll('[data-fm-chip]').forEach((btn) => {
         const val = String((btn.dataset && btn.dataset.fmChip) || '').toLowerCase();
-        btn.classList.toggle('active', !state.filters.ptiOnly && val === qLow);
+        btn.classList.toggle('active', val === qLow);
       });
-    }
-    const ptiBtn = doc.getElementById('fmQuickPtiBtn');
-    if (ptiBtn) {
-      ptiBtn.classList.toggle('active', Boolean(state.filters.ptiOnly));
-    }
-    const modeSel = doc.getElementById('fmFilterMode');
-    if (modeSel) {
-      modeSel.value = state.filters.ptiOnly ? 'pti' : 'all';
     }
   }
 
@@ -586,7 +559,7 @@ function createFormasiMonitor(rawData, storage, env) {
     if (clearBtn) clearBtn.classList.toggle('is-visible', q.length > 0);
     syncChipStates(q);
 
-    if (!q && !state.filters.ptiOnly) {
+    if (!q) {
       if (box) {
         box.classList.remove('hidden');
         box.innerHTML = buildDefaultHighlightsHtml();
@@ -600,7 +573,7 @@ function createFormasiMonitor(rawData, storage, env) {
       return;
     }
 
-    const effectiveQuery = q || (state.filters.ptiOnly ? 'Pendidikan Teknologi Informasi' : '');
+    const effectiveQuery = q;
     const { matches, tableHits } = lookupJurusan(effectiveQuery);
 
     if (matches.length >= 1) {
@@ -681,7 +654,6 @@ function createFormasiMonitor(rawData, storage, env) {
 
     tbody.innerHTML = list.map((item) => {
       const isCmp = state.compare.has(item.id);
-      const ptiBadge = getPtiBadgeHtml(item.ptiStatus);
       const safeId = fmEsc(item.id).replace(/'/g, '&#39;');
       return `
         <tr>
@@ -693,7 +665,6 @@ function createFormasiMonitor(rawData, storage, env) {
                 <div class="fm-text-xs fm-muted" style="margin-top:2px;">${fmEsc(item.instansi)}</div>
                 <div class="fm-badge-row">
                   <span class="fm-badge fm-badge-slate">${fmEsc(item.labelPendidikan)}</span>
-                  ${ptiBadge}
                 </div>
               </div>
             </div>
@@ -882,7 +853,6 @@ function createFormasiMonitor(rawData, storage, env) {
 
   function clearSearch() {
     state.filters.q = '';
-    state.filters.ptiOnly = false;
     state.filters.instansi = 'all';
     const doc = getDoc();
     const liveInput = doc && doc.getElementById('fmLiveJurusanInput');
@@ -896,7 +866,6 @@ function createFormasiMonitor(rawData, storage, env) {
   }
 
   function pickJurusan(displayLabel, tableQuery, jumpToFormasi) {
-    state.filters.ptiOnly = false;
     state.filters.q = String(tableQuery || '');
     const doc = getDoc();
     const liveInput = doc && doc.getElementById('fmLiveJurusanInput');
@@ -924,7 +893,6 @@ function createFormasiMonitor(rawData, storage, env) {
 
   function sortBySalaryAndFocus() {
     state.filters.instansi = 'all';
-    state.filters.ptiOnly = false;
     setSortBy('gaji_desc');
     switchTab('formasi');
     showToast('Diurutkan berdasarkan estimasi gaji tertinggi.');
@@ -936,17 +904,6 @@ function createFormasiMonitor(rawData, storage, env) {
     const sel = doc && doc.getElementById('fmFilterJenjang');
     if (sel) sel.value = state.filters.jenjang;
     renderTable();
-  }
-
-  function setPtiOnly(enabled) {
-    state.filters.ptiOnly = Boolean(enabled);
-    renderLiveJurusanLookup(state.filters.q);
-    renderTable();
-  }
-
-  function togglePtiFocus() {
-    setPtiOnly(!state.filters.ptiOnly);
-    showToast(state.filters.ptiOnly ? 'Mode Fokus S-1/S-2 PTI diaktifkan.' : 'Menampilkan semua jurusan.');
   }
 
   function setSortBy(sortBy) {
@@ -1040,7 +997,7 @@ function createFormasiMonitor(rawData, storage, env) {
 
   function buildCsvString() {
     const list = getFilteredRecords();
-    const headers = ['Instansi', 'Jabatan', 'Jenjang', 'Kebutuhan', 'Gaji Min', 'Gaji Max', 'IPK Min', 'Status PTI', 'Jurusan'];
+    const headers = ['Instansi', 'Jabatan', 'Jenjang', 'Kebutuhan', 'Gaji Min', 'Gaji Max', 'IPK Min', 'Jurusan'];
     const rows = list.map((r) => [
       r.instansi,
       r.jabatan,
@@ -1049,7 +1006,6 @@ function createFormasiMonitor(rawData, storage, env) {
       r.gajiMin,
       r.gajiMax,
       r.ipkMin,
-      r.ptiStatus,
       r.jurusan
     ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
     return {
@@ -1153,8 +1109,6 @@ function createFormasiMonitor(rawData, storage, env) {
     selectInstansiCard,
     sortBySalaryAndFocus,
     setJenjangFilter,
-    setPtiOnly,
-    togglePtiFocus,
     setSortBy,
     toggleCompare,
     openDetail,
