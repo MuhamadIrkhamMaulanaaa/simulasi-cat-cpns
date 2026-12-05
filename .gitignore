@@ -1,16 +1,18 @@
-# Personal documents & heavy PDFs
-Dokumen/
-Kumpulan soal CPNS/
-Desain WEB/
-*.pdf
+# Local personal archive (certificates, study PDFs, design kits)
+arsip-pribadi/
 
-# Deployment bundles & temp
-DEPLOY_CLOUDFLARE/
-DEPLOY_CLOUDFLARE_CAT_CPNS_2027.zip
-.wrangler/
+# Python sync tooling runtime artifacts
+tools/sscasn-sync/data/
+tools/sscasn-sync/.venv/
+**/__pycache__/
+*.pyc
+.env
+
+# Heavy archives & temp caches
+*.pdf
 *.zip
+.wrangler/
+.vercel/
 .DS_Store
 Thumbs.db
 *.log
-
-.vercel

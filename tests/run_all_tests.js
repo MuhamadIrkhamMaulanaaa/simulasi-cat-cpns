@@ -34,11 +34,12 @@ const BASELINE_SUITES = [
   { tier: 4, file: './tier4_scenarios/test_real_world_e2e.js' }
 ];
 
-// R1–R4 Expansion E2E suite registry (6 suites, 48 tests)
+// R1–R4 Expansion E2E suite registry (7 suites)
 const EXPANSION_SUITES = [
   { tier: 1, file: './tier1_features/test_package_access.js' },
   { tier: 1, file: './tier1_features/test_question_banks_schema.js' },
   { tier: 1, file: './tier1_features/test_kisi_kisi_coverage.js' },
+  { tier: 1, file: './tier1_features/test_formasi_monitor.js' },
   { tier: 2, file: './tier2_boundaries/test_expansion_boundaries.js' },
   { tier: 3, file: './tier3_combinations/test_expansion_interactions.js' },
   { tier: 4, file: './tier4_scenarios/test_expansion_e2e.js' }

@@ -628,7 +628,7 @@ suite.test('Auth Photo & Recovery: Mandatory photo gate, Private Drive Apps Scri
   assertEqual(RealAuth.login({ identifier: 'dewi@cpns.id', pin: '654321' }).success, true, 'New PIN logs in');
 
   // Apps Script file checks: preserves old rows, targets Data pengguna, keeps Drive files PRIVATE
-  const gasSrc = fs.readFileSync(path.resolve(__dirname, '../../KODE_GOOGLE_APPS_SCRIPT_SPREADSHEET.js'), 'utf8');
+  const gasSrc = fs.readFileSync(path.resolve(__dirname, '../../scripts/KODE_GOOGLE_APPS_SCRIPT_SPREADSHEET.js'), 'utf8');
   assert(gasSrc.includes('getSheetByName("Data pengguna")'), 'Apps Script targets Data pengguna sheet');
   assert(gasSrc.includes('sheet.getLastRow() === 0'), 'Apps Script never wipes existing rows');
   assert(gasSrc.includes('DriveApp.Access.PRIVATE'), 'Apps Script enforces Private Drive permissions');

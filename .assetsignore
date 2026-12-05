@@ -1,27 +1,25 @@
-# Exclude non-web, docs, archives, and test files from Cloudflare Workers Static Assets
+# Exclude non-web, docs, tooling, archives, and test files from Cloudflare Workers Static Assets
 .git/
 .vercel/
 .wrangler/
-CPNS/
-DEPLOY_CLOUDFLARE/
-Dokumen/
-Kumpulan soal CPNS/
-Desain WEB/
+arsip-pribadi/
+docs/
+scripts/
+tools/
 tests/
 
 *.pdf
 *.zip
 *.md
 *.log
+*.py
 .DS_Store
 Thumbs.db
 
-# Config & server-side scripts (not public browser assets)
+# Config & non-public metadata
 .assetsignore
 .gitignore
 package.json
 package-lock.json
 vercel.json
 wrangler.jsonc
-KODE_GOOGLE_APPS_SCRIPT_SPREADSHEET.js
-diagram_alur_cat.png

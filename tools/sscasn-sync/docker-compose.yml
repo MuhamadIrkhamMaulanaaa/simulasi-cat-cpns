@@ -1,0 +1,10 @@
+services:
+  sscasn-monitor:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DB_PATH=/app/data/sscasn2026.db
+    restart: unless-stopped

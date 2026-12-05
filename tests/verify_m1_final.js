@@ -94,7 +94,8 @@ const cssFiles = [
   'components.css',
   'landing.css',
   'exam.css',
-  'result.css'
+  'result.css',
+  'formasi.css'
 ];
 
 cssFiles.forEach(file => {
@@ -156,6 +157,10 @@ assert(!indexHtml.includes('<style>'), 'index.html has no embedded <style> block
 // Check script includes
 assert(indexHtml.includes('<script src="data/questions.js"></script>'), 'index.html includes data/questions.js');
 assert(indexHtml.includes('<script src="data/packages.js"></script>'), 'index.html includes data/packages.js');
+assert(indexHtml.includes('<script src="data/formasi.js"></script>'), 'index.html includes data/formasi.js');
+assert(indexHtml.includes('<script src="js/formasi.js"></script>'), 'index.html includes js/formasi.js');
+assert(fs.existsSync(path.join(rootDir, 'data', 'formasi.js')), 'data/formasi.js exists');
+assert(fs.existsSync(path.join(rootDir, 'js', 'formasi.js')), 'js/formasi.js exists');
 
 // Check removed inline data arrays
 assert(!indexHtml.includes('const ALL_QUESTIONS = ['), 'index.html has no inline ALL_QUESTIONS definition');

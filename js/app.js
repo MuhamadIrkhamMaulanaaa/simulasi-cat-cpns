@@ -19,6 +19,9 @@ function toggleTheme() {
   if (window.Storage && window.STORAGE_KEYS) {
     window.Storage.setRaw(window.STORAGE_KEYS.THEME, next);
   }
+  if (window.FormasiMonitor && typeof window.FormasiMonitor.syncTheme === 'function') {
+    window.FormasiMonitor.syncTheme();
+  }
 }
 
 function openDonationModal() {
@@ -444,6 +447,29 @@ function handleWindowScrollState() {
   if (topBtn) topBtn.classList.toggle('is-hidden', y < 260);
 }
 
+function openFormasiScreen() {
+  const st = window.Exam && window.Exam.getState ? window.Exam.getState() : null;
+  if (st && st.isActive && st.mode === 'cat' && !st.isFinished) {
+    return false;
+  }
+  showScreen('formasi');
+  try {
+    if (
+      typeof window !== 'undefined' &&
+      window.location &&
+      window.history &&
+      typeof window.history.pushState === 'function' &&
+      /^https?:$/i.test(String(window.location.protocol || '')) &&
+      window.location.pathname !== '/formasi'
+    ) {
+      window.history.pushState({ screen: 'formasi' }, 'Formasi CPNS 2026', '/formasi');
+    }
+  } catch (_) {
+    // Ignore history API restrictions on file:// or sandboxed environments
+  }
+  return true;
+}
+
 function handleBrandClick() {
   const st = window.Exam && window.Exam.getState ? window.Exam.getState() : null;
   if (st && st.isActive && st.mode === 'cat' && !st.isFinished) {
@@ -481,14 +507,47 @@ function showScreen(screenName) {
     if (window.Landing) window.Landing.refresh();
     if (window.UiMoments && typeof window.UiMoments.init === 'function') window.UiMoments.init();
     if (window.History) window.History.render();
+    try {
+      if (
+        typeof window !== 'undefined' &&
+        window.location &&
+        window.history &&
+        typeof window.history.replaceState === 'function' &&
+        /^https?:$/i.test(String(window.location.protocol || '')) &&
+        (window.location.pathname === '/formasi' || window.location.hash === '#formasi')
+      ) {
+        window.history.replaceState({ screen: 'home' }, document.title, '/');
+      }
+    } catch (_) { }
+  }
+
+  if (screenName === 'formasi') {
+    if (window.Exam) window.Exam.stopTimerLoop();
+    if (window.Proctor) {
+      window.Proctor.stopWebcamStream();
+      window.Proctor.exitFullscreenLock();
+    }
+    if (window.Auth && typeof window.Auth.syncUI === 'function') window.Auth.syncUI(document);
+    if (window.FormasiMonitor && typeof window.FormasiMonitor.mount === 'function') {
+      window.FormasiMonitor.mount();
+    }
+    const portalTitleEl = document.getElementById('hdrPortalTitle');
+    if (portalTitleEl) portalTitleEl.textContent = 'Pantau Formasi CPNS 2026';
   }
 
   const sHome = document.getElementById('screenHome');
   const sExam = document.getElementById('screenExam');
   const sRes = document.getElementById('screenResult');
+  const sFormasi = document.getElementById('screenFormasi');
   if (sHome) sHome.classList.toggle('hidden', screenName !== 'home');
   if (sExam) sExam.classList.toggle('hidden', screenName !== 'exam');
   if (sRes) sRes.classList.toggle('hidden', screenName !== 'result');
+  if (sFormasi) sFormasi.classList.toggle('hidden', screenName !== 'formasi');
+
+  const navHome = document.getElementById('topNavHome');
+  const navFormasi = document.getElementById('topNavFormasi');
+  if (navHome) navHome.classList.toggle('active', screenName === 'home');
+  if (navFormasi) navFormasi.classList.toggle('active', screenName === 'formasi');
 
   if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
     try {
@@ -525,7 +584,15 @@ function showScreen(screenName) {
   if (timerWrap) timerWrap.classList.toggle('hidden', !isExam);
   if (btnUser) btnUser.classList.remove('hidden');
   if (btnFinish) btnFinish.classList.toggle('hidden', !isWorkingExam);
-  if (btnMenu) btnMenu.classList.toggle('hidden', screenName === 'home' || isLockedCat);
+  if (btnMenu) {
+    btnMenu.classList.toggle('hidden', screenName === 'home' || isLockedCat);
+    if (screenName === 'formasi') {
+      const hasUser = Boolean(window.Storage && window.Storage.getActiveUser && window.Storage.getActiveUser());
+      btnMenu.textContent = hasUser ? 'Menu Paket' : 'Beranda CAT';
+    } else {
+      btnMenu.textContent = 'Menu Paket';
+    }
+  }
   if (btnTheme) btnTheme.classList.toggle('hidden', isLockedCat);
   if (btnDonasi) btnDonasi.classList.toggle('hidden', isLockedCat);
   if (robot) robot.classList.toggle('hidden', isExam);
@@ -550,6 +617,13 @@ function initApp() {
   if (window.Landing) window.Landing.refresh();
   if (window.UiMoments && typeof window.UiMoments.init === 'function') window.UiMoments.init();
   if (window.History) window.History.render();
+  try {
+    const pathNow = typeof window !== 'undefined' && window.location ? String(window.location.pathname || '') : '';
+    const hashNow = typeof window !== 'undefined' && window.location ? String(window.location.hash || '') : '';
+    if (pathNow === '/formasi' || pathNow === '/formasi/' || hashNow === '#formasi') {
+      showScreen('formasi');
+    }
+  } catch (_) { }
 }
 
 if (typeof window !== 'undefined') {
@@ -575,6 +649,17 @@ if (typeof window !== 'undefined') {
   window.toggleHighContrast = toggleHighContrast;
   if (typeof window.addEventListener === 'function') {
     window.addEventListener('scroll', handleWindowScrollState, { passive: true });
+    window.addEventListener('popstate', () => {
+      const st = window.Exam && window.Exam.getState ? window.Exam.getState() : null;
+      if (st && st.isActive && st.mode === 'cat' && !st.isFinished) return;
+      const p = window.location ? String(window.location.pathname || '') : '';
+      const h = window.location ? String(window.location.hash || '') : '';
+      if (p === '/formasi' || p === '/formasi/' || h === '#formasi') {
+        showScreen('formasi');
+      } else {
+        showScreen('home');
+      }
+    });
     if (typeof document !== 'undefined') {
       document.addEventListener('click', (e) => {
         const ddWrap = document.getElementById('hdrUserMenuWrap');
@@ -589,6 +674,7 @@ if (typeof window !== 'undefined') {
     }
   }
   window.handleBrandClick = handleBrandClick;
+  window.openFormasiScreen = openFormasiScreen;
   window.toggleTheme = toggleTheme;
   window.openDonationModal = openDonationModal;
   window.closeDonationModal = closeDonationModal;
@@ -615,6 +701,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     initApp,
     showScreen,
+    openFormasiScreen,
     switchHomeTab,
     toggleTheme,
     isPackageLocked,
