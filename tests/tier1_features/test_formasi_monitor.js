@@ -158,6 +158,26 @@ suite.test('Public read-only compliance & CSV export: zero JSON sync UI, zero Fo
 
   const html = doc.getElementById('formasiMonitorRoot').innerHTML;
   assertIncludes(html, '132.498', 'Mounted landing Formasi must display live 132.498 seat total');
+  assertIncludes(html, 'fmCountdownBanner', 'Mounted Formasi must include live countdown banner');
+  assertIncludes(html, 'fmCdDays', 'Countdown banner must include Days tile');
+  assertIncludes(html, 'fmCdHours', 'Countdown banner must include Hours tile');
+  assertIncludes(html, 'fmCdMinutes', 'Countdown banner must include Minutes tile');
+  assertIncludes(html, 'fmCdSeconds', 'Countdown banner must include Seconds tile');
+
+  // Verify exact countdown math before & after deadline (2026-12-21T23:59:59+07:00)
+  const before = win.FormasiMonitor.getCountdownParts(new Date('2026-12-20T22:58:50+07:00'));
+  assertEqual(before.expired, false);
+  assertEqual(before.days, 1);
+  assertEqual(before.hours, 1);
+  assertEqual(before.minutes, 1);
+  assertEqual(before.seconds, 9);
+  assertEqual(before.secondsStr, '09');
+
+  const after = win.FormasiMonitor.getCountdownParts(new Date('2026-12-22T00:00:05+07:00'));
+  assertEqual(after.expired, true);
+  assertEqual(after.compactText, 'Ditutup');
+  assertEqual(after.secondsStr, '00');
+
   assertIncludes(html, 'fmJenjangStrip', 'Mounted landing Formasi must render all-levels jenjang strip');
   assertIncludes(html, 'fmRankTabs', 'Top rank card must include per-level switcher tabs (SMA/SMK, D-III, D-IV, S-1, S-2, etc.)');
   assertIncludes(html, 'fmBtnResetFilter', 'Filter bar must provide Reset Filter button');

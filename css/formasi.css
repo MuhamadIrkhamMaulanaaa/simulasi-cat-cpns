@@ -82,6 +82,129 @@
   line-height: 1.6;
 }
 
+/* Live Ticking Registration Deadline Countdown Bar */
+.fm-countdown-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--tonal-blue-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.fm-cd-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.fm-cd-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.fm-cd-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-empty);
+  display: inline-block;
+  flex-shrink: 0;
+  animation: fmPulseDot 1.6s ease-in-out infinite;
+}
+
+.fm-countdown-banner.is-expired .fm-cd-dot {
+  background: var(--text-muted);
+  animation: none;
+}
+
+@keyframes fmPulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+.fm-cd-sub {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.fm-cd-clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fm-cd-tile {
+  min-width: 64px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--tonal-blue);
+  border: 1px solid var(--tonal-blue-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.fm-cd-num {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.fm-cd-lbl {
+  margin-top: 3px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.fm-cd-sep {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--border-strong);
+  user-select: none;
+}
+
+@media (max-width: 720px) {
+  .fm-countdown-banner {
+    justify-content: center;
+    text-align: center;
+    padding: 14px 16px;
+  }
+
+  .fm-cd-kicker {
+    justify-content: center;
+  }
+
+  .fm-cd-tile {
+    min-width: 56px;
+    padding: 7px 8px;
+  }
+
+  .fm-cd-num {
+    font-size: 1.14rem;
+  }
+}
+
 /* All-Levels Jenjang Strip (SMA/SMK, D-I, D-II, D-III, D-IV, S-1, Profesi, S-2, S-3) */
 .fm-jenjang-strip {
   display: flex;

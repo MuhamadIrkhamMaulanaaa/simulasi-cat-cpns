@@ -200,6 +200,7 @@ function createFormasiMonitor(rawData, storage, env) {
     mounted: false,
     activeTab: 'formasi',
     visibleLimit: PAGE_SIZE,
+    countdownTimerId: null,
     filters: {
       q: '',
       instansi: 'all',
@@ -334,15 +335,46 @@ function createFormasiMonitor(rawData, storage, env) {
     return { query: q, matches, tableHits };
   }
 
-  function computeCountdownText(nowDate) {
+  function getCountdownParts(nowDate) {
     const now = nowDate instanceof Date ? nowDate : new Date();
     const deadline = new Date(data.DEADLINE_ISO || '2026-12-21T23:59:59+07:00');
     const diff = deadline.getTime() - now.getTime();
-    if (isNaN(diff)) return '21 Des 2026';
-    if (diff <= 0) return 'Ditutup';
-    const days = Math.floor(diff / 86400000);
-    const hrs = Math.floor((diff % 86400000) / 3600000);
-    return `${days}h ${hrs}j`;
+    if (isNaN(diff) || diff <= 0) {
+      return {
+        expired: true,
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        daysStr: '00',
+        hoursStr: '00',
+        minutesStr: '00',
+        secondsStr: '00',
+        compactText: 'Ditutup'
+      };
+    }
+    const totalSec = Math.floor(diff / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const minutes = Math.floor((totalSec % 3600) / 60);
+    const seconds = totalSec % 60;
+    const pad2 = (n) => String(n).padStart(2, '0');
+    return {
+      expired: false,
+      days,
+      hours,
+      minutes,
+      seconds,
+      daysStr: pad2(days),
+      hoursStr: pad2(hours),
+      minutesStr: pad2(minutes),
+      secondsStr: pad2(seconds),
+      compactText: `${days}h ${pad2(hours)}j ${pad2(minutes)}m`
+    };
+  }
+
+  function computeCountdownText(nowDate) {
+    return getCountdownParts(nowDate).compactText;
   }
 
   function buildJenjangStripHtml() {
@@ -419,6 +451,22 @@ function createFormasiMonitor(rawData, storage, env) {
           <p class="fm-lead">
             Mencakup data live resmi BKN per ${fmEsc(data.SNAPSHOT_LABEL || '5 Des 2026')} untuk jenjang SMA/SMK, D-I/D-II, D-III, D-IV, S-1, Profesi, S-2, dan S-3 (${fmFormatInt(totalProdi)} jurusan unik).
           </p>
+        </div>
+
+        <div class="fm-countdown-banner" id="fmCountdownBanner" role="timer" aria-live="off" aria-label="Hitung mundur batas akhir pendaftaran SSCASN 2026">
+          <div class="fm-cd-info">
+            <span class="fm-cd-kicker"><span class="fm-cd-dot" aria-hidden="true"></span> <span id="fmCdStatusLabel">Hitung Mundur Penutupan Pendaftaran SSCASN 2026</span></span>
+            <span class="fm-cd-sub">Batas akhir unggah berkas: <strong>Senin, 21 Desember 2026 pukul 23:59 WIB</strong></span>
+          </div>
+          <div class="fm-cd-clock">
+            <div class="fm-cd-tile"><span class="fm-cd-num" id="fmCdDays">00</span><span class="fm-cd-lbl">Hari</span></div>
+            <span class="fm-cd-sep" aria-hidden="true">:</span>
+            <div class="fm-cd-tile"><span class="fm-cd-num" id="fmCdHours">00</span><span class="fm-cd-lbl">Jam</span></div>
+            <span class="fm-cd-sep" aria-hidden="true">:</span>
+            <div class="fm-cd-tile"><span class="fm-cd-num" id="fmCdMinutes">00</span><span class="fm-cd-lbl">Menit</span></div>
+            <span class="fm-cd-sep" aria-hidden="true">:</span>
+            <div class="fm-cd-tile"><span class="fm-cd-num" id="fmCdSeconds">00</span><span class="fm-cd-lbl">Detik</span></div>
+          </div>
         </div>
 
         <div class="fm-jenjang-strip" id="fmJenjangStrip" aria-label="Filter Jenjang Pendidikan CPNS 2026">${buildJenjangStripHtml()}</div>
@@ -1034,11 +1082,51 @@ function createFormasiMonitor(rawData, storage, env) {
     }).join('');
   }
 
-  function updateCountdown() {
+  function updateCountdown(nowDate) {
     const doc = getDoc();
     if (!doc) return;
-    const el = doc.getElementById('fmKpiCountdown');
-    if (el) el.textContent = computeCountdownText();
+    const p = getCountdownParts(nowDate);
+    const kpiEl = doc.getElementById('fmKpiCountdown');
+    if (kpiEl) kpiEl.textContent = p.compactText;
+
+    const dEl = doc.getElementById('fmCdDays');
+    const hEl = doc.getElementById('fmCdHours');
+    const mEl = doc.getElementById('fmCdMinutes');
+    const sEl = doc.getElementById('fmCdSeconds');
+    const banner = doc.getElementById('fmCountdownBanner');
+    const statusLbl = doc.getElementById('fmCdStatusLabel');
+
+    if (dEl) dEl.textContent = p.daysStr;
+    if (hEl) hEl.textContent = p.hoursStr;
+    if (mEl) mEl.textContent = p.minutesStr;
+    if (sEl) sEl.textContent = p.secondsStr;
+    if (banner && banner.classList) banner.classList.toggle('is-expired', p.expired);
+    if (statusLbl) {
+      statusLbl.textContent = p.expired
+        ? 'Pendaftaran CPNS 2026 Telah Ditutup'
+        : 'Hitung Mundur Penutupan Pendaftaran SSCASN 2026';
+    }
+  }
+
+  function stopCountdownLoop() {
+    if (state.countdownTimerId !== null) {
+      const clearFn = (env && env.clearInterval) || (typeof clearInterval === 'function' ? clearInterval : null);
+      if (clearFn) clearFn(state.countdownTimerId);
+      state.countdownTimerId = null;
+    }
+  }
+
+  function startCountdownLoop() {
+    stopCountdownLoop();
+    updateCountdown();
+    const intervalFn = (env && env.setInterval) || (typeof setInterval === 'function' ? setInterval : null);
+    if (intervalFn) {
+      state.countdownTimerId = intervalFn(() => {
+        const p = getCountdownParts();
+        updateCountdown();
+        if (p.expired) stopCountdownLoop();
+      }, 1000);
+    }
   }
 
   function switchTab(name) {
@@ -1336,7 +1424,7 @@ function createFormasiMonitor(rawData, storage, env) {
     populateInstansiSelect();
     renderJenjangStrip();
     renderTopJurusanRank();
-    updateCountdown();
+    startCountdownLoop();
     renderLiveJurusanLookup(state.filters.q);
     renderTable();
     renderInstansiGrid();
@@ -1387,7 +1475,10 @@ function createFormasiMonitor(rawData, storage, env) {
     exportCsv,
     getFilteredRecords,
     lookupJurusan,
+    getCountdownParts,
     computeCountdownText,
+    startCountdownLoop,
+    stopCountdownLoop,
     getState
   };
 }
