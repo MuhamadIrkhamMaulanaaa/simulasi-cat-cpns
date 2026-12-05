@@ -427,6 +427,29 @@ function createFormasiMonitor(rawData, storage, env) {
     `;
   }
 
+  function buildTopReminderHtml() {
+    return `
+      <div class="fm-countdown-banner" id="fmCountdownBanner" role="timer" aria-live="off" aria-label="Hitung mundur batas akhir pendaftaran SSCASN 2026">
+        <div class="fm-cd-info">
+          <span class="fm-cd-kicker"><span class="fm-cd-dot" aria-hidden="true"></span> <span id="fmCdStatusLabel">Reminder Penutupan Pendaftaran SSCASN 2026</span></span>
+          <span class="fm-cd-sub">Batas akhir: <strong>Senin, 21 Desember 2026 pukul 23:59 WIB</strong></span>
+        </div>
+        <div class="fm-cd-right">
+          <div class="fm-cd-clock">
+            <div class="fm-cd-tile"><span class="fm-cd-num" id="fmCdDays">00</span><span class="fm-cd-lbl">Hari</span></div>
+            <span class="fm-cd-sep" aria-hidden="true">:</span>
+            <div class="fm-cd-tile"><span class="fm-cd-num" id="fmCdHours">00</span><span class="fm-cd-lbl">Jam</span></div>
+            <span class="fm-cd-sep" aria-hidden="true">:</span>
+            <div class="fm-cd-tile"><span class="fm-cd-num" id="fmCdMinutes">00</span><span class="fm-cd-lbl">Menit</span></div>
+            <span class="fm-cd-sep" aria-hidden="true">:</span>
+            <div class="fm-cd-tile"><span class="fm-cd-num" id="fmCdSeconds">00</span><span class="fm-cd-lbl">Detik</span></div>
+          </div>
+          <button type="button" class="btn btn-primary fm-btn-xs" onclick="openFormasiSection()">Cek Formasi &rarr;</button>
+        </div>
+      </div>
+    `;
+  }
+
   function buildShellHtml() {
     const totalKursi = data.TOTAL_KURSI || 132498;
     const totalInst = data.TOTAL_INSTANSI || (data.SEED_INSTANSI || []).length || 22;
@@ -446,27 +469,7 @@ function createFormasiMonitor(rawData, storage, env) {
     return `
       <div class="fm-shell">
         <div class="fm-hero">
-          <span class="fm-eyebrow fm-num">Live SSCASN BKN 2026 &bull; ${fmFormatInt(totalKursi)} Kursi &bull; ${totalInst} Instansi Pusat &bull; Tutup 21 Des 2026</span>
           <h2 class="fm-hero-title">Pantau formasi CPNS 2026 <span class="fm-accent">semua jenjang &amp; jurusan.</span></h2>
-          <p class="fm-lead">
-            Mencakup data live resmi BKN per ${fmEsc(data.SNAPSHOT_LABEL || '5 Des 2026')} untuk jenjang SMA/SMK, D-I/D-II, D-III, D-IV, S-1, Profesi, S-2, dan S-3 (${fmFormatInt(totalProdi)} jurusan unik).
-          </p>
-        </div>
-
-        <div class="fm-countdown-banner" id="fmCountdownBanner" role="timer" aria-live="off" aria-label="Hitung mundur batas akhir pendaftaran SSCASN 2026">
-          <div class="fm-cd-info">
-            <span class="fm-cd-kicker"><span class="fm-cd-dot" aria-hidden="true"></span> <span id="fmCdStatusLabel">Hitung Mundur Penutupan Pendaftaran SSCASN 2026</span></span>
-            <span class="fm-cd-sub">Batas akhir unggah berkas: <strong>Senin, 21 Desember 2026 pukul 23:59 WIB</strong></span>
-          </div>
-          <div class="fm-cd-clock">
-            <div class="fm-cd-tile"><span class="fm-cd-num" id="fmCdDays">00</span><span class="fm-cd-lbl">Hari</span></div>
-            <span class="fm-cd-sep" aria-hidden="true">:</span>
-            <div class="fm-cd-tile"><span class="fm-cd-num" id="fmCdHours">00</span><span class="fm-cd-lbl">Jam</span></div>
-            <span class="fm-cd-sep" aria-hidden="true">:</span>
-            <div class="fm-cd-tile"><span class="fm-cd-num" id="fmCdMinutes">00</span><span class="fm-cd-lbl">Menit</span></div>
-            <span class="fm-cd-sep" aria-hidden="true">:</span>
-            <div class="fm-cd-tile"><span class="fm-cd-num" id="fmCdSeconds">00</span><span class="fm-cd-lbl">Detik</span></div>
-          </div>
         </div>
 
         <div class="fm-jenjang-strip" id="fmJenjangStrip" aria-label="Filter Jenjang Pendidikan CPNS 2026">${buildJenjangStripHtml()}</div>
@@ -1104,7 +1107,7 @@ function createFormasiMonitor(rawData, storage, env) {
     if (statusLbl) {
       statusLbl.textContent = p.expired
         ? 'Pendaftaran CPNS 2026 Telah Ditutup'
-        : 'Hitung Mundur Penutupan Pendaftaran SSCASN 2026';
+        : 'Reminder Penutupan Pendaftaran SSCASN 2026';
     }
   }
 
@@ -1418,6 +1421,8 @@ function createFormasiMonitor(rawData, storage, env) {
     if (!root) return false;
     if (!state.mounted) {
       root.innerHTML = buildShellHtml();
+      const topBar = doc.getElementById('topDeadlineReminderBar');
+      if (topBar) topBar.innerHTML = buildTopReminderHtml();
       state.mounted = true;
       bindChipDelegation();
     }

@@ -151,7 +151,7 @@ const REQUIRED_DOM_IDS = [
   'landingStatsStrip', 'landingFeatureBento', 'landingPgSimulator', 'landingCommunityBanner', 'faqAccordionList',
   'homeSubNavStrip', 'homeContentWrap',
   'tabNavPkg', 'tabNavHist', 'tabNavCheat', 'tabNavFormasi', 'tabNavProfile',
-  'topNavHome', 'topNavFormasi', 'sectionFormasi2026', 'formasiMonitorRoot', 'homeTabFormasi', 'formasiPortalSlot',
+  'topNavHome', 'topNavFormasi', 'topDeadlineReminderBar', 'sectionFormasi2026', 'formasiMonitorRoot', 'homeTabFormasi', 'formasiPortalSlot',
   'homeTabPkg', 'homeTabHist', 'homeTabCheat', 'homeTabProfile',
   'examRecoveryBanner', 'recoveryBannerContainer', 'userWelcomeBanner', 'personalSummaryBar',
   'pkgFilterPills', 'pkgSearchInput', 'btnClearPkgSearch', 'packageList', 'pkgSummaryBar',

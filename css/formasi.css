@@ -42,25 +42,12 @@
 
 /* Section Heading */
 .fm-hero {
-  padding: 0 0 28px;
+  padding: 0 0 18px;
   text-align: center;
 }
 
-.fm-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 15px;
-  border-radius: var(--radius-pill);
-  background: var(--tonal-blue);
-  border: 1px solid var(--tonal-blue-border);
-  color: var(--tonal-blue-text);
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
 .fm-hero-title {
-  margin: 14px auto 10px;
+  margin: 0 auto;
   max-width: 780px;
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3.2vw, 2.55rem);
@@ -74,42 +61,38 @@
   color: var(--primary);
 }
 
-.fm-hero p.fm-lead {
-  margin: 0 auto;
-  max-width: 680px;
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
+/* Top-of-Page Live Registration Deadline Reminder Strip */
+.fm-top-reminder-wrap {
+  width: 100%;
+  background: var(--tonal-blue);
+  border-bottom: 1px solid var(--tonal-blue-border);
 }
 
-/* Live Ticking Registration Deadline Countdown Bar */
 .fm-countdown-banner {
+  max-width: 1220px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
-  padding: 14px 20px;
-  margin-bottom: 20px;
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface);
-  border: 1px solid var(--tonal-blue-border);
-  box-shadow: var(--shadow-sm);
+  gap: 12px 20px;
+  padding: 10px 24px;
 }
 
 .fm-cd-info {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
 }
 
 .fm-cd-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--primary);
 }
@@ -135,73 +118,81 @@
 }
 
 .fm-cd-sub {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-secondary);
+}
+
+.fm-cd-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .fm-cd-clock {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .fm-cd-tile {
-  min-width: 64px;
-  padding: 8px 10px;
-  border-radius: var(--radius-md);
-  background: var(--tonal-blue);
+  min-width: 52px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
   border: 1px solid var(--tonal-blue-border);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 .fm-cd-num {
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--primary);
   font-variant-numeric: tabular-nums;
 }
 
 .fm-cd-lbl {
-  margin-top: 3px;
-  font-size: 0.64rem;
+  margin-top: 2px;
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .fm-cd-sep {
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   color: var(--border-strong);
   user-select: none;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 780px) {
   .fm-countdown-banner {
     justify-content: center;
     text-align: center;
-    padding: 14px 16px;
+    padding: 10px 14px;
+    gap: 8px;
   }
 
-  .fm-cd-kicker {
+  .fm-cd-info,
+  .fm-cd-right {
     justify-content: center;
   }
 
   .fm-cd-tile {
-    min-width: 56px;
-    padding: 7px 8px;
+    min-width: 48px;
+    padding: 4px 6px;
   }
 
   .fm-cd-num {
-    font-size: 1.14rem;
+    font-size: 0.96rem;
   }
 }
 

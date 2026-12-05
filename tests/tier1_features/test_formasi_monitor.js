@@ -157,12 +157,16 @@ suite.test('Public read-only compliance & CSV export: zero JSON sync UI, zero Fo
   const { window: win, document: doc, consoleErrors } = activeCtx;
 
   const html = doc.getElementById('formasiMonitorRoot').innerHTML;
+  const topBarHtml = doc.getElementById('topDeadlineReminderBar').innerHTML;
   assertIncludes(html, '132.498', 'Mounted landing Formasi must display live 132.498 seat total');
-  assertIncludes(html, 'fmCountdownBanner', 'Mounted Formasi must include live countdown banner');
-  assertIncludes(html, 'fmCdDays', 'Countdown banner must include Days tile');
-  assertIncludes(html, 'fmCdHours', 'Countdown banner must include Hours tile');
-  assertIncludes(html, 'fmCdMinutes', 'Countdown banner must include Minutes tile');
-  assertIncludes(html, 'fmCdSeconds', 'Countdown banner must include Seconds tile');
+  assertIncludes(topBarHtml, 'fmCountdownBanner', 'Top reminder bar must mount live countdown banner at top of page');
+  assertIncludes(topBarHtml, 'fmCdDays', 'Top reminder bar must include Days tile');
+  assertIncludes(topBarHtml, 'fmCdHours', 'Top reminder bar must include Hours tile');
+  assertIncludes(topBarHtml, 'fmCdMinutes', 'Top reminder bar must include Minutes tile');
+  assertIncludes(topBarHtml, 'fmCdSeconds', 'Top reminder bar must include Seconds tile');
+  assert(!html.includes('fmCountdownBanner'), 'Countdown banner must NOT clutter Formasi section header');
+  assert(!html.includes('fm-eyebrow'), 'Formasi header must NOT include removed Live SSCASN eyebrow pill');
+  assert(!html.includes('Mencakup data live resmi BKN'), 'Formasi header must NOT include removed lead paragraph');
 
   // Verify exact countdown math before & after deadline (2026-12-21T23:59:59+07:00)
   const before = win.FormasiMonitor.getCountdownParts(new Date('2026-12-20T22:58:50+07:00'));
