@@ -393,7 +393,7 @@ suite.test('Interaction: UiMoments renders interactive Mini-Tes, 500+ KPI strip,
   assert(Boolean(win.UiMoments), 'window.UiMoments must be mounted');
   assertIncludes(doc.getElementById('landingStatsStrip').innerHTML, '500+', 'KPI strip must show 500+ registered web accounts');
   assertIncludes(doc.getElementById('landingStatsStrip').innerHTML, '1.300+', 'KPI strip must show 1.300+ WA group participants');
-  assertIncludes(doc.getElementById('landingCommunityBanner').innerHTML, 'https://chat.whatsapp.com/EGjwVUm1Sqg7UIqkfaJlMI', 'Community banner must link official WhatsApp group');
+  assertIncludes(doc.getElementById('landingCommunityBanner').innerHTML, 'https://chat.whatsapp.com/GLZnlPPEzBMIV5nqrDjgkF?s=cl&amp;p=a&amp;iam=2', 'Community banner must link official WhatsApp group');
 
   // Verify 5 options A-E in Hero Mini-Tes & Indonesia archipelago SVG asset
   const initialStageHtml = doc.getElementById('heroInteractiveStage').innerHTML;

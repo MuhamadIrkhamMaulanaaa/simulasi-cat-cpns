@@ -169,9 +169,9 @@ const UiMoments = (function () {
 
   function getGroupUrl() {
     if (typeof window !== 'undefined' && window.CAT_CONFIG && window.CAT_CONFIG.communityLinks) {
-      return window.CAT_CONFIG.communityLinks.discussionGroupUrl || 'https://chat.whatsapp.com/EGjwVUm1Sqg7UIqkfaJlMI';
+      return window.CAT_CONFIG.communityLinks.discussionGroupUrl || 'https://chat.whatsapp.com/GLZnlPPEzBMIV5nqrDjgkF?s=cl&p=a&iam=2';
     }
-    return 'https://chat.whatsapp.com/EGjwVUm1Sqg7UIqkfaJlMI';
+    return 'https://chat.whatsapp.com/GLZnlPPEzBMIV5nqrDjgkF?s=cl&p=a&iam=2';
   }
 
   function prefersReducedMotion() {

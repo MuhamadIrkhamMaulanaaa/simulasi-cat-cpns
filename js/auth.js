@@ -250,7 +250,7 @@ function createAuth(storage, env) {
           banner.style.display = 'block';
           const cfg = (env && env.CAT_CONFIG) || (typeof window !== 'undefined' ? window.CAT_CONFIG : null);
           const groupUrl = (cfg && cfg.communityLinks && cfg.communityLinks.discussionGroupUrl)
-            || 'https://chat.whatsapp.com/EGjwVUm1Sqg7UIqkfaJlMI';
+            || 'https://chat.whatsapp.com/GLZnlPPEzBMIV5nqrDjgkF?s=cl&p=a&iam=2';
           banner.innerHTML = `
             <div class="user-strip-inner">
               <div class="user-strip-info">

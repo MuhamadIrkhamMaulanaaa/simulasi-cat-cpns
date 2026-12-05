@@ -89,8 +89,8 @@ const CAT_CONFIG = {
   },
   adminWhatsApp: '087784800668',
   communityLinks: {
-    discussionGroupUrl: 'https://chat.whatsapp.com/EGjwVUm1Sqg7UIqkfaJlMI',
-    simultaneousTryoutUrl: 'https://chat.whatsapp.com/EGjwVUm1Sqg7UIqkfaJlMI'
+    discussionGroupUrl: 'https://chat.whatsapp.com/GLZnlPPEzBMIV5nqrDjgkF?s=cl&p=a&iam=2',
+    simultaneousTryoutUrl: 'https://chat.whatsapp.com/GLZnlPPEzBMIV5nqrDjgkF?s=cl&p=a&iam=2'
   },
   defaultSheetUrl: 'https://script.google.com/macros/s/AKfycbysWUcwKQKOf7QD3Br4vZZBFtMaDaxc_2EYVZIzC7vtnIErmsM8THi4OlGcRMK4jKxsUA/exec',
   passingGrade: {
