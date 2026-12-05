@@ -13,8 +13,7 @@ const STORAGE_KEYS = {
   PRIVATE_674_UNLOCKED: 'cat_private_674_unlocked',
   THEME: 'cat_theme',
   FONT_SCALE: 'cat_font_scale',
-  FORMASI_COMPARE: 'cat_formasi_compare',
-  FORMASI_CUSTOM_RECORDS: 'cat_formasi_custom_records'
+  FORMASI_COMPARE: 'cat_formasi_compare'
 };
 
 function createMemoryStorageFallback() {

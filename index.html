@@ -42,7 +42,7 @@
       <nav class="top-nav-links" aria-label="Navigasi Utama">
         <button type="button" id="topNavHome" class="top-nav-link active" onclick="scrollHomeSection('top')">Beranda</button>
         <button type="button" class="top-nav-link" onclick="scrollHomeSection('pgsim')">Jadwal &amp; PG</button>
-        <button type="button" id="topNavFormasi" class="top-nav-link" onclick="openFormasiScreen()">Formasi 2026</button>
+        <button type="button" id="topNavFormasi" class="top-nav-link" onclick="scrollHomeSection('formasi')">Formasi 2026</button>
         <button type="button" class="top-nav-link" onclick="scrollHomeSection('features')">Fitur</button>
         <button type="button" class="top-nav-link" onclick="scrollHomeSection('timeline')">Jalur Paket</button>
         <button type="button" class="top-nav-link" onclick="scrollHomeSection('faq')">FAQ</button>
@@ -168,6 +168,11 @@
       <!-- BAB 2: JADWAL RESMI BKN + SIMULATOR PASSING GRADE 674/2026 -->
       <section id="landingPgSimulator" class="landing-pg-sim landing-guest-section" aria-label="Jadwal Resmi dan Simulator Passing Grade"></section>
 
+      <!-- BAB 2.5: PANTAU FORMASI CPNS 2026 (TERINTEGRASI LANGSUNG DI LANDING PAGE) -->
+      <section id="sectionFormasi2026" class="fm-landing-section landing-guest-section" aria-label="Pantau Formasi CPNS 2026">
+        <div id="formasiMonitorRoot"></div>
+      </section>
+
       <!-- BAB 3: INTERACTIVE FEATURE SWITCHER + SLEEK TRACK LIST -->
       <div class="landing-surface-white landing-guest-section">
         <section id="landingFeatureBento" class="landing-feature-bento" aria-label="Keunggulan Platform"></section>
@@ -216,7 +221,7 @@
               </svg>
               Materi &amp; Rumus
             </button>
-            <button type="button" class="nav-item" id="tabNavFormasi" onclick="openFormasiScreen()">
+            <button type="button" class="nav-item" id="tabNavFormasi" onclick="switchHomeTab('formasi')">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
               </svg>
@@ -378,6 +383,10 @@
             <div id="historyScopeToggle" style="margin-bottom:16px;"></div>
             <div id="historyContainer"></div>
           </div>
+        </div>
+
+        <div id="homeTabFormasi" class="hidden">
+          <div id="formasiPortalSlot"></div>
         </div>
 
         <div id="homeTabProfile" class="hidden">
@@ -560,10 +569,6 @@
         </div>
       </div>
     </div>
-
-    <div id="screenFormasi" class="hidden">
-      <div id="formasiMonitorRoot"></div>
-    </div>
   </div>
 
   <footer id="siteFooter" class="site-footer">
@@ -580,7 +585,7 @@
         <nav class="footer-inline-nav" aria-label="Tautan Footer">
           <button type="button" class="footer-nav-link" onclick="scrollHomeSection('top')">Beranda</button>
           <button type="button" class="footer-nav-link" onclick="scrollHomeSection('pgsim')">Jadwal &amp; PG</button>
-          <button type="button" class="footer-nav-link" onclick="openFormasiScreen()">Formasi 2026</button>
+          <button type="button" class="footer-nav-link" onclick="openFormasiSection()">Formasi 2026</button>
           <button type="button" class="footer-nav-link" onclick="openPortalTabOrLogin('pkg')">Portal Paket</button>
           <button type="button" class="footer-nav-link" onclick="openPortalTabOrLogin('cheat')">Materi &amp; Rumus</button>
           <button type="button" class="footer-nav-link" onclick="openDonationModal()">Dukungan QRIS</button>

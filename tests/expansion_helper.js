@@ -151,7 +151,7 @@ const REQUIRED_DOM_IDS = [
   'landingStatsStrip', 'landingFeatureBento', 'landingPgSimulator', 'landingCommunityBanner', 'faqAccordionList',
   'homeSubNavStrip', 'homeContentWrap',
   'tabNavPkg', 'tabNavHist', 'tabNavCheat', 'tabNavFormasi', 'tabNavProfile',
-  'topNavHome', 'topNavFormasi', 'screenFormasi', 'formasiMonitorRoot',
+  'topNavHome', 'topNavFormasi', 'sectionFormasi2026', 'formasiMonitorRoot', 'homeTabFormasi', 'formasiPortalSlot',
   'homeTabPkg', 'homeTabHist', 'homeTabCheat', 'homeTabProfile',
   'examRecoveryBanner', 'recoveryBannerContainer', 'userWelcomeBanner', 'personalSummaryBar',
   'pkgFilterPills', 'pkgSearchInput', 'btnClearPkgSearch', 'packageList', 'pkgSummaryBar',
@@ -287,7 +287,7 @@ function mountAppSandbox(opts = {}) {
   for (const id of REQUIRED_DOM_IDS) {
     const el = mockDoc.createElement('div');
     el.id = id;
-    if (id.includes('Modal') || id.startsWith('modal') || id === 'screenExam' || id === 'screenResult' || id === 'screenFormasi') {
+    if (id.includes('Modal') || id.startsWith('modal') || id === 'screenExam' || id === 'screenResult' || id === 'homeTabFormasi') {
       el.classList.add('hidden');
     }
     mockDoc.body.appendChild(el);

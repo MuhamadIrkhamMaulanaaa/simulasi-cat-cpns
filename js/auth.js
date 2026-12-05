@@ -1052,6 +1052,7 @@ function logoutUser() {
   if (typeof window.showScreen === 'function') window.showScreen('home');
   window.Auth.logout();
   window.Auth.syncUI(document);
+  if (typeof window.syncFormasiHost === 'function') window.syncFormasiHost(false);
   if (window.Landing && typeof window.Landing.refresh === 'function') window.Landing.refresh();
   if (window.History && typeof window.History.render === 'function') window.History.render();
 }

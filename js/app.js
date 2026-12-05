@@ -323,8 +323,15 @@ function openSkbPackage(pkgId, mode) {
   openLockedPackage(pkgId, mode);
 }
 
+function syncFormasiHost(preferPortal) {
+  if (!window.FormasiMonitor || typeof window.FormasiMonitor.mount !== 'function') return;
+  const hasUser = Boolean(window.Storage && window.Storage.getActiveUser && window.Storage.getActiveUser());
+  const targetHost = (preferPortal && hasUser) ? 'formasiPortalSlot' : 'sectionFormasi2026';
+  window.FormasiMonitor.mount(targetHost);
+}
+
 function switchHomeTab(tab, scrollIntoContent) {
-  const validTabs = ['pkg', 'cheat', 'hist', 'profile'];
+  const validTabs = ['pkg', 'cheat', 'hist', 'formasi', 'profile'];
   const activeTab = validTabs.includes(tab) ? tab : 'pkg';
   validTabs.forEach((t) => {
     const cap = t.charAt(0).toUpperCase() + t.slice(1);
@@ -338,6 +345,7 @@ function switchHomeTab(tab, scrollIntoContent) {
     pkg: 'Beranda Simulasi & Paket Soal',
     hist: 'Beranda Pendaftaran & Riwayat',
     cheat: 'Materi Belajar & Rumus Cepat',
+    formasi: 'Pantau Formasi CPNS 2026',
     profile: 'Profile Saya'
   };
   const portalTitleEl = document.getElementById('hdrPortalTitle');
@@ -347,6 +355,9 @@ function switchHomeTab(tab, scrollIntoContent) {
 
   if (activeTab === 'hist' && window.History) {
     window.History.render();
+  }
+  if (activeTab === 'formasi') {
+    syncFormasiHost(true);
   }
   if (activeTab === 'profile' && window.Auth && typeof window.Auth.syncUI === 'function') {
     window.Auth.syncUI(document);
@@ -391,14 +402,24 @@ function openPortalTabOrLogin(tab, optionalPkgId) {
 }
 
 function scrollHomeSection(sectionKey) {
+  const st = window.Exam && window.Exam.getState ? window.Exam.getState() : null;
+  if (st && st.isActive && st.mode === 'cat' && !st.isFinished) {
+    return false;
+  }
   if (typeof showScreen === 'function') showScreen('home');
   if (sectionKey === 'top' && typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    return;
+    return true;
+  }
+  const hasUser = Boolean(window.Storage && window.Storage.getActiveUser && window.Storage.getActiveUser());
+  if (sectionKey === 'formasi' && hasUser) {
+    switchHomeTab('formasi', true);
+    return true;
   }
   const map = {
     features: 'landingFeatureBento',
     pgsim: 'landingPgSimulator',
+    formasi: 'sectionFormasi2026',
     timeline: 'sectionTimelinePengadaan',
     faq: 'sectionFaqPanduan',
     paket: 'homeSubNavStrip'
@@ -410,6 +431,11 @@ function scrollHomeSection(sectionKey) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (_) { }
   }
+  return true;
+}
+
+function openFormasiSection() {
+  return scrollHomeSection('formasi');
 }
 
 function toggleA11yMenu(forceOpen) {
@@ -445,29 +471,6 @@ function handleWindowScrollState() {
   if (hdr) hdr.classList.toggle('is-scrolled', y > 24);
   const topBtn = document.getElementById('btnBackToTop');
   if (topBtn) topBtn.classList.toggle('is-hidden', y < 260);
-}
-
-function openFormasiScreen() {
-  const st = window.Exam && window.Exam.getState ? window.Exam.getState() : null;
-  if (st && st.isActive && st.mode === 'cat' && !st.isFinished) {
-    return false;
-  }
-  showScreen('formasi');
-  try {
-    if (
-      typeof window !== 'undefined' &&
-      window.location &&
-      window.history &&
-      typeof window.history.pushState === 'function' &&
-      /^https?:$/i.test(String(window.location.protocol || '')) &&
-      window.location.pathname !== '/formasi'
-    ) {
-      window.history.pushState({ screen: 'formasi' }, 'Formasi CPNS 2026', '/formasi');
-    }
-  } catch (_) {
-    // Ignore history API restrictions on file:// or sandboxed environments
-  }
-  return true;
 }
 
 function handleBrandClick() {
@@ -507,47 +510,17 @@ function showScreen(screenName) {
     if (window.Landing) window.Landing.refresh();
     if (window.UiMoments && typeof window.UiMoments.init === 'function') window.UiMoments.init();
     if (window.History) window.History.render();
-    try {
-      if (
-        typeof window !== 'undefined' &&
-        window.location &&
-        window.history &&
-        typeof window.history.replaceState === 'function' &&
-        /^https?:$/i.test(String(window.location.protocol || '')) &&
-        (window.location.pathname === '/formasi' || window.location.hash === '#formasi')
-      ) {
-        window.history.replaceState({ screen: 'home' }, document.title, '/');
-      }
-    } catch (_) { }
-  }
-
-  if (screenName === 'formasi') {
-    if (window.Exam) window.Exam.stopTimerLoop();
-    if (window.Proctor) {
-      window.Proctor.stopWebcamStream();
-      window.Proctor.exitFullscreenLock();
-    }
-    if (window.Auth && typeof window.Auth.syncUI === 'function') window.Auth.syncUI(document);
-    if (window.FormasiMonitor && typeof window.FormasiMonitor.mount === 'function') {
-      window.FormasiMonitor.mount();
-    }
-    const portalTitleEl = document.getElementById('hdrPortalTitle');
-    if (portalTitleEl) portalTitleEl.textContent = 'Pantau Formasi CPNS 2026';
+    const formasiTabPane = document.getElementById('homeTabFormasi');
+    const isPortalFormasiActive = Boolean(formasiTabPane && !formasiTabPane.classList.contains('hidden'));
+    syncFormasiHost(isPortalFormasiActive);
   }
 
   const sHome = document.getElementById('screenHome');
   const sExam = document.getElementById('screenExam');
   const sRes = document.getElementById('screenResult');
-  const sFormasi = document.getElementById('screenFormasi');
   if (sHome) sHome.classList.toggle('hidden', screenName !== 'home');
   if (sExam) sExam.classList.toggle('hidden', screenName !== 'exam');
   if (sRes) sRes.classList.toggle('hidden', screenName !== 'result');
-  if (sFormasi) sFormasi.classList.toggle('hidden', screenName !== 'formasi');
-
-  const navHome = document.getElementById('topNavHome');
-  const navFormasi = document.getElementById('topNavFormasi');
-  if (navHome) navHome.classList.toggle('active', screenName === 'home');
-  if (navFormasi) navFormasi.classList.toggle('active', screenName === 'formasi');
 
   if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
     try {
@@ -584,17 +557,10 @@ function showScreen(screenName) {
   if (timerWrap) timerWrap.classList.toggle('hidden', !isExam);
   if (btnUser) btnUser.classList.remove('hidden');
   if (btnFinish) btnFinish.classList.toggle('hidden', !isWorkingExam);
-  if (btnMenu) {
-    btnMenu.classList.toggle('hidden', screenName === 'home' || isLockedCat);
-    if (screenName === 'formasi') {
-      const hasUser = Boolean(window.Storage && window.Storage.getActiveUser && window.Storage.getActiveUser());
-      btnMenu.textContent = hasUser ? 'Menu Paket' : 'Beranda CAT';
-    } else {
-      btnMenu.textContent = 'Menu Paket';
-    }
-  }
+  const hasActiveUser = Boolean(window.Storage && window.Storage.getActiveUser && window.Storage.getActiveUser());
+  if (btnMenu) btnMenu.classList.toggle('hidden', screenName === 'home' || isLockedCat);
   if (btnTheme) btnTheme.classList.toggle('hidden', isLockedCat);
-  if (btnDonasi) btnDonasi.classList.toggle('hidden', isLockedCat);
+  if (btnDonasi) btnDonasi.classList.toggle('hidden', isLockedCat || (screenName === 'home' && !hasActiveUser));
   if (robot) robot.classList.toggle('hidden', isExam);
   if (footer) footer.classList.toggle('hidden', isExam);
 }
@@ -617,11 +583,12 @@ function initApp() {
   if (window.Landing) window.Landing.refresh();
   if (window.UiMoments && typeof window.UiMoments.init === 'function') window.UiMoments.init();
   if (window.History) window.History.render();
+  syncFormasiHost(false);
   try {
     const pathNow = typeof window !== 'undefined' && window.location ? String(window.location.pathname || '') : '';
     const hashNow = typeof window !== 'undefined' && window.location ? String(window.location.hash || '') : '';
     if (pathNow === '/formasi' || pathNow === '/formasi/' || hashNow === '#formasi') {
-      showScreen('formasi');
+      openFormasiSection();
     }
   } catch (_) { }
 }
@@ -649,17 +616,6 @@ if (typeof window !== 'undefined') {
   window.toggleHighContrast = toggleHighContrast;
   if (typeof window.addEventListener === 'function') {
     window.addEventListener('scroll', handleWindowScrollState, { passive: true });
-    window.addEventListener('popstate', () => {
-      const st = window.Exam && window.Exam.getState ? window.Exam.getState() : null;
-      if (st && st.isActive && st.mode === 'cat' && !st.isFinished) return;
-      const p = window.location ? String(window.location.pathname || '') : '';
-      const h = window.location ? String(window.location.hash || '') : '';
-      if (p === '/formasi' || p === '/formasi/' || h === '#formasi') {
-        showScreen('formasi');
-      } else {
-        showScreen('home');
-      }
-    });
     if (typeof document !== 'undefined') {
       document.addEventListener('click', (e) => {
         const ddWrap = document.getElementById('hdrUserMenuWrap');
@@ -674,7 +630,8 @@ if (typeof window !== 'undefined') {
     }
   }
   window.handleBrandClick = handleBrandClick;
-  window.openFormasiScreen = openFormasiScreen;
+  window.openFormasiSection = openFormasiSection;
+  window.syncFormasiHost = syncFormasiHost;
   window.toggleTheme = toggleTheme;
   window.openDonationModal = openDonationModal;
   window.closeDonationModal = closeDonationModal;
@@ -701,7 +658,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     initApp,
     showScreen,
-    openFormasiScreen,
+    openFormasiSection,
     switchHomeTab,
     toggleTheme,
     isPackageLocked,

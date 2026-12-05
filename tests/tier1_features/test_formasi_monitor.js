@@ -1,6 +1,7 @@
 /**
  * tests/tier1_features/test_formasi_monitor.js
  * Tier 1: Feature Coverage for Integrated Pantau Formasi CPNS 2026 Module
+ * (Embedded in Main Landing Page + Logged-In Portal Tab, Public Read-Only UI)
  */
 
 const { createSuite, assert, assertEqual, assertIncludes } = require('../harness');
@@ -8,7 +9,7 @@ const { mountAppSandbox } = require('../expansion_helper');
 const { FORMASI_DATA } = require('../../data/formasi');
 const { createFormasiMonitor, fmClassifyPtiStatus } = require('../../js/formasi');
 
-const suite = createSuite('Tier 1: Pantau Formasi CPNS 2026 (Dataset, Filter, Compare, Sync & SPA Router)');
+const suite = createSuite('Tier 1: Pantau Formasi CPNS 2026 (Landing Embedded, Filter, Compare & Public Guard)');
 
 let activeCtx = null;
 suite.afterEach(() => {
@@ -62,33 +63,29 @@ suite.test('Live jurusan lookup supports exact majors, "pti" alias, and fallback
 suite.test('Filtering & sorting: instansi, jenjang (S-2), PTI focus mode, and salary/kuota ordering', () => {
   const fm = createFormasiMonitor(FORMASI_DATA, null, {});
 
-  // Default sort: kuota_desc -> Polhut Kemenhut (21.000) first
   const allByKuota = fm.getFilteredRecords();
   assertEqual(allByKuota[0].id, 'kemenhut-polhut');
 
-  // Sort by gaji_desc -> BPK Pemeriksa (19 jt) first
   fm.setSortBy('gaji_desc');
   const allByGaji = fm.getFilteredRecords();
   assertEqual(allByGaji[0].id, 'bpk-pemeriksa');
 
-  // Filter S-2 -> includes Dosen PTI
   fm.setJenjangFilter('S-2');
   const s2List = fm.getFilteredRecords();
   assert(s2List.length >= 1, 'S-2 filter must return >= 1 record');
   assert(s2List.every((r) => r.labelPendidikan.includes('S-2')));
 
-  // Reset jenjang & enable PTI focus
   fm.setJenjangFilter('all');
   fm.setPtiOnly(true);
   const ptiList = fm.getFilteredRecords();
   assert(ptiList.length >= 6, `PTI focus mode must return >= 6 records, got ${ptiList.length}`);
   assert(ptiList.every((r) => ['S1_PTI', 'S2_PTI', 'SERUMPUN'].includes(r.ptiStatus)));
 
-  // Filter specific instansi within PTI focus
   fm.setInstansiFilter('Badan Pusat Statistik');
   const bpsPti = fm.getFilteredRecords();
   assertEqual(bpsPti.length, 1);
   assertEqual(bpsPti[0].id, 'bps-prakom');
+  assertEqual(fmClassifyPtiStatus('S-2 Pendidikan Teknologi Informasi', 'S-2'), 'S2_PTI');
 });
 
 suite.test('Compare targets enforces max 3 items and persists across instances via localStorage', () => {
@@ -109,7 +106,6 @@ suite.test('Compare targets enforces max 3 items and persists across instances v
   assertEqual(add4.action, 'limit', '4th item must be blocked at max 3 limit');
   assertEqual(add4.size, 3);
 
-  // New instance reads persisted selection
   const fm2 = createFormasiMonitor(FORMASI_DATA, null, { localStorage: mockLs });
   assertIncludes(fm2.getState().compareIds, 'bps-prakom');
   assertEqual(fm2.getState().compareIds.length, 3);
@@ -119,70 +115,39 @@ suite.test('Compare targets enforces max 3 items and persists across instances v
   assertEqual(rem.size, 2);
 });
 
-suite.test('Sync/Import accepts both array JSON and backend {"items": [...]}, rejects invalid JSON, and resets cleanly', () => {
-  const storeMap = new Map();
-  const mockLs = {
-    getItem: (k) => (storeMap.has(k) ? storeMap.get(k) : null),
-    setItem: (k, v) => storeMap.set(k, String(v)),
-    removeItem: (k) => storeMap.delete(k)
-  };
-  const fm = createFormasiMonitor(FORMASI_DATA, null, { localStorage: mockLs });
+suite.test('Public read-only compliance & CSV export: zero JSON import/sync UI exposed to visitors', () => {
+  activeCtx = mountAppSandbox();
+  const { window: win, document: doc, consoleErrors } = activeCtx;
 
-  // Invalid JSON rejected without corrupting state
-  const bad = fm.importJsonString('{not valid json');
-  assertEqual(bad.success, false);
-  assertEqual(fm.getState().recordsCount, FORMASI_DATA.SEED_FORMASI.length);
+  const html = doc.getElementById('formasiMonitorRoot').innerHTML;
+  assertIncludes(html, 'Pantau formasi CPNS 2026', 'Formasi must mount directly on landing page at boot');
+  assertIncludes(html, 'fm-search-card', 'Left card must use balanced flex card layout');
+  assertIncludes(html, 'fm-rank-card', 'Right card must use balanced flex card layout');
+  assert(!html.includes('modalFormasiSync'), 'Public UI must NOT expose JSON sync modal');
+  assert(!html.includes('Sync / Impor SSCASN'), 'Public UI must NOT expose JSON sync button');
+  assert(!html.includes('fmSyncJsonText'), 'Public UI must NOT expose JSON paste textarea');
+  assert(!html.includes('workers.dev'), 'Public UI must NOT hardcode external workers.dev links');
 
-  // Backend /api/export.json format {"items": [...]}
-  const backendPayload = JSON.stringify({
-    items: [
-      {
-        id: 'live-pti-1',
-        instansi: 'Kementerian Uji Live',
-        jabatan: 'Pranata Komputer Ahli Pertama',
-        label_pendidikan: 'S-1/Sarjana',
-        kuota: 15,
-        gaji_min: 7000000,
-        gaji_max: 9500000,
-        ipk_min: 3.0,
-        jurusan: 'S-1 Pendidikan Teknologi Informasi'
-      }
-    ]
-  });
-  const ok = fm.importJsonString(backendPayload);
-  assertEqual(ok.success, true);
-  assertEqual(ok.count, 1);
-  assertEqual(fm.getState().isCustomDataset, true);
-  assertEqual(fm.getFilteredRecords()[0].ptiStatus, 'S1_PTI');
-  assertEqual(fmClassifyPtiStatus('S-2 Pendidikan Teknologi Informasi', 'S-2'), 'S2_PTI');
-
-  // CSV export includes UTF-8 BOM and imported row
-  const exported = fm.buildCsvString();
-  assertEqual(exported.count, 1);
-  assert(exported.csv.startsWith('\uFEFF'), 'CSV must start with UTF-8 BOM for Excel compatibility');
-  assertIncludes(exported.csv, 'Kementerian Uji Live');
-
-  // Reset restores baseline seed data
-  const restoredCount = fm.resetToSeedData();
-  assertEqual(restoredCount, FORMASI_DATA.SEED_FORMASI.length);
-  assertEqual(fm.getState().isCustomDataset, false);
+  const exported = win.FormasiMonitor.buildCsvString();
+  assertEqual(exported.count, FORMASI_DATA.SEED_FORMASI.length);
+  assert(exported.csv.startsWith('\uFEFF'), 'CSV export must start with UTF-8 BOM');
+  assertIncludes(exported.csv, 'Badan Pusat Statistik');
+  assertEqual(consoleErrors.length, 0, `Expected 0 console errors, got: ${consoleErrors.join(' | ')}`);
 });
 
-suite.test('SPA integration: openFormasiScreen mounts cleanly, supports /formasi deep-link, and respects locked CAT exam', () => {
-  // 1. Deep-link boot to /formasi
+suite.test('Unified Landing + Logged-In Portal Tab & locked CAT exam protection', () => {
   activeCtx = mountAppSandbox({ pathname: '/formasi' });
   const { window: win, document: doc, consoleErrors } = activeCtx;
 
-  assert(!doc.getElementById('screenFormasi').classList.contains('hidden'), 'Deep-link /formasi must show #screenFormasi');
-  assert(doc.getElementById('screenHome').classList.contains('hidden'), '#screenHome must hide on /formasi');
-  assert(doc.getElementById('formasiMonitorRoot').innerHTML.includes('Pantau formasi CPNS 2026'), 'Formasi UI must be mounted');
-  assertEqual(consoleErrors.length, 0, `Expected 0 console errors on /formasi boot, got: ${consoleErrors.join(' | ')}`);
+  // 1. Guest landing keeps #screenHome visible and mounts Formasi into #sectionFormasi2026
+  assert(!doc.getElementById('screenHome').classList.contains('hidden'), '#screenHome must remain visible for embedded Formasi');
+  assertEqual(
+    doc.getElementById('formasiMonitorRoot').parentNode,
+    doc.getElementById('sectionFormasi2026'),
+    'Guest mode mounts Formasi directly inside #sectionFormasi2026 on landing page'
+  );
 
-  // 2. Navigate back home, register candidate, start locked CAT exam, verify openFormasiScreen is blocked
-  win.showScreen('home');
-  assert(!doc.getElementById('screenHome').classList.contains('hidden'), 'showScreen(home) must restore #screenHome');
-  assert(doc.getElementById('screenFormasi').classList.contains('hidden'), '#screenFormasi must hide when back home');
-
+  // 2. Logged-in user switches to Portal Formasi tab -> re-attaches into #formasiPortalSlot
   const reg = win.Auth.register({
     nama: 'Peserta Formasi',
     email: 'formasi@cpns2027.local',
@@ -191,15 +156,21 @@ suite.test('SPA integration: openFormasiScreen mounts cleanly, supports /formasi
     pin: '123456',
     fotoDataUrl: 'data:image/jpeg;base64,/9j/4AAQSkZJRg=='
   });
-  assertEqual(reg.success, true, 'Candidate registration must succeed before starting CAT');
+  assertEqual(reg.success, true, 'Candidate registration must succeed');
 
+  win.switchHomeTab('formasi', false);
+  assert(!doc.getElementById('homeTabFormasi').classList.contains('hidden'), '#homeTabFormasi must show when portal tab active');
+  assertEqual(
+    doc.getElementById('formasiMonitorRoot').parentNode,
+    doc.getElementById('formasiPortalSlot'),
+    'Logged-in portal tab moves Formasi cleanly into #formasiPortalSlot'
+  );
+
+  // 3. Active locked CAT exam blocks openFormasiSection()
   win.startDirectPackage('skd_hots', 'cat');
   assertEqual(win.Exam.getState().isActive, true, 'CAT exam must be active');
-  assertEqual(win.Exam.getState().mode, 'cat', 'Exam mode must be cat');
-
-  const blocked = win.openFormasiScreen();
-  assertEqual(blocked, false, 'openFormasiScreen() must be blocked during active locked CAT exam');
-  assert(doc.getElementById('screenFormasi').classList.contains('hidden'), '#screenFormasi must stay hidden during locked CAT');
+  const blocked = win.openFormasiSection();
+  assertEqual(blocked, false, 'openFormasiSection() must be blocked during active locked CAT exam');
   assertEqual(consoleErrors.length, 0, `Expected 0 console errors overall, got: ${consoleErrors.join(' | ')}`);
 });
 
