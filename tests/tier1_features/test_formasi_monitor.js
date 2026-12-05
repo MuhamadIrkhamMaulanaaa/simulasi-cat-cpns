@@ -159,6 +159,9 @@ suite.test('Public read-only compliance & CSV export: zero JSON sync UI, zero Fo
   const html = doc.getElementById('formasiMonitorRoot').innerHTML;
   assertIncludes(html, '132.498', 'Mounted landing Formasi must display live 132.498 seat total');
   assertIncludes(html, 'fmJenjangStrip', 'Mounted landing Formasi must render all-levels jenjang strip');
+  assertIncludes(html, 'fmRankTabs', 'Top rank card must include per-level switcher tabs (SMA/SMK, D-III, D-IV, S-1, S-2, etc.)');
+  assertIncludes(html, 'fmBtnResetFilter', 'Filter bar must provide Reset Filter button');
+  assert(!html.includes('fmBtnExportCsv'), 'Filter bar must replace Export CSV button with Reset Filter');
   assertIncludes(html, 'SMA/SMK', 'Jenjang strip must include SMA/SMK');
   assertIncludes(html, 'D-I', 'Jenjang strip must transparently include D-I');
   assertIncludes(html, 'D-II', 'Jenjang strip must transparently include D-II');
@@ -168,11 +171,16 @@ suite.test('Public read-only compliance & CSV export: zero JSON sync UI, zero Fo
   assert(!html.includes('Fokus S-1'), 'Public UI must NOT expose Fokus PTI chip or card');
   assert(!html.includes('workers.dev'), 'Public UI must NOT hardcode external workers.dev links');
 
-  const exported = win.FormasiMonitor.buildCsvString();
-  assertEqual(exported.count, 707);
-  assert(exported.csv.startsWith('\uFEFF'), 'CSV export must start with UTF-8 BOM');
-  assertIncludes(exported.csv, 'Kementerian Agama');
-  assertIncludes(exported.csv, 'Badan Siber dan Sandi Negara');
+  // Verify resetFilters clears all active filters back to default
+  win.FormasiMonitor.setJenjangFilter('SMA/SMK');
+  win.FormasiMonitor.setSortBy('gaji_desc');
+  win.FormasiMonitor.handleLiveInput('SLTA');
+  win.FormasiMonitor.resetFilters();
+  const stAfter = win.FormasiMonitor.getState();
+  assertEqual(stAfter.filters.jenjang, 'all');
+  assertEqual(stAfter.filters.instansi, 'all');
+  assertEqual(stAfter.filters.q, '');
+  assertEqual(stAfter.filters.sortBy, 'kuota_desc');
   assertEqual(consoleErrors.length, 0, `Expected 0 console errors, got: ${consoleErrors.join(' | ')}`);
 });
 

@@ -145,6 +145,50 @@
   gap: 8px;
 }
 
+.fm-rank-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.fm-rank-tab {
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.fm-rank-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--tonal-blue);
+}
+
+.fm-rank-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.fm-rank-level-pill {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--tonal-blue);
+  color: var(--tonal-blue-text);
+  border: 1px solid var(--tonal-blue-border);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .fm-empty-notice {
   padding: 16px;
   border-radius: var(--radius-md);

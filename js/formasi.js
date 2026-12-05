@@ -467,8 +467,9 @@ function createFormasiMonitor(rawData, storage, env) {
           <div class="fm-card fm-rank-card">
             <div>
               <div class="fm-card-kicker" id="fmRankKicker">Peringkat Kuota Eligible Terbanyak 2026</div>
-              <h3 class="fm-card-title" id="fmRankTitle">Top 5 Jurusan Peluang Terbesar (Semua Jenjang)</h3>
-              <p class="fm-text-sm fm-muted" style="margin:0;">Menampilkan total kursi dapat dilamar (termasuk lintas prodi) &amp; kuota khusus 1 jurusan. Klik untuk memfilter.</p>
+              <h3 class="fm-card-title" id="fmRankTitle">Top Jurusan Peluang Terbesar (SMA/SMK &ndash; S-2)</h3>
+              <p class="fm-text-sm fm-muted" style="margin:0;">Pilih jenjang di bawah untuk melihat Top 5 prodi per tingkat pendidikan. Klik jurusan untuk memfilter tabel.</p>
+              <div class="fm-rank-tabs" id="fmRankTabs" role="tablist" aria-label="Pilih jenjang peringkat jurusan"></div>
               <div class="fm-rank-list" id="fmTopJurusanRank"></div>
             </div>
 
@@ -536,7 +537,7 @@ function createFormasiMonitor(rawData, storage, env) {
                   <option value="instansi_asc">Nama Instansi (A&ndash;Z)</option>
                 </select>
               </div>
-              <button type="button" class="btn btn-secondary fm-btn-xs" id="fmBtnExportCsv" onclick="FormasiMonitor.exportCsv()">Ekspor CSV</button>
+              <button type="button" class="btn btn-outline fm-btn-xs" id="fmBtnResetFilter" onclick="FormasiMonitor.resetFilters()">Reset Filter</button>
             </div>
           </div>
 
@@ -622,17 +623,41 @@ function createFormasiMonitor(rawData, storage, env) {
     if (strip) strip.innerHTML = buildJenjangStripHtml();
   }
 
+  function renderRankTabs() {
+    const doc = getDoc();
+    if (!doc) return;
+    const tabsEl = doc.getElementById('fmRankTabs');
+    if (!tabsEl) return;
+    const opts = [
+      { key: 'all', label: 'Semua' },
+      { key: 'SMA/SMK', label: 'SMA/SMK' },
+      { key: 'D-III', label: 'D-III' },
+      { key: 'D-IV', label: 'D-IV' },
+      { key: 'S-1', label: 'S-1' },
+      { key: 'Profesi', label: 'Profesi' },
+      { key: 'S-2', label: 'S-2' },
+      { key: 'S-3', label: 'S-3' }
+    ];
+    tabsEl.innerHTML = opts.map((o) => {
+      const act = state.filters.jenjang === o.key;
+      const safeKey = fmEsc(o.key).replace(/'/g, '&#39;');
+      return `<button type="button" class="fm-rank-tab ${act ? 'active' : ''}" onclick="FormasiMonitor.setJenjangFilter('${safeKey}')">${fmEsc(o.label)}</button>`;
+    }).join('');
+  }
+
   function renderTopJurusanRank() {
     const doc = getDoc();
     if (!doc) return;
+    renderRankTabs();
     const container = doc.getElementById('fmTopJurusanRank');
     const titleEl = doc.getElementById('fmRankTitle');
     if (!container) return;
 
     const jKey = state.filters.jenjang;
-    const levelLabel = jKey === 'all' ? 'Semua Jenjang' : jKey;
     if (titleEl) {
-      titleEl.textContent = `Top 5 Jurusan Peluang Terbesar (${levelLabel})`;
+      titleEl.textContent = jKey === 'all'
+        ? 'Top Peluang Tiap Jenjang (SMA/SMK · D-III · D-IV · S-1 · S-2)'
+        : `Top 5 Jurusan Peluang Terbesar (${jKey})`;
     }
 
     if (jKey === 'D-I' || jKey === 'D-II') {
@@ -645,21 +670,34 @@ function createFormasiMonitor(rawData, storage, env) {
       return;
     }
 
-    const source = (data.JURUSAN_INDEX_2026 || []).filter((j) => jKey === 'all' || j.jenjang === jKey);
-    const top5 = source.slice(0, 5);
+    const indexAll = data.JURUSAN_INDEX_2026 || [];
+    let top5 = [];
+    if (jKey === 'all') {
+      const targetLevels = ['SMA/SMK', 'D-III', 'D-IV', 'S-1', 'S-2'];
+      for (const lv of targetLevels) {
+        const best = indexAll.find((j) => j.jenjang === lv);
+        if (best) top5.push(best);
+      }
+    } else {
+      top5 = indexAll.filter((j) => j.jenjang === jKey).slice(0, 5);
+    }
+
     if (!top5.length) {
       container.innerHTML = '<div class="fm-empty-notice">Tidak ada indeks jurusan untuk jenjang ini.</div>';
       return;
     }
-    const maxVal = top5[0].kebutuhan || 1;
+    const maxVal = Math.max(...top5.map((x) => x.kebutuhan || 0), 1);
     container.innerHTML = top5.map((j, idx) => {
       const pct = Math.max(8, Math.round((j.kebutuhan / maxVal) * 100));
       const safeName = fmEsc(j.nama).replace(/'/g, '&#39;');
       const exNote = formatExclusivityNote(j.kebutuhan, j.eksklusif || 0);
+      const badgeHtml = jKey === 'all'
+        ? `<span class="fm-rank-level-pill">${fmEsc(j.jenjang)}</span>`
+        : `<span class="fm-rank-num fm-num">${idx + 1}</span>`;
       return `
         <button type="button" class="fm-rank-item" onclick="FormasiMonitor.pickJurusan('${safeName}', '${safeName}', true)">
           <div class="fm-rank-top">
-            <span class="fm-rank-title"><span class="fm-rank-num fm-num">${idx + 1}</span> ${fmEsc(j.nama)}</span>
+            <span class="fm-rank-title">${badgeHtml} ${fmEsc(j.nama)}</span>
             <span class="fm-rank-quota fm-num">${fmFormatInt(j.kebutuhan)} kursi</span>
           </div>
           <div class="fm-bar-bg"><div class="fm-bar-fill" style="width:${pct}%;"></div></div>
@@ -1049,24 +1087,32 @@ function createFormasiMonitor(rawData, storage, env) {
     renderTable();
   }
 
-  function clearSearch() {
+  function resetFilters() {
     state.filters.q = '';
     state.filters.instansi = 'all';
     state.filters.jenjang = 'all';
+    state.filters.sortBy = 'kuota_desc';
     state.visibleLimit = PAGE_SIZE;
     const doc = getDoc();
     const liveInput = doc && doc.getElementById('fmLiveJurusanInput');
     const filterQ = doc && doc.getElementById('fmFilterQ');
     const instSel = doc && doc.getElementById('fmFilterInstansi');
     const jenSel = doc && doc.getElementById('fmFilterJenjang');
+    const sortSel = doc && doc.getElementById('fmFilterSort');
     if (liveInput) liveInput.value = '';
     if (filterQ) filterQ.value = '';
     if (instSel) instSel.value = 'all';
     if (jenSel) jenSel.value = 'all';
+    if (sortSel) sortSel.value = 'kuota_desc';
     renderJenjangStrip();
     renderTopJurusanRank();
     renderLiveJurusanLookup('');
     renderTable();
+    showToast('Semua filter formasi direset ke tampilan awal.');
+  }
+
+  function clearSearch() {
+    resetFilters();
   }
 
   function pickJurusan(displayLabel, tableQuery, jumpToFormasi) {
@@ -1324,6 +1370,7 @@ function createFormasiMonitor(rawData, storage, env) {
     handleLiveInput,
     handleTableSearch,
     clearSearch,
+    resetFilters,
     pickJurusan,
     setInstansiFilter,
     selectInstansiCard,
