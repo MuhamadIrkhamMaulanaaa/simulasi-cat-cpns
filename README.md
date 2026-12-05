@@ -1,6 +1,6 @@
 # CAT CASN / CPNS 2027 — Platform Simulasi Ujian & Pantau Formasi 2026
 
-Aplikasi web simulasi **Computer Assisted Test (CAT)** CASN/CPNS 2027 sesuai standar BKN (**KepmenPANRB 674/2026 & 321/2024**) dengan **1.574 bank soal** dalam **28 paket ujian** (12 paket Gratis, 12 paket Terkunci Umum, & 4 paket Eksklusif Kisi-Kisi Resmi KepmenPANRB 674/2026), kini terintegrasi langsung di beranda utama & portal peserta dengan modul **Pantau Formasi CPNS 2026** untuk 21 instansi pusat (pencarian kuota semua jurusan, peta instansi, grafik komparasi gaji, perbandingan target, dan ekspor CSV).
+Aplikasi web simulasi **Computer Assisted Test (CAT)** CASN/CPNS 2027 sesuai standar BKN (**KepmenPANRB 674/2026 & 321/2024**) dengan **1.574 bank soal** dalam **28 paket ujian** (12 paket Gratis, 12 paket Terkunci Umum, & 4 paket Eksklusif Kisi-Kisi Resmi KepmenPANRB 674/2026), kini terintegrasi langsung di beranda utama & portal peserta dengan modul **Pantau Formasi CPNS 2026 (Live SSCASN BKN: 132.498 kursi, 22 instansi pusat, 707 grup jabatan, 3.087 jurusan unik)** mencakup jenjang **SMA/SMK, D-I/D-II, D-III, D-IV, S-1, Profesi, S-2, dan S-3**, peta instansi, grafik komparasi gaji resmi, perbandingan target, dan ekspor CSV.
 
 - **Cloudflare Workers Service:** `simulasirkham-cat-cpns` ([Cloudflare Dashboard](https://dash.cloudflare.com/8fc635d9de417cf88d1a2b1274f88d77/workers/services/view/simulasirkham-cat-cpns/production))
 - **URL Live (Cloudflare Workers):** https://simulasirkham-cat-cpns.irkhammuhamad80.workers.dev/ (Rute Formasi: `/formasi`)

@@ -76,10 +76,110 @@
 
 .fm-hero p.fm-lead {
   margin: 0 auto;
-  max-width: 660px;
+  max-width: 680px;
   font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.6;
+}
+
+/* All-Levels Jenjang Strip (SMA/SMK, D-I, D-II, D-III, D-IV, S-1, Profesi, S-2, S-3) */
+.fm-jenjang-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 22px;
+}
+
+.fm-jenjang-pill {
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.fm-jenjang-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--tonal-blue);
+}
+
+.fm-jenjang-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.fm-jenjang-pill.is-zero {
+  opacity: 0.72;
+}
+
+.fm-jenjang-cnt {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.fm-jenjang-pill.active .fm-jenjang-cnt {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.fm-rank-meta {
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fm-empty-notice {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--tonal-warm);
+  border: 1px solid var(--tonal-warm-border);
+  color: var(--tonal-warm-text);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+.fm-loadmore-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+}
+
+.fm-instansi-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.fm-instansi-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
 }
 
 /* Top Split Grid: Balanced Equal-Height Left & Right Cards */

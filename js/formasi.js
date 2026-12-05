@@ -1,6 +1,6 @@
-// js/formasi.js - Pantau Formasi CPNS 2026 (Semua Jurusan & 21 Instansi Pusat)
+// js/formasi.js - Pantau Formasi CPNS 2026 (100% Live Official SSCASN BKN Dataset)
+// Covers ALL Education Levels: SMA/SMK, D-I (0), D-II (0), D-III, D-IV, S-1, Profesi, S-2, S-3
 // Zero-Build Browser Module + CommonJS Dual Export + Node Test Sandbox Safe
-// Public Read-Only Verified Dataset (updated directly via data/formasi.js)
 
 function fmEsc(str) {
   if (typeof escapeHtml === 'function') return escapeHtml(str);
@@ -69,22 +69,40 @@ function fmShortAgency(name) {
     .replace('Kementerian Hukum', 'Kemenkum')
     .replace('Kementerian Hak Asasi Manusia', 'Kemenham')
     .replace('Kementerian Kehutanan', 'Kemenhut')
+    .replace('Kementerian Kesehatan', 'Kemenkes')
+    .replace('Kementerian Agama', 'Kemenag')
+    .replace('Kementerian Koperasi', 'Kemenkop')
+    .replace('Kementerian Pertanian', 'Kementan')
+    .replace('Kementerian Kelautan dan Perikanan', 'KKP')
     .replace('Kementerian Imigrasi dan Pemasyarakatan', 'Kemenimipas')
-    .replace('Kementerian Kependudukan dan Pembangunan Keluarga / BKKBN', 'BKKBN')
+    .replace('Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional', 'BKKBN')
+    .replace('Badan Siber dan Sandi Negara', 'BSSN')
+    .replace('Badan Gizi Nasional', 'BGN')
+    .replace('Badan Intelijen Negara', 'BIN')
+    .replace('Kepolisian Negara', 'Polri')
     .replace('Mahkamah Agung RI', 'MA RI');
 }
 
 function createFormasiMonitor(rawData, storage, env) {
   const data = rawData || (typeof window !== 'undefined' && window.FORMASI_DATA) || {
     SNAPSHOT_LABEL: '5 Des 2026',
+    TOTAL_KURSI: 132498,
+    TOTAL_LOKASI_BARIS: 21429,
+    TOTAL_INSTANSI: 22,
+    TOTAL_PRODI: 0,
     DEADLINE_ISO: '2026-12-21T23:59:59+07:00',
     AGENCY_LOGOS: {},
+    JENJANG_SUMMARY: [],
+    PRODI_LIST: [],
     JURUSAN_INDEX_2026: [],
     SEED_INSTANSI: [],
     SEED_FORMASI: []
   };
 
+  const PRODI_LIST = Array.isArray(data.PRODI_LIST) ? data.PRODI_LIST : [];
+  const PRODI_LOWER = PRODI_LIST.map((p) => String(p || '').toLowerCase());
   const COMPARE_KEY = (env && env.STORAGE_KEYS && env.STORAGE_KEYS.FORMASI_COMPARE) || 'cat_formasi_compare';
+  const PAGE_SIZE = 30;
 
   function normalizeRecord(r, idx) {
     const jurusan = String(r.jurusan || 'Sesuai SSCASN');
@@ -94,22 +112,28 @@ function createFormasiMonitor(rawData, storage, env) {
       instansi: String(r.instansi || 'Instansi SSCASN'),
       jabatan: String(r.jabatan || 'Jabatan CPNS'),
       labelPendidikan,
+      jenjangTags: Array.isArray(r.jenjangTags) && r.jenjangTags.length ? r.jenjangTags : ['S-1'],
       kuota: Math.max(0, Number(r.kuota !== undefined ? r.kuota : 1) || 0),
-      rincianKuota: String(r.rincianKuota || r.rincian_kuota || 'Data Terverifikasi SSCASN'),
+      lokasiCount: Math.max(1, Number(r.lokasiCount || 1) || 1),
+      rincianKuota: String(r.rincianKuota || r.rincian_kuota || 'Data Live SSCASN BKN'),
       gajiMin: Math.max(0, Number(r.gajiMin !== undefined ? r.gajiMin : (r.gaji_min || 0)) || 0),
       gajiMax: Math.max(0, Number(r.gajiMax !== undefined ? r.gajiMax : (r.gaji_max || 0)) || 0),
-      ipkMin: Number(r.ipkMin !== undefined ? r.ipkMin : (r.ipk_min || 2.75)) || 2.75,
+      usiaMin: Number(r.usiaMin || 18) || 18,
+      usiaMax: Number(r.usiaMax || 35) || 35,
+      butuhStr: Boolean(r.butuhStr),
+      prodiIds: Array.isArray(r.prodiIds) ? r.prodiIds : [],
+      prodiCount: Number(r.prodiCount || (Array.isArray(r.prodiIds) ? r.prodiIds.length : 0)) || 0,
       jurusan,
       penempatan: String(r.penempatan || 'Sesuai Portal SSCASN'),
-      suratResmi: String(r.suratResmi || r.surat_resmi || 'Daftar Formasi SSCASN BKN TA 2026'),
-      syaratKhusus: String(r.syaratKhusus || r.syarat_khusus || 'Cek pengumuman resmi instansi.'),
-      skbInfo: String(r.skbInfo || r.skb_info || 'SKB CAT BKN.'),
-      ptiStatus: String(r.ptiStatus || r.pti_status || fmClassifyPtiStatus(jurusan, labelPendidikan)),
+      suratResmi: String(r.suratResmi || r.surat_resmi || 'Live API Resmi SSCASN BKN (5 Des 2026)'),
+      syaratKhusus: String(r.syaratKhusus || r.syarat_khusus || 'Lihat pengumuman resmi instansi.'),
+      jobdesc: String(r.jobdesc || ''),
       recommendedPkgId: String(r.recommendedPkgId || '')
     };
     if (!rec.recommendedPkgId) {
       rec.recommendedPkgId = fmInferRecommendedPkg(rec);
     }
+    rec._hayBase = `${rec.instansi} ${fmShortAgency(rec.instansi)} ${rec.jabatan} ${rec.labelPendidikan} ${rec.penempatan} ${rec.jurusan}`.toLowerCase();
     return rec;
   }
 
@@ -148,21 +172,41 @@ function createFormasiMonitor(rawData, storage, env) {
     }
   }
 
-  const initialCompareRaw = loadStoredJson(COMPARE_KEY, ['bps-statistisi', 'bpkp-auditor']);
-  const initialCompare = Array.isArray(initialCompareRaw)
-    ? initialCompareRaw.filter((id) => typeof id === 'string').slice(0, 3)
-    : ['bps-statistisi', 'bpkp-auditor'];
+  const allRecords = (data.SEED_FORMASI || []).map(normalizeRecord);
+  const validIdSet = new Set(allRecords.map((r) => r.id));
+
+  function pickDefaultCompareIds() {
+    const picks = [];
+    const bps = allRecords.find((r) => r.instansi === 'Badan Pusat Statistik' && r.jabatan.toLowerCase().includes('statistisi'));
+    const bpkp = allRecords.find((r) => r.instansi === 'Badan Pengawasan Keuangan dan Pembangunan' && r.jabatan.toLowerCase().includes('auditor'));
+    if (bps) picks.push(bps.id);
+    if (bpkp) picks.push(bpkp.id);
+    if (picks.length < 2) {
+      for (const r of allRecords) {
+        if (!picks.includes(r.id)) picks.push(r.id);
+        if (picks.length >= 2) break;
+      }
+    }
+    return picks;
+  }
+
+  const storedCompareRaw = loadStoredJson(COMPARE_KEY, null);
+  const restoredCompare = Array.isArray(storedCompareRaw)
+    ? storedCompareRaw.filter((id) => typeof id === 'string' && validIdSet.has(id)).slice(0, 3)
+    : [];
+  const initialCompare = restoredCompare.length ? restoredCompare : pickDefaultCompareIds();
 
   const state = {
     mounted: false,
     activeTab: 'formasi',
+    visibleLimit: PAGE_SIZE,
     filters: {
       q: '',
       instansi: 'all',
       jenjang: 'all',
       sortBy: 'kuota_desc'
     },
-    records: (data.SEED_FORMASI || []).map(normalizeRecord),
+    records: allRecords,
     compare: new Set(initialCompare),
     selectedDetailId: null
   };
@@ -176,7 +220,7 @@ function createFormasiMonitor(rawData, storage, env) {
     const instLow = String(instansi || '').toLowerCase();
     const key = Object.keys(logos).find((k) => {
       const kl = k.toLowerCase();
-      return instLow.includes(kl) || kl.includes(instLow) || (instLow.includes('bkkbn') && kl.includes('bkkbn'));
+      return instLow === kl || instLow.includes(kl) || kl.includes(instLow) || (instLow.includes('bkkbn') && kl.includes('bkkbn'));
     });
     const item = key ? logos[key] : { abbr: 'RI', url: '' };
     const cls = small ? 'fm-agency-logo fm-agency-logo-sm' : 'fm-agency-logo';
@@ -208,57 +252,84 @@ function createFormasiMonitor(rawData, storage, env) {
     }
   }
 
+  function findMatchingProdiIdSet(queryLower) {
+    if (!queryLower || !PRODI_LOWER.length) return null;
+    const isPtiAlias = queryLower === 'pti';
+    const matched = new Set();
+    for (let i = 0; i < PRODI_LOWER.length; i++) {
+      const p = PRODI_LOWER[i];
+      if (isPtiAlias ? p.includes('pendidikan teknologi informasi') : p.includes(queryLower)) {
+        matched.add(i);
+      }
+    }
+    return matched;
+  }
+
+  function matchesJenjang(record, jenjangKey) {
+    if (!jenjangKey || jenjangKey === 'all') return true;
+    if (jenjangKey === 'D-I' || jenjangKey === 'D-II') return false;
+    return record.jenjangTags.includes(jenjangKey);
+  }
+
   function getFilteredRecords() {
     const f = state.filters;
     const q = (f.q || '').trim().toLowerCase();
+    const matchedProdiIds = q ? findMatchingProdiIdSet(q) : null;
+
     const list = state.records.filter((r) => {
       if (f.instansi !== 'all' && r.instansi !== f.instansi) {
         return false;
       }
-      if (f.jenjang !== 'all' && !r.labelPendidikan.includes(f.jenjang)) {
+      if (!matchesJenjang(r, f.jenjang)) {
         return false;
       }
       if (q) {
-        const hay = `${r.instansi} ${r.jabatan} ${r.jurusan} ${r.penempatan} ${r.rincianKuota}`.toLowerCase();
-        if (q === 'pti') {
-          if (!hay.includes('pendidikan teknologi informasi') && !['S1_PTI', 'S2_PTI'].includes(r.ptiStatus)) {
-            return false;
+        if (r._hayBase.includes(q)) return true;
+        if (q === 'pti' && r._hayBase.includes('pendidikan teknologi informasi')) return true;
+        if (matchedProdiIds && matchedProdiIds.size > 0 && r.prodiIds.length > 0) {
+          for (let i = 0; i < r.prodiIds.length; i++) {
+            if (matchedProdiIds.has(r.prodiIds[i])) return true;
           }
-        } else if (!hay.includes(q)) {
-          return false;
         }
+        return false;
       }
       return true;
     });
 
     if (f.sortBy === 'kuota_desc') {
-      list.sort((a, b) => b.kuota - a.kuota);
+      list.sort((a, b) => b.kuota - a.kuota || b.gajiMax - a.gajiMax);
     } else if (f.sortBy === 'gaji_desc') {
-      list.sort((a, b) => b.gajiMax - a.gajiMax);
+      list.sort((a, b) => b.gajiMax - a.gajiMax || b.kuota - a.kuota);
     } else {
-      list.sort((a, b) => a.instansi.localeCompare(b.instansi));
+      list.sort((a, b) => a.instansi.localeCompare(b.instansi) || b.kuota - a.kuota);
     }
     return list;
   }
 
-  function lookupJurusan(rawQ) {
+  function lookupJurusan(rawQ, jenjangKey) {
     const q = String(rawQ || '').trim();
     const ql = q.toLowerCase();
+    const jFilter = jenjangKey !== undefined ? jenjangKey : state.filters.jenjang;
     const indexList = data.JURUSAN_INDEX_2026 || [];
     if (!ql) {
-      return { query: '', matches: [], tableHits: state.records };
+      return { query: '', matches: [], tableHits: getFilteredRecords() };
     }
-    const matches = indexList.filter((j) =>
-      j.nama.toLowerCase().includes(ql) ||
-      j.ringkas.toLowerCase().includes(ql) ||
-      (ql === 'pti' && j.nama.toLowerCase().includes('pendidikan teknologi informasi'))
-    );
+    const matches = indexList.filter((j) => {
+      if (jFilter && jFilter !== 'all' && j.jenjang !== jFilter) return false;
+      const nl = j.nama.toLowerCase();
+      if (ql === 'pti') return nl.includes('pendidikan teknologi informasi');
+      return nl.includes(ql) || j.ringkas.toLowerCase().includes(ql);
+    });
+    const matchedIds = findMatchingProdiIdSet(ql);
     const tableHits = state.records.filter((r) => {
-      const hay = `${r.instansi} ${r.jabatan} ${r.jurusan} ${r.penempatan}`.toLowerCase();
-      if (ql === 'pti') {
-        return hay.includes('pendidikan teknologi informasi') || ['S1_PTI', 'S2_PTI'].includes(r.ptiStatus);
+      if (jFilter && jFilter !== 'all' && !matchesJenjang(r, jFilter)) return false;
+      if (r._hayBase.includes(ql)) return true;
+      if (matchedIds && matchedIds.size > 0) {
+        for (let i = 0; i < r.prodiIds.length; i++) {
+          if (matchedIds.has(r.prodiIds[i])) return true;
+        }
       }
-      return hay.includes(ql);
+      return false;
     });
     return { query: q, matches, tableHits };
   }
@@ -274,74 +345,97 @@ function createFormasiMonitor(rawData, storage, env) {
     return `${days}h ${hrs}j`;
   }
 
+  function buildJenjangStripHtml() {
+    const totalKursi = data.TOTAL_KURSI || state.records.reduce((acc, r) => acc + r.kuota, 0);
+    const levels = data.JENJANG_SUMMARY || [];
+    const pills = [
+      `<button type="button" class="fm-jenjang-pill ${state.filters.jenjang === 'all' ? 'active' : ''}" onclick="FormasiMonitor.setJenjangFilter('all')">Semua Jenjang <span class="fm-jenjang-cnt fm-num">${fmFormatInt(totalKursi)}</span></button>`
+    ];
+    for (const lv of levels) {
+      const isZero = lv.kursi === 0;
+      const isAct = state.filters.jenjang === lv.key;
+      const safeKey = fmEsc(lv.key).replace(/'/g, '&#39;');
+      pills.push(
+        `<button type="button" class="fm-jenjang-pill ${isAct ? 'active' : ''} ${isZero ? 'is-zero' : ''}" title="${fmEsc(lv.note)}" onclick="FormasiMonitor.setJenjangFilter('${safeKey}')">${fmEsc(lv.key)} <span class="fm-jenjang-cnt fm-num">${fmFormatInt(lv.kursi)}</span></button>`
+      );
+    }
+    return pills.join('');
+  }
+
   function buildDefaultHighlightsHtml() {
     return `
-      <button type="button" class="fm-lj-item" onclick="FormasiMonitor.pickJurusan('S-1 Hukum', 'Hukum', false)">
+      <button type="button" class="fm-lj-item" onclick="FormasiMonitor.setJenjangFilter('SMA/SMK')">
         <div class="fm-lj-head">
-          <span class="fm-lj-name">Rumpun Hukum &amp; Kebijakan</span>
-          <span class="fm-lj-count fm-num">28.675 kursi</span>
+          <span class="fm-lj-name">SMA / SMK / SLTA</span>
+          <span class="fm-lj-count fm-num">33.009 kursi</span>
         </div>
-        <div class="fm-lj-sub">Kemenhut, Kejaksaan RI (Jaksa 600), MA, Kemenkum, Kemenkeu</div>
+        <div class="fm-lj-sub">Polhut Pemula, Manggala Agni, Kemenimipas, MA, Kemenkeu, BSSN</div>
       </button>
-      <button type="button" class="fm-lj-item" onclick="FormasiMonitor.sortBySalaryAndFocus()">
+      <button type="button" class="fm-lj-item" onclick="FormasiMonitor.setJenjangFilter('D-III')">
         <div class="fm-lj-head">
-          <span class="fm-lj-name">Gaji S-1 Tertinggi</span>
-          <span class="fm-lj-count fm-num">Rp19,00 jt</span>
+          <span class="fm-lj-name">Diploma III (D-III)</span>
+          <span class="fm-lj-count fm-num">30.529 kursi</span>
         </div>
-        <div class="fm-lj-sub">BPK RI (Pemeriksa &amp; Prakom), BPKP, Kejaksaan, Kemenkeu</div>
+        <div class="fm-lj-sub">Polhut Terampil, Kemenkes, Kemenimipas, Kejaksaan, Kemendikdasmen</div>
       </button>
-      <button type="button" class="fm-lj-item" onclick="FormasiMonitor.selectInstansiCard('Kementerian Kehutanan')">
+      <button type="button" class="fm-lj-item" onclick="FormasiMonitor.setJenjangFilter('S-1')">
         <div class="fm-lj-head">
-          <span class="fm-lj-name">Kuota S-1 Terbesar</span>
-          <span class="fm-lj-count fm-num">21.000 kursi</span>
+          <span class="fm-lj-name">S-1 &amp; D-IV</span>
+          <span class="fm-lj-count fm-num">49.387 kursi</span>
         </div>
-        <div class="fm-lj-sub">Polisi Kehutanan Ahli Pertama &middot; Kementerian Kehutanan</div>
+        <div class="fm-lj-sub">Kemenhut, BPS, MA, BPKP, BGN, Kemenkeu, BPK RI (Rp18–19 jt)</div>
       </button>
-      <button type="button" class="fm-lj-item" onclick="FormasiMonitor.pickJurusan('S-1 Teknik Informatika', 'Teknik Informatika', false)">
+      <button type="button" class="fm-lj-item" onclick="FormasiMonitor.setJenjangFilter('S-2')">
         <div class="fm-lj-head">
-          <span class="fm-lj-name">Rumpun TI &amp; Siber</span>
-          <span class="fm-lj-count fm-num">4.374+ kursi</span>
+          <span class="fm-lj-name">Profesi, S-2 &amp; S-3</span>
+          <span class="fm-lj-count fm-num">19.210 kursi</span>
         </div>
-        <div class="fm-lj-sub">Mahkamah Agung, BPS, Kejaksaan, Kemenkum, Kemdiktisaintek</div>
+        <div class="fm-lj-sub">Dokter/Gigi Kemenkes (8.486+), Dosen Kemenag S-2/S-3 (5.840)</div>
       </button>
     `;
   }
 
   function buildShellHtml() {
+    const totalKursi = data.TOTAL_KURSI || 132498;
+    const totalInst = data.TOTAL_INSTANSI || (data.SEED_INSTANSI || []).length || 22;
+    const totalProdi = data.TOTAL_PRODI || PRODI_LIST.length || 3087;
     const chipsHtml = [
       '<button type="button" class="fm-chip active" data-fm-chip="">Semua Jurusan</button>',
-      '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 Ilmu Komunikasi">S-1 Ilmu Komunikasi (30.121)</button>',
-      '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 Hukum">S-1 Hukum (28.675)</button>',
-      '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 Kehutanan">S-1 Kehutanan (22.262)</button>',
-      '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 Statistika">S-1 Statistika (7.060)</button>',
-      '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 Akuntansi">S-1 Akuntansi (5.729)</button>',
-      '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 Teknik Sipil">S-1 Teknik Sipil (4.513)</button>',
-      '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 Teknik Informatika">S-1 Teknik Informatika (4.374)</button>'
+      '<button type="button" class="fm-chip fm-num" data-fm-chip="SLTA SEDERAJAT">SLTA Sederajat (30.966)</button>',
+      '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 ILMU KOMUNIKASI">S-1 Ilmu Komunikasi (30.121)</button>',
+      '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 PERTANIAN">S-1 Pertanian (29.618)</button>',
+      '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 ILMU HUKUM">S-1 Ilmu Hukum (28.713)</button>',
+      '<button type="button" class="fm-chip fm-num" data-fm-chip="D-III KEHUTANAN">D-III Kehutanan (20.134)</button>',
+      '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 MANAJEMEN">S-1 Manajemen (11.680)</button>',
+      '<button type="button" class="fm-chip fm-num" data-fm-chip="S-1 AKUNTANSI">S-1 Akuntansi (5.729)</button>',
+      '<button type="button" class="fm-chip fm-num" data-fm-chip="PROFESI DOKTER">Profesi Dokter (4.711)</button>'
     ].join('');
 
     return `
       <div class="fm-shell">
         <div class="fm-hero">
-          <span class="fm-eyebrow fm-num">Daftar Formasi SSCASN 2026 &bull; 21 Instansi Pusat &bull; Tutup 21 Des 2026</span>
-          <h2 class="fm-hero-title">Pantau formasi CPNS 2026 <span class="fm-accent">semua jurusan.</span></h2>
+          <span class="fm-eyebrow fm-num">Live SSCASN BKN 2026 &bull; ${fmFormatInt(totalKursi)} Kursi &bull; ${totalInst} Instansi Pusat &bull; Tutup 21 Des 2026</span>
+          <h2 class="fm-hero-title">Pantau formasi CPNS 2026 <span class="fm-accent">semua jenjang &amp; jurusan.</span></h2>
           <p class="fm-lead">
-            Ketik jurusan apa saja untuk langsung melihat kuota kebutuhan, 21 instansi pembuka, estimasi gaji resmi, dan langsung latihan tryout CAT standar BKN.
+            Mencakup data live resmi BKN per ${fmEsc(data.SNAPSHOT_LABEL || '5 Des 2026')} untuk jenjang SMA/SMK, D-I/D-II, D-III, D-IV, S-1, Profesi, S-2, dan S-3 (${fmFormatInt(totalProdi)} jurusan unik).
           </p>
         </div>
+
+        <div class="fm-jenjang-strip" id="fmJenjangStrip" aria-label="Filter Jenjang Pendidikan CPNS 2026">${buildJenjangStripHtml()}</div>
 
         <div class="fm-top-grid" aria-label="Pencarian cepat semua jurusan dan peringkat terbanyak">
           <div class="fm-card fm-search-card">
             <div>
-              <div class="fm-card-kicker">Cek Kuota Semua Jurusan</div>
-              <h3 class="fm-card-title">Ketik jurusan, langsung muncul jumlah formasinya</h3>
+              <div class="fm-card-kicker">Cek Kuota ${fmFormatInt(totalProdi)} Jurusan Resmi BKN</div>
+              <h3 class="fm-card-title">Ketik jurusan apa saja dari SMA/SMK hingga S-3</h3>
               <p class="fm-text-sm fm-muted" style="margin:0;">
-                Indeks S-1, D-IV, D-III, dan S-2 terverifikasi dari SSCASN BKN (1 Des 2026) &amp; Kemdiktisaintek (5 Des 2026).
+                Angka kursi mencakup peluang lintas-prodi beserta rincian kursi khusus 1 jurusan agar transparan.
               </p>
 
               <div class="fm-search-wrap">
                 <svg class="fm-search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                 <input id="fmLiveJurusanInput" class="fm-search-input" type="search" autocomplete="off"
-                  placeholder="Ketik jurusan (cth: Ilmu Komunikasi, Hukum, Akuntansi, Teknik Sipil, Teknik Informatika)..."
+                  placeholder="Ketik jurusan (cth: SMK RPL, SLTA, D-III Radiologi, Hukum, Akuntansi, Dokter, S-2)..."
                   oninput="FormasiMonitor.handleLiveInput(this.value)">
                 <button type="button" class="fm-clear-btn" id="fmLiveJurusanClear" aria-label="Hapus pencarian" onclick="FormasiMonitor.clearSearch()">&times;</button>
               </div>
@@ -352,16 +446,16 @@ function createFormasiMonitor(rawData, storage, env) {
 
             <div class="fm-kpi-strip">
               <div class="fm-kpi-box">
-                <span class="fm-kpi-val is-blue fm-num" id="fmKpiSlots">48.891+</span>
-                <span class="fm-kpi-lbl" id="fmKpiSlotsLbl">Formasi S-1/D-IV Tayang</span>
+                <span class="fm-kpi-val is-blue fm-num" id="fmKpiSlots">${fmFormatInt(totalKursi)}</span>
+                <span class="fm-kpi-lbl" id="fmKpiSlotsLbl">Total Kursi CPNS Live</span>
               </div>
               <div class="fm-kpi-box">
-                <span class="fm-kpi-val fm-num" id="fmKpiAgencies">21 Instansi</span>
+                <span class="fm-kpi-val fm-num" id="fmKpiAgencies">${totalInst} Instansi</span>
                 <span class="fm-kpi-lbl" id="fmKpiAgenciesLbl">Kementerian &amp; Lembaga</span>
               </div>
               <div class="fm-kpi-box">
                 <span class="fm-kpi-val fm-num" id="fmKpiSalary">Rp19,00 jt</span>
-                <span class="fm-kpi-lbl" id="fmKpiSalaryLbl">Gaji Maks. S-1 (BPK RI)</span>
+                <span class="fm-kpi-lbl" id="fmKpiSalaryLbl">Gaji Maks. (BPK RI)</span>
               </div>
               <div class="fm-kpi-box">
                 <span class="fm-kpi-val fm-num" id="fmKpiCountdown">&mdash;</span>
@@ -372,9 +466,9 @@ function createFormasiMonitor(rawData, storage, env) {
 
           <div class="fm-card fm-rank-card">
             <div>
-              <div class="fm-card-kicker">Peringkat Kuota Terbanyak 2026</div>
-              <h3 class="fm-card-title">Top 5 Jurusan Peluang Terbesar</h3>
-              <p class="fm-text-sm fm-muted" style="margin:0;">Klik jurusan di bawah untuk langsung memfilter daftar formasi &amp; estimasi gajinya.</p>
+              <div class="fm-card-kicker" id="fmRankKicker">Peringkat Kuota Eligible Terbanyak 2026</div>
+              <h3 class="fm-card-title" id="fmRankTitle">Top 5 Jurusan Peluang Terbesar (Semua Jenjang)</h3>
+              <p class="fm-text-sm fm-muted" style="margin:0;">Menampilkan total kursi dapat dilamar (termasuk lintas prodi) &amp; kuota khusus 1 jurusan. Klik untuk memfilter.</p>
               <div class="fm-rank-list" id="fmTopJurusanRank"></div>
             </div>
 
@@ -394,7 +488,7 @@ function createFormasiMonitor(rawData, storage, env) {
               Daftar Formasi &amp; Gaji <span class="fm-seg-count fm-num" id="fmCountFormasi">0</span>
             </button>
             <button type="button" class="fm-seg-btn" role="tab" id="fmTabInstansi" aria-selected="false" onclick="FormasiMonitor.switchTab('instansi')">
-              Peta 21 Instansi <span class="fm-seg-count fm-num" id="fmCountInstansi">21</span>
+              Peta ${totalInst} Instansi <span class="fm-seg-count fm-num" id="fmCountInstansi">${totalInst}</span>
             </button>
             <button type="button" class="fm-seg-btn" role="tab" id="fmTabGaji" aria-selected="false" onclick="FormasiMonitor.switchTab('gaji')">
               Grafik Estimasi Gaji
@@ -410,22 +504,28 @@ function createFormasiMonitor(rawData, storage, env) {
             <div class="fm-filter-bar">
               <div class="fm-field">
                 <label for="fmFilterQ">Cari Jabatan / Jurusan / Lokasi</label>
-                <input id="fmFilterQ" class="fm-input" type="search" placeholder="Contoh: Pranata Komputer, Auditor, Hukum..."
+                <input id="fmFilterQ" class="fm-input" type="search" placeholder="Contoh: Polhut, Dokter, Dosen, SMK, Auditor..."
                   oninput="FormasiMonitor.handleTableSearch(this.value)">
               </div>
               <div class="fm-field">
                 <label for="fmFilterInstansi">Filter Instansi</label>
                 <select id="fmFilterInstansi" class="fm-select" onchange="FormasiMonitor.setInstansiFilter(this.value)">
-                  <option value="all">Semua 21 Instansi</option>
+                  <option value="all">Semua ${totalInst} Instansi</option>
                 </select>
               </div>
               <div class="fm-field">
-                <label for="fmFilterJenjang">Jenjang</label>
+                <label for="fmFilterJenjang">Jenjang Pendidikan</label>
                 <select id="fmFilterJenjang" class="fm-select" onchange="FormasiMonitor.setJenjangFilter(this.value)">
-                  <option value="all">Semua Jenjang</option>
-                  <option value="S-1">S-1 / Sarjana</option>
-                  <option value="D-IV">D-IV</option>
-                  <option value="S-2">S-2 / Magister</option>
+                  <option value="all">Semua Jenjang (132.498)</option>
+                  <option value="SMA/SMK">SMA / SMK / SLTA (33.009)</option>
+                  <option value="D-I">Diploma I / D-I (0)</option>
+                  <option value="D-II">Diploma II / D-II (0)</option>
+                  <option value="D-III">Diploma III / D-III (30.529)</option>
+                  <option value="D-IV">Diploma IV / D-IV (37.791)</option>
+                  <option value="S-1">S-1 / Sarjana (49.387)</option>
+                  <option value="Profesi">Profesi / Spesialis (10.296)</option>
+                  <option value="S-2">S-2 / Magister (8.149)</option>
+                  <option value="S-3">S-3 / Doktor (767)</option>
                 </select>
               </div>
               <div class="fm-field">
@@ -445,7 +545,7 @@ function createFormasiMonitor(rawData, storage, env) {
               <thead>
                 <tr>
                   <th>Instansi &amp; Jabatan</th>
-                  <th>Kualifikasi Jurusan</th>
+                  <th>Kualifikasi Pendidikan</th>
                   <th>Kebutuhan</th>
                   <th>Estimasi Gaji / Bln</th>
                   <th>Aksi</th>
@@ -453,10 +553,11 @@ function createFormasiMonitor(rawData, storage, env) {
               </thead>
               <tbody id="fmFormasiTbody"></tbody>
             </table>
+            <div id="fmLoadMoreWrap" class="fm-loadmore-wrap hidden"></div>
           </div>
 
           <div class="fm-source-note">
-            <span>Data terverifikasi per <strong>${fmEsc(data.SNAPSHOT_LABEL || '5 Des 2026')}</strong> &bull; Sumber: Daftar Formasi SSCASN BKN &amp; Pengumuman Resmi Instansi TA 2026</span>
+            <span>Data live API SSCASN BKN per <strong>${fmEsc(data.SNAPSHOT_LABEL || '5 Des 2026')}</strong> (Seleksi CASN Nasional 2026: ${fmFormatInt(totalKursi)} kursi &bull; ${totalInst} instansi &bull; ${fmFormatInt(data.TOTAL_LOKASI_BARIS || 21429)} titik penempatan). Pengumuman terbaru instansi yang masih sinkronisasi (mis. Kemdiktisaintek) dapat dicek di SSCASN.</span>
             <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer" class="fm-source-link">Buka Portal Resmi SSCASN &#8599;</a>
           </div>
         </div>
@@ -469,10 +570,10 @@ function createFormasiMonitor(rawData, storage, env) {
           <div class="fm-card">
             <div class="fm-chart-head">
               <div>
-                <div class="fm-card-kicker">Komparasi Penghasilan Resmi</div>
+                <div class="fm-card-kicker">Komparasi Penghasilan Resmi BKN</div>
                 <h3 class="fm-card-title">Top 10 Formasi dengan Estimasi Gaji Tertinggi (Rp Juta / Bulan)</h3>
               </div>
-              <span class="fm-badge fm-badge-blue fm-num" id="fmChartStamp">Data: ${fmEsc(data.SNAPSHOT_LABEL || '5 Des 2026')}</span>
+              <span class="fm-badge fm-badge-blue fm-num" id="fmChartStamp">Live BKN: ${fmEsc(data.SNAPSHOT_LABEL || '5 Des 2026')}</span>
             </div>
             <div class="fm-chart-legend">
               <span class="fm-legend-item"><span class="fm-legend-dot is-min"></span> Gaji Minimum</span>
@@ -488,7 +589,7 @@ function createFormasiMonitor(rawData, storage, env) {
       </div>
 
       <div id="modalFormasiDetail" class="modal-overlay hidden" onclick="if(event.target===this)FormasiMonitor.closeDetailModal()">
-        <div class="modal-card" style="max-width:640px; padding:24px;">
+        <div class="modal-card" style="max-width:660px; padding:24px;">
           <div class="fm-modal-head">
             <div>
               <div id="fmDetailTitle" style="font-size:1.05rem; font-weight:800; color:var(--text-primary);"></div>
@@ -508,23 +609,64 @@ function createFormasiMonitor(rawData, storage, env) {
     `;
   }
 
+  function formatExclusivityNote(kebutuhan, eksklusif) {
+    if (eksklusif >= kebutuhan && kebutuhan > 0) return 'Khusus 1 jurusan';
+    if (eksklusif > 0) return `Lintas prodi · Khusus 1 jurusan: ${fmFormatInt(eksklusif)}`;
+    return 'Lintas prodi (bersaing dg prodi lain)';
+  }
+
+  function renderJenjangStrip() {
+    const doc = getDoc();
+    if (!doc) return;
+    const strip = doc.getElementById('fmJenjangStrip');
+    if (strip) strip.innerHTML = buildJenjangStripHtml();
+  }
+
   function renderTopJurusanRank() {
     const doc = getDoc();
     if (!doc) return;
     const container = doc.getElementById('fmTopJurusanRank');
+    const titleEl = doc.getElementById('fmRankTitle');
     if (!container) return;
-    const top5 = (data.JURUSAN_INDEX_2026 || []).slice(0, 5);
-    if (!top5.length) return;
+
+    const jKey = state.filters.jenjang;
+    const levelLabel = jKey === 'all' ? 'Semua Jenjang' : jKey;
+    if (titleEl) {
+      titleEl.textContent = `Top 5 Jurusan Peluang Terbesar (${levelLabel})`;
+    }
+
+    if (jKey === 'D-I' || jKey === 'D-II') {
+      container.innerHTML = `
+        <div class="fm-empty-notice">
+          <strong>0 Formasi untuk jenjang ${fmEsc(jKey)}</strong><br>
+          Hasil audit live API SSCASN BKN (${fmEsc(data.SNAPSHOT_LABEL || '5 Des 2026')}) pada seluruh 21.429 baris Seleksi CASN Nasional 2026 menunjukkan <strong>tidak terdapat pembukaan formasi ${fmEsc(jKey)}</strong>. Pertimbangkan jalur <strong>SMA/SMK (33.009 kursi)</strong> atau jenjang lain yang tersedia.
+        </div>
+      `;
+      return;
+    }
+
+    const source = (data.JURUSAN_INDEX_2026 || []).filter((j) => jKey === 'all' || j.jenjang === jKey);
+    const top5 = source.slice(0, 5);
+    if (!top5.length) {
+      container.innerHTML = '<div class="fm-empty-notice">Tidak ada indeks jurusan untuk jenjang ini.</div>';
+      return;
+    }
     const maxVal = top5[0].kebutuhan || 1;
     container.innerHTML = top5.map((j, idx) => {
       const pct = Math.max(8, Math.round((j.kebutuhan / maxVal) * 100));
+      const safeName = fmEsc(j.nama).replace(/'/g, '&#39;');
+      const exNote = formatExclusivityNote(j.kebutuhan, j.eksklusif || 0);
       return `
-        <button type="button" class="fm-rank-item" onclick="FormasiMonitor.pickJurusan('${fmEsc(j.nama).replace(/'/g, '&#39;')}', '${fmEsc(j.query).replace(/'/g, '&#39;')}', true)">
+        <button type="button" class="fm-rank-item" onclick="FormasiMonitor.pickJurusan('${safeName}', '${safeName}', true)">
           <div class="fm-rank-top">
             <span class="fm-rank-title"><span class="fm-rank-num fm-num">${idx + 1}</span> ${fmEsc(j.nama)}</span>
             <span class="fm-rank-quota fm-num">${fmFormatInt(j.kebutuhan)} kursi</span>
           </div>
           <div class="fm-bar-bg"><div class="fm-bar-fill" style="width:${pct}%;"></div></div>
+          <div class="fm-rank-meta">
+            <span>${fmEsc(exNote)}</span>
+            <span>${j.instansiCount} instansi</span>
+          </div>
         </button>
       `;
     }).join('');
@@ -547,6 +689,7 @@ function createFormasiMonitor(rawData, storage, env) {
     const doc = getDoc();
     if (!doc) return;
     const q = String(rawQ || '').trim();
+    const jKey = state.filters.jenjang;
     const box = doc.getElementById('fmLiveJurusanResults');
     const clearBtn = doc.getElementById('fmLiveJurusanClear');
     const kSlots = doc.getElementById('fmKpiSlots');
@@ -564,28 +707,40 @@ function createFormasiMonitor(rawData, storage, env) {
         box.classList.remove('hidden');
         box.innerHTML = buildDefaultHighlightsHtml();
       }
-      if (kSlots) kSlots.textContent = '48.891+';
-      if (kSlotsLbl) kSlotsLbl.textContent = 'Formasi S-1/D-IV Tayang';
-      if (kAg) kAg.textContent = `${(data.SEED_INSTANSI || []).length || 21} Instansi`;
-      if (kAgLbl) kAgLbl.textContent = 'Kementerian & Lembaga';
-      if (kSal) kSal.textContent = 'Rp19,00 jt';
-      if (kSalLbl) kSalLbl.textContent = 'Gaji Maks. S-1 (BPK RI)';
+      if (jKey === 'all') {
+        if (kSlots) kSlots.textContent = fmFormatInt(data.TOTAL_KURSI || 132498);
+        if (kSlotsLbl) kSlotsLbl.textContent = 'Total Kursi CPNS Live';
+        if (kAg) kAg.textContent = `${(data.SEED_INSTANSI || []).length || 22} Instansi`;
+        if (kAgLbl) kAgLbl.textContent = 'Kementerian & Lembaga';
+        if (kSal) kSal.textContent = 'Rp19,00 jt';
+        if (kSalLbl) kSalLbl.textContent = 'Gaji Maks. (BPK RI)';
+      } else {
+        const lvlObj = (data.JENJANG_SUMMARY || []).find((l) => l.key === jKey);
+        const filtered = getFilteredRecords();
+        const instCount = new Set(filtered.map((x) => x.instansi)).size;
+        const maxSal = filtered.length ? Math.max(...filtered.map((x) => x.gajiMax)) : 0;
+        if (kSlots) kSlots.textContent = fmFormatInt(lvlObj ? lvlObj.kursi : 0);
+        if (kSlotsLbl) kSlotsLbl.textContent = `Kursi Jenjang ${jKey}`;
+        if (kAg) kAg.textContent = `${instCount} Instansi`;
+        if (kAgLbl) kAgLbl.textContent = `Pembuka ${jKey}`;
+        if (kSal) kSal.textContent = maxSal > 0 ? fmFormatMillion(maxSal) : '—';
+        if (kSalLbl) kSalLbl.textContent = maxSal > 0 ? `Gaji Maks. ${jKey}` : 'Tidak ada formasi';
+      }
       return;
     }
 
-    const effectiveQuery = q;
-    const { matches, tableHits } = lookupJurusan(effectiveQuery);
+    const { matches, tableHits } = lookupJurusan(q, jKey);
 
     if (matches.length >= 1) {
       const top = matches[0];
       if (kSlots) kSlots.textContent = fmFormatInt(top.kebutuhan);
-      if (kSlotsLbl) kSlotsLbl.textContent = matches.length === 1 ? `Kebutuhan ${top.nama}` : `Terbanyak: ${top.nama}`;
+      if (kSlotsLbl) kSlotsLbl.textContent = matches.length === 1 ? `Eligible ${top.nama}` : `Terbanyak: ${top.nama}`;
       if (kAg) kAg.textContent = matches.length === 1 ? `${top.instansiCount} Instansi` : `${matches.length} Prodi`;
       if (kAgLbl) kAgLbl.textContent = matches.length === 1 ? 'Instansi Pembuka' : 'Jurusan Cocok';
     } else {
       const sum = tableHits.reduce((acc, item) => acc + item.kuota, 0);
       if (kSlots) kSlots.textContent = fmFormatInt(sum);
-      if (kSlotsLbl) kSlotsLbl.textContent = `Cocok untuk "${effectiveQuery}"`;
+      if (kSlotsLbl) kSlotsLbl.textContent = `Cocok untuk "${q}"`;
       if (kAg) kAg.textContent = `${new Set(tableHits.map((x) => x.instansi)).size} Instansi`;
       if (kAgLbl) kAgLbl.textContent = 'Instansi pada Tabel';
     }
@@ -598,24 +753,28 @@ function createFormasiMonitor(rawData, storage, env) {
     if (!box) return;
     box.classList.remove('hidden');
     if (matches.length > 0) {
-      box.innerHTML = matches.slice(0, 4).map((j) => `
-        <button type="button" class="fm-lj-item" onclick="FormasiMonitor.pickJurusan('${fmEsc(j.nama).replace(/'/g, '&#39;')}', '${fmEsc(j.query).replace(/'/g, '&#39;')}', false)">
-          <div class="fm-lj-head">
-            <span class="fm-lj-name">${fmEsc(j.nama)}</span>
-            <span class="fm-lj-count fm-num">${fmFormatInt(j.kebutuhan)} kursi</span>
-          </div>
-          <div class="fm-lj-sub">${j.instansiCount} instansi &middot; ${fmEsc(j.ringkas)}</div>
-        </button>
-      `).join('');
+      box.innerHTML = matches.slice(0, 4).map((j) => {
+        const safeName = fmEsc(j.nama).replace(/'/g, '&#39;');
+        const exNote = formatExclusivityNote(j.kebutuhan, j.eksklusif || 0);
+        return `
+          <button type="button" class="fm-lj-item" onclick="FormasiMonitor.pickJurusan('${safeName}', '${safeName}', false)">
+            <div class="fm-lj-head">
+              <span class="fm-lj-name">${fmEsc(j.nama)}</span>
+              <span class="fm-lj-count fm-num">${fmFormatInt(j.kebutuhan)} kursi</span>
+            </div>
+            <div class="fm-lj-sub">${fmEsc(exNote)} &middot; ${j.instansiCount} instansi (${fmEsc(j.ringkas)})</div>
+          </button>
+        `;
+      }).join('');
     } else {
       const sum = tableHits.reduce((acc, item) => acc + item.kuota, 0);
       box.innerHTML = `
         <div class="fm-lj-item" style="grid-column:1 / -1; cursor:default;">
           <div class="fm-lj-head">
-            <span class="fm-lj-name">${tableHits.length > 0 ? `Ditemukan ${tableHits.length} formasi cocok untuk "${fmEsc(effectiveQuery)}"` : `Belum ada di daftar terverifikasi untuk "${fmEsc(effectiveQuery)}"`}</span>
+            <span class="fm-lj-name">${tableHits.length > 0 ? `Ditemukan ${tableHits.length} grup jabatan cocok untuk "${fmEsc(q)}"` : `Tidak ditemukan di data live BKN untuk "${fmEsc(q)}"`}</span>
             <span class="fm-lj-count fm-num">${fmFormatInt(sum)} kursi</span>
           </div>
-          <div class="fm-lj-sub">${tableHits.length > 0 ? 'Tabel di bawah otomatis difilter sesuai pencarian Anda.' : 'Cek rincian prodi spesifik langsung di portal resmi sscasn.bkn.go.id.'}</div>
+          <div class="fm-lj-sub">${tableHits.length > 0 ? 'Tabel di bawah otomatis difilter sesuai pencarian Anda.' : 'Cek ejaan jurusan atau pilih "Semua Jenjang" untuk menelusuri seluruh 3.087 jurusan di SSCASN BKN.'}</div>
         </div>
       `;
     }
@@ -631,7 +790,7 @@ function createFormasiMonitor(rawData, storage, env) {
       ...state.records.map((r) => r.instansi)
     ])).sort();
     sel.innerHTML = `<option value="all">Semua ${names.length} Instansi</option>` +
-      names.map((n) => `<option value="${fmEsc(n)}">${fmEsc(n)}</option>`).join('');
+      names.map((n) => `<option value="${fmEsc(n)}">${fmEsc(fmShortAgency(n))} — ${fmEsc(n)}</option>`).join('');
     sel.value = names.includes(state.filters.instansi) ? state.filters.instansi : 'all';
   }
 
@@ -641,20 +800,33 @@ function createFormasiMonitor(rawData, storage, env) {
     const list = getFilteredRecords();
     const countFormasi = doc.getElementById('fmCountFormasi');
     const countCompare = doc.getElementById('fmCountCompare');
-    if (countFormasi) countFormasi.textContent = String(list.length);
+    if (countFormasi) countFormasi.textContent = fmFormatInt(list.length);
     if (countCompare) countCompare.textContent = String(state.compare.size);
 
     const tbody = doc.getElementById('fmFormasiTbody');
+    const loadWrap = doc.getElementById('fmLoadMoreWrap');
     if (!tbody) return;
 
     if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:32px;" class="fm-muted">Tidak ada formasi yang cocok dengan filter saat ini.</td></tr>';
+      const emptyMsg = (state.filters.jenjang === 'D-I' || state.filters.jenjang === 'D-II')
+        ? `Pada data live SSCASN BKN (${fmEsc(data.SNAPSHOT_LABEL || '5 Des 2026')}), tidak terdapat formasi untuk jenjang <strong>${fmEsc(state.filters.jenjang)}</strong> (0 kursi).`
+        : 'Tidak ada formasi yang cocok dengan filter saat ini.';
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:32px;" class="fm-muted">${emptyMsg}</td></tr>`;
+      if (loadWrap) {
+        loadWrap.classList.add('hidden');
+        loadWrap.innerHTML = '';
+      }
       return;
     }
 
-    tbody.innerHTML = list.map((item) => {
+    const shown = list.slice(0, state.visibleLimit);
+    tbody.innerHTML = shown.map((item) => {
       const isCmp = state.compare.has(item.id);
       const safeId = fmEsc(item.id).replace(/'/g, '&#39;');
+      const prodiBadge = item.prodiCount === 1
+        ? '<span class="fm-badge fm-badge-green">Khusus 1 prodi</span>'
+        : (item.prodiCount > 1 ? `<span class="fm-badge fm-badge-blue">Lintas ${item.prodiCount} prodi</span>` : '');
+      const strBadge = item.butuhStr ? '<span class="fm-badge fm-badge-warm">Wajib STR</span>' : '';
       return `
         <tr>
           <td>
@@ -665,6 +837,8 @@ function createFormasiMonitor(rawData, storage, env) {
                 <div class="fm-text-xs fm-muted" style="margin-top:2px;">${fmEsc(item.instansi)}</div>
                 <div class="fm-badge-row">
                   <span class="fm-badge fm-badge-slate">${fmEsc(item.labelPendidikan)}</span>
+                  ${prodiBadge}
+                  ${strBadge}
                 </div>
               </div>
             </div>
@@ -674,11 +848,11 @@ function createFormasiMonitor(rawData, storage, env) {
           </td>
           <td>
             <div class="fm-num" style="font-weight:800; font-size:0.95rem; color:var(--text-primary);">${fmFormatInt(item.kuota)}</div>
-            <div class="fm-text-xs fm-muted" style="margin-top:2px; max-width:190px;">${fmEsc(item.rincianKuota)}</div>
+            <div class="fm-text-xs fm-muted" style="margin-top:2px; max-width:190px;">${fmEsc(item.rincianKuota)} &middot; ${fmFormatInt(item.lokasiCount)} lokasi</div>
           </td>
           <td>
             <div class="fm-salary-val fm-num">${fmFormatMillion(item.gajiMin)} &ndash; ${fmFormatMillion(item.gajiMax)}</div>
-            <div class="fm-text-xs fm-muted fm-num" style="margin-top:2px;">IPK min ${item.ipkMin.toFixed(2).replace('.', ',')}</div>
+            <div class="fm-text-xs fm-muted fm-num" style="margin-top:2px;">Usia ${item.usiaMin}&ndash;${item.usiaMax} thn</div>
           </td>
           <td>
             <div class="fm-action-group">
@@ -689,6 +863,25 @@ function createFormasiMonitor(rawData, storage, env) {
         </tr>
       `;
     }).join('');
+
+    if (loadWrap) {
+      if (list.length > shown.length) {
+        const rem = list.length - shown.length;
+        loadWrap.classList.remove('hidden');
+        loadWrap.innerHTML = `
+          <span class="fm-text-xs fm-muted fm-num">Menampilkan ${fmFormatInt(shown.length)} dari ${fmFormatInt(list.length)} grup formasi</span>
+          <button type="button" class="btn btn-secondary fm-btn-xs" onclick="FormasiMonitor.loadMoreRows()">Tampilkan ${Math.min(PAGE_SIZE, rem)} Berikutnya</button>
+        `;
+      } else {
+        loadWrap.classList.add('hidden');
+        loadWrap.innerHTML = '';
+      }
+    }
+  }
+
+  function loadMoreRows() {
+    state.visibleLimit += PAGE_SIZE;
+    renderTable();
   }
 
   function renderInstansiGrid() {
@@ -701,10 +894,12 @@ function createFormasiMonitor(rawData, storage, env) {
     if (countEl) countEl.textContent = String(instansiList.length);
     if (!instansiList.length) return;
 
-    const maxSlots = Math.max(...instansiList.map((i) => i.s1d4), 1);
+    const maxSlots = Math.max(...instansiList.map((i) => i.total || 0), 1);
     grid.innerHTML = instansiList.map((inst) => {
-      const pct = Math.max(4, Math.round((inst.s1d4 / maxSlots) * 100));
+      const pct = Math.max(4, Math.round(((inst.total || 0) / maxSlots) * 100));
       const safeNama = fmEsc(inst.nama).replace(/'/g, '&#39;');
+      const jEntries = Object.entries(inst.jenjang || {}).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      const jTagsHtml = jEntries.map(([k, v]) => `<span class="fm-instansi-tag fm-num">${fmEsc(k)}: ${fmFormatInt(v)}</span>`).join('');
       return `
         <button type="button" class="fm-instansi-card" onclick="FormasiMonitor.selectInstansiCard('${safeNama}')">
           <div class="fm-instansi-head">
@@ -712,10 +907,11 @@ function createFormasiMonitor(rawData, storage, env) {
             <strong class="fm-instansi-name">${fmEsc(inst.nama)}</strong>
           </div>
           <div class="fm-instansi-meta">
-            <span>S-1 / D-IV: <strong class="fm-num" style="color:var(--primary);">${fmFormatInt(inst.s1d4)}</strong></span>
-            <span>Total: <strong class="fm-num" style="color:var(--text-primary);">${fmFormatInt(inst.total)}</strong></span>
+            <span>Total Kursi: <strong class="fm-num" style="color:var(--primary);">${fmFormatInt(inst.total)}</strong></span>
+            <span>Gaji: <strong class="fm-num" style="color:var(--tonal-green-text);">${fmFormatMillion(inst.gajiMin)}–${fmFormatMillion(inst.gajiMax)}</strong></span>
           </div>
           <div class="fm-bar-bg"><div class="fm-bar-fill" style="width:${pct}%;"></div></div>
+          <div class="fm-instansi-tags">${jTagsHtml}</div>
           <div class="fm-text-xs fm-muted" style="line-height:1.45;">${fmEsc(inst.catatan)}</div>
         </button>
       `;
@@ -727,7 +923,7 @@ function createFormasiMonitor(rawData, storage, env) {
     if (!doc) return;
     const box = doc.getElementById('fmSalaryChart');
     if (!box) return;
-    const top = [...state.records].sort((a, b) => b.gajiMax - a.gajiMax).slice(0, 10);
+    const top = [...state.records].sort((a, b) => b.gajiMax - a.gajiMax || b.kuota - a.kuota).slice(0, 10);
     if (!top.length) {
       box.innerHTML = '<div class="fm-muted" style="text-align:center; padding:24px;">Belum ada data gaji untuk ditampilkan.</div>';
       return;
@@ -738,11 +934,11 @@ function createFormasiMonitor(rawData, storage, env) {
       const pctMax = Math.max(6, Math.round((item.gajiMax / maxVal) * 100));
       const shortAgency = fmShortAgency(item.instansi);
       const shortRole = item.jabatan.length > 34 ? `${item.jabatan.slice(0, 32)}…` : item.jabatan;
-      const titleTip = `${item.instansi} — ${item.jabatan}: ${fmFormatIDR(item.gajiMin)} s.d. ${fmFormatIDR(item.gajiMax)}`;
+      const titleTip = `${item.instansi} — ${item.jabatan} (${item.labelPendidikan}): ${fmFormatIDR(item.gajiMin)} s.d. ${fmFormatIDR(item.gajiMax)}`;
       return `
         <div class="fm-chart-row" title="${fmEsc(titleTip)}">
           <div>
-            <div class="fm-chart-label">${fmEsc(shortAgency)}</div>
+            <div class="fm-chart-label">${fmEsc(shortAgency)} &middot; ${fmEsc(item.jenjangTags.join('/'))}</div>
             <div class="fm-chart-sublabel">${fmEsc(shortRole)}</div>
           </div>
           <div class="fm-chart-bars">
@@ -781,15 +977,15 @@ function createFormasiMonitor(rawData, storage, env) {
             ${getAgencyLogoHtml(item.instansi, false)}
             <div>
               <div class="fm-jabatan-name">${fmEsc(item.jabatan)}</div>
-              <div class="fm-text-xs fm-muted">${fmEsc(item.instansi)}</div>
+              <div class="fm-text-xs fm-muted">${fmEsc(item.instansi)} &middot; ${fmEsc(item.labelPendidikan)}</div>
             </div>
           </div>
           <div class="fm-compare-rows">
-            <div><span class="fm-muted">Kebutuhan:</span> <strong class="fm-num">${fmFormatInt(item.kuota)} kursi</strong></div>
+            <div><span class="fm-muted">Kebutuhan:</span> <strong class="fm-num">${fmFormatInt(item.kuota)} kursi</strong> (${fmFormatInt(item.lokasiCount)} lokasi)</div>
             <div><span class="fm-muted">Estimasi Gaji:</span> <strong class="fm-num" style="color:var(--tonal-green-text);">${fmFormatIDR(item.gajiMin)} &ndash; ${fmFormatIDR(item.gajiMax)}</strong></div>
-            <div><span class="fm-muted">IPK Minimal:</span> <strong class="fm-num">${item.ipkMin.toFixed(2).replace('.', ',')}</strong></div>
+            <div><span class="fm-muted">Batas Usia:</span> <strong class="fm-num">${item.usiaMin}&ndash;${item.usiaMax} tahun</strong></div>
+            <div class="fm-text-xs fm-muted"><strong>Rincian:</strong> ${fmEsc(item.rincianKuota)}</div>
             <div class="fm-text-xs fm-muted"><strong>Penempatan:</strong> ${fmEsc(item.penempatan)}</div>
-            <div class="fm-text-xs fm-muted"><strong>SKB:</strong> ${fmEsc(item.skbInfo)}</div>
           </div>
           <div class="fm-compare-actions">
             <button type="button" class="btn btn-outline fm-btn-xs" onclick="FormasiMonitor.toggleCompare('${safeId}')">Hapus</button>
@@ -835,6 +1031,7 @@ function createFormasiMonitor(rawData, storage, env) {
 
   function handleLiveInput(val) {
     state.filters.q = String(val || '');
+    state.visibleLimit = PAGE_SIZE;
     const doc = getDoc();
     const filterQ = doc && doc.getElementById('fmFilterQ');
     if (filterQ && filterQ.value !== state.filters.q) filterQ.value = state.filters.q;
@@ -844,6 +1041,7 @@ function createFormasiMonitor(rawData, storage, env) {
 
   function handleTableSearch(val) {
     state.filters.q = String(val || '');
+    state.visibleLimit = PAGE_SIZE;
     const doc = getDoc();
     const liveInput = doc && doc.getElementById('fmLiveJurusanInput');
     if (liveInput && liveInput.value !== state.filters.q) liveInput.value = state.filters.q;
@@ -854,19 +1052,26 @@ function createFormasiMonitor(rawData, storage, env) {
   function clearSearch() {
     state.filters.q = '';
     state.filters.instansi = 'all';
+    state.filters.jenjang = 'all';
+    state.visibleLimit = PAGE_SIZE;
     const doc = getDoc();
     const liveInput = doc && doc.getElementById('fmLiveJurusanInput');
     const filterQ = doc && doc.getElementById('fmFilterQ');
     const instSel = doc && doc.getElementById('fmFilterInstansi');
+    const jenSel = doc && doc.getElementById('fmFilterJenjang');
     if (liveInput) liveInput.value = '';
     if (filterQ) filterQ.value = '';
     if (instSel) instSel.value = 'all';
+    if (jenSel) jenSel.value = 'all';
+    renderJenjangStrip();
+    renderTopJurusanRank();
     renderLiveJurusanLookup('');
     renderTable();
   }
 
   function pickJurusan(displayLabel, tableQuery, jumpToFormasi) {
     state.filters.q = String(tableQuery || '');
+    state.visibleLimit = PAGE_SIZE;
     const doc = getDoc();
     const liveInput = doc && doc.getElementById('fmLiveJurusanInput');
     const filterQ = doc && doc.getElementById('fmFilterQ');
@@ -879,6 +1084,7 @@ function createFormasiMonitor(rawData, storage, env) {
 
   function setInstansiFilter(instansi) {
     state.filters.instansi = instansi || 'all';
+    state.visibleLimit = PAGE_SIZE;
     const doc = getDoc();
     const sel = doc && doc.getElementById('fmFilterInstansi');
     if (sel) sel.value = state.filters.instansi;
@@ -888,7 +1094,7 @@ function createFormasiMonitor(rawData, storage, env) {
   function selectInstansiCard(instansi) {
     setInstansiFilter(instansi);
     switchTab('formasi');
-    showToast(`Menampilkan formasi ${instansi}`);
+    showToast(`Menampilkan formasi ${fmShortAgency(instansi)}`);
   }
 
   function sortBySalaryAndFocus() {
@@ -900,14 +1106,19 @@ function createFormasiMonitor(rawData, storage, env) {
 
   function setJenjangFilter(jenjang) {
     state.filters.jenjang = jenjang || 'all';
+    state.visibleLimit = PAGE_SIZE;
     const doc = getDoc();
     const sel = doc && doc.getElementById('fmFilterJenjang');
     if (sel) sel.value = state.filters.jenjang;
+    renderJenjangStrip();
+    renderTopJurusanRank();
+    renderLiveJurusanLookup(state.filters.q);
     renderTable();
   }
 
   function setSortBy(sortBy) {
     state.filters.sortBy = ['kuota_desc', 'gaji_desc', 'instansi_asc'].includes(sortBy) ? sortBy : 'kuota_desc';
+    state.visibleLimit = PAGE_SIZE;
     const doc = getDoc();
     const sel = doc && doc.getElementById('fmFilterSort');
     if (sel) sel.value = state.filters.sortBy;
@@ -947,23 +1158,28 @@ function createFormasiMonitor(rawData, storage, env) {
     const bodyEl = doc.getElementById('fmDetailBody');
     const cmpBtn = doc.getElementById('fmBtnDetailCompare');
 
+    const fullProdis = item.prodiIds.map((pid) => PRODI_LIST[pid]).filter(Boolean);
+    const prodiDisplay = fullProdis.length > 0
+      ? fullProdis.slice(0, 24).join(', ') + (fullProdis.length > 24 ? ` (+${fullProdis.length - 24} prodi lainnya di SSCASN)` : '')
+      : item.jurusan;
+
     if (titleEl) {
       titleEl.innerHTML = `<span class="fm-agency-cell" style="align-items:center;">${getAgencyLogoHtml(item.instansi, false)}<span>${fmEsc(item.jabatan)}</span></span>`;
     }
-    if (subEl) subEl.textContent = `${item.instansi} · ${item.suratResmi}`;
+    if (subEl) subEl.textContent = `${item.instansi} · ${item.labelPendidikan} · ${item.suratResmi}`;
     if (bodyEl) {
       bodyEl.innerHTML = `
         <div class="fm-modal-kpi">
-          <div class="fm-kpi-box"><span class="fm-kpi-val is-blue fm-num">${fmFormatInt(item.kuota)}</span><span class="fm-kpi-lbl">Kebutuhan</span></div>
+          <div class="fm-kpi-box"><span class="fm-kpi-val is-blue fm-num">${fmFormatInt(item.kuota)}</span><span class="fm-kpi-lbl">Kebutuhan (${fmFormatInt(item.lokasiCount)} lokasi)</span></div>
           <div class="fm-kpi-box"><span class="fm-kpi-val is-green fm-num">${fmFormatMillion(item.gajiMin)} &ndash; ${fmFormatMillion(item.gajiMax)}</span><span class="fm-kpi-lbl">Estimasi Gaji / Bln</span></div>
-          <div class="fm-kpi-box"><span class="fm-kpi-val fm-num">&ge; ${item.ipkMin.toFixed(2).replace('.', ',')}</span><span class="fm-kpi-lbl">IPK Minimal</span></div>
+          <div class="fm-kpi-box"><span class="fm-kpi-val fm-num">${item.usiaMin}&ndash;${item.usiaMax} thn</span><span class="fm-kpi-lbl">Batas Usia${item.butuhStr ? ' · Wajib STR' : ''}</span></div>
         </div>
         <div class="fm-detail-list">
-          <div><strong>Kualifikasi Pendidikan:</strong><br><span class="fm-muted">${fmEsc(item.jurusan)}</span></div>
-          <div><strong>Rincian Kuota:</strong><br><span class="fm-muted">${fmEsc(item.rincianKuota)}</span></div>
+          ${item.jobdesc ? `<div><strong>Uraian Tugas (BKN):</strong><br><span class="fm-muted">${fmEsc(item.jobdesc)}</span></div>` : ''}
+          <div><strong>Kualifikasi Pendidikan (${item.prodiCount || 'Linier'} prodi):</strong><br><span class="fm-muted">${fmEsc(prodiDisplay)}</span></div>
+          <div><strong>Rincian Jenis Formasi:</strong><br><span class="fm-muted">${fmEsc(item.rincianKuota)}</span></div>
           <div><strong>Lokasi Penempatan:</strong><br><span class="fm-muted">${fmEsc(item.penempatan)}</span></div>
-          <div><strong>Syarat Khusus:</strong><br><span class="fm-muted">${fmEsc(item.syaratKhusus)}</span></div>
-          <div><strong>Tahapan SKB:</strong><br><span class="fm-muted">${fmEsc(item.skbInfo)}</span></div>
+          <div><strong>Persyaratan Administrasi (BKN):</strong><br><span class="fm-muted">${fmEsc(item.syaratKhusus)}</span></div>
         </div>
       `;
     }
@@ -997,15 +1213,18 @@ function createFormasiMonitor(rawData, storage, env) {
 
   function buildCsvString() {
     const list = getFilteredRecords();
-    const headers = ['Instansi', 'Jabatan', 'Jenjang', 'Kebutuhan', 'Gaji Min', 'Gaji Max', 'IPK Min', 'Jurusan'];
+    const headers = ['Instansi', 'Jabatan', 'Jenjang', 'Kebutuhan', 'Lokasi', 'Gaji Min', 'Gaji Max', 'Usia Min', 'Usia Max', 'Jumlah Prodi', 'Kualifikasi Pendidikan'];
     const rows = list.map((r) => [
       r.instansi,
       r.jabatan,
       r.labelPendidikan,
       r.kuota,
+      r.lokasiCount,
       r.gajiMin,
       r.gajiMax,
-      r.ipkMin,
+      r.usiaMin,
+      r.usiaMax,
+      r.prodiCount,
       r.jurusan
     ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
     return {
@@ -1021,10 +1240,10 @@ function createFormasiMonitor(rawData, storage, env) {
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const a = doc.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'catcpns-formasi-2026.csv';
+      a.download = 'catcpns-formasi-2026-live-bkn.csv';
       if (typeof a.click === 'function') a.click();
     }
-    showToast(`Diekspor ${count} baris ke CSV.`);
+    showToast(`Diekspor ${fmFormatInt(count)} grup formasi ke CSV.`);
     return { count, csv };
   }
 
@@ -1038,8 +1257,7 @@ function createFormasiMonitor(rawData, storage, env) {
         const btn = target && typeof target.closest === 'function' ? target.closest('[data-fm-chip]') : null;
         if (!btn) return;
         const jur = (btn.dataset && btn.dataset.fmChip) || '';
-        const qUse = jur.replace(/^(S-1|D-IV|D-III|S-2)\s+/i, '');
-        pickJurusan(jur, qUse, false);
+        pickJurusan(jur, jur, false);
       });
     }
   }
@@ -1070,6 +1288,7 @@ function createFormasiMonitor(rawData, storage, env) {
       bindChipDelegation();
     }
     populateInstansiSelect();
+    renderJenjangStrip();
     renderTopJurusanRank();
     updateCountdown();
     renderLiveJurusanLookup(state.filters.q);
@@ -1090,6 +1309,7 @@ function createFormasiMonitor(rawData, storage, env) {
     return {
       mounted: state.mounted,
       activeTab: state.activeTab,
+      visibleLimit: state.visibleLimit,
       filters: { ...state.filters },
       recordsCount: state.records.length,
       compareIds: Array.from(state.compare)
@@ -1110,6 +1330,7 @@ function createFormasiMonitor(rawData, storage, env) {
     sortBySalaryAndFocus,
     setJenjangFilter,
     setSortBy,
+    loadMoreRows,
     toggleCompare,
     openDetail,
     closeDetailModal,
